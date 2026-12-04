@@ -13,6 +13,30 @@ const emptyDraft = (): Draft => ({ title: '', description: '', categorySlug: 'ki
 const formatDate = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
 const eventLabels: Record<string,string> = { page_view: 'Просмотр страницы', project_view: 'Просмотр проекта', category_select: 'Выбор категории', contact_click: 'Переход к контактам' }
 
+async function compressPhoto(file: File): Promise<File> {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Разрешены только JPEG, PNG и WebP.')
+  if (file.size > 40 * 1024 * 1024 || !file.size) throw new Error('Исходная фотография должна быть не больше 40 МБ.')
+  const url = URL.createObjectURL(file)
+  try {
+    const image = new Image()
+    image.src = url
+    await image.decode()
+    if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth * image.naturalHeight > 60_000_000) throw new Error('Слишком большое разрешение фотографии.')
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('Не удалось обработать фотографию в браузере.')
+    for (const [maxSide, quality] of [[2200, 0.88], [2200, 0.80], [1800, 0.80], [1400, 0.76]]) {
+      const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight))
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', quality))
+      if (blob?.type === 'image/webp' && blob.size <= 1_500_000) return new File([blob], 'photo.webp', { type: blob.type })
+    }
+    throw new Error('Не удалось сжать фотографию. Попробуйте другое изображение или браузер.')
+  } finally { URL.revokeObjectURL(url) }
+}
+
 export function AdminPanel() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null)
   const [configured, setConfigured] = useState(true)
@@ -63,11 +87,12 @@ export function AdminPanel() {
 
   const api = useCallback(async (path: string, options?: RequestInit) => {
     const response = await fetch(`/api/admin/${path}`, { ...options, cache: 'no-store', headers: options?.body instanceof FormData ? undefined : { 'Content-Type': 'application/json' } })
-    const data = await response.json()
+    const data = await response.json().catch(() => null)
     if (!response.ok) {
       if (response.status === 401 && path !== 'login') { setAuthenticated(false); setDetail(null) }
-      throw new Error(data.error || 'Не удалось выполнить запрос.')
+      throw new Error(data?.error || (response.status === 413 ? 'Фотографии превышают размер запроса.' : response.status === 507 ? 'Хранилище заполнено.' : 'Не удалось выполнить запрос.'))
     }
+    if (!data) throw new Error('Сервер вернул некорректный ответ.')
     return data
   }, [])
   useEffect(() => { let active = true; api('session').then(data => { if (active) { setConfigured(data.configured); setAuthenticated(data.authenticated) } }).catch(e => { if (active) { setError(e.message); setAuthenticated(false) } }); return () => { active = false } }, [api])
@@ -113,9 +138,14 @@ export function AdminPanel() {
     setBusy(true); setError('')
     try {
       if (draft.images.length + files.length > 40) throw new Error('В проекте может быть не более 40 фотографий.')
-      const form = new FormData(); Array.from(files).forEach(file => form.append('files', file))
-      const result = await api('uploads', { method: 'POST', body: form })
-      update({ images: [...draft.images, ...result.images] })
+      const selected = Array.from(files)
+      for (let offset = 0; offset < selected.length; offset += 4) {
+        const form = new FormData()
+        for (const file of selected.slice(offset, offset + 4)) form.append('files', await compressPhoto(file))
+        const result = await api('uploads', { method: 'POST', body: form })
+        setDraft(value => value ? { ...value, images: [...value.images, ...result.images] } : value)
+        setDirty(true)
+      }
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
   function movePhoto(index: number, direction: number) {
@@ -167,8 +197,8 @@ export function AdminPanel() {
             <label>Название проекта<input required maxLength={160} value={draft.title} onChange={e => update({ title: e.target.value })} placeholder="Например, кухня в Риге"/></label>
             <div className={styles.twoColumns}><label>Категория<select value={draft.categorySlug} onChange={e => update({ categorySlug: e.target.value })}>{Object.entries(categoryLabels).map(([slug,label]) => <option key={slug} value={slug}>{label}</option>)}</select></label><label>Порядок в портфолио<input type="number" required min={-100000} max={100000} value={draft.order} onChange={e => update({ order: Number(e.target.value) })}/><small>Меньшее число — выше в списке.</small></label></div>
             <label>Описание<textarea rows={3} maxLength={4000} value={draft.description} onChange={e => update({ description: e.target.value })} placeholder="Материалы, особенности и детали проекта"/></label>
-            <div className={styles.photoHeading}><div><h3>Фотографии <span>{draft.images.length}/40</span></h3><p className={styles.muted}>Первая фотография — обложка. JPEG, PNG или WebP, до 8 МБ каждая.</p></div><label className={styles.uploadButton}><ImagePlus size={18}/>Загрузить фото<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void upload(e.target.files); e.target.value = '' }}/></label></div>
-            {!draft.images.length && <div className={styles.uploadEmpty}><ImagePlus size={36}/><h3>Добавьте фотографии проекта</h3><p>До 10 файлов и 32 МБ за одну загрузку.</p></div>}
+            <div className={styles.photoHeading}><div><h3>Фотографии <span>{draft.images.length}/40</span></h3><p className={styles.muted}>Первая фотография — обложка. JPEG, PNG или WebP. Фото автоматически оптимизируются.</p></div><label className={styles.uploadButton}><ImagePlus size={18}/>Загрузить фото<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void upload(e.target.files); e.target.value = '' }}/></label></div>
+            {!draft.images.length && <div className={styles.uploadEmpty}><ImagePlus size={36}/><h3>Добавьте фотографии проекта</h3><p>До 40 фотографий в проекте, до 40 МБ на исходный файл.</p></div>}
             <div className={styles.photoGrid}>{draft.images.map((image,index) => <div className={styles.photo} key={image}><img src={image} alt={`Фото ${index + 1}`} loading="lazy"/>{index === 0 && <span className={styles.coverBadge}>Обложка</span>}<div className={styles.photoActions}><button type="button" disabled={index === 0} onClick={() => movePhoto(index,-1)} aria-label={`Переместить фото ${index+1} назад`}><ArrowLeft size={16}/></button><button type="button" disabled={index === draft.images.length-1} onClick={() => movePhoto(index,1)} aria-label={`Переместить фото ${index+1} вперёд`}><ArrowRight size={16}/></button><button type="button" onClick={() => update({ images: draft.images.filter(x => x !== image) })} aria-label={`Удалить фото ${index+1} из проекта`}><X size={16}/></button></div></div>)}</div>
             <label className={styles.check}><input type="checkbox" checked={draft.published} onChange={e => update({ published: e.target.checked })}/><span>Опубликовать на сайте<small>Выключите, чтобы сохранить проект как черновик или скрыть его.</small></span></label>
           </fieldset>
