@@ -64,6 +64,10 @@ export function json(value: unknown, status = 200) {
 }
 export function apiError(error: unknown) {
   if (error instanceof AdminError) return json({ error: error.message }, error.status)
+  if (['ENOSPC', 'EDQUOT'].includes((error as NodeJS.ErrnoException | undefined)?.code || '')) {
+    console.error('Admin storage is full:', (error as NodeJS.ErrnoException).code)
+    return json({ error: 'Хранилище заполнено. Фотографии не сохранены. Обратитесь к администратору.' }, 507)
+  }
   console.error('Admin API failure:', error instanceof Error ? error.message : 'unknown')
   return json({ error: 'Ошибка сервера. Проверьте конфигурацию и хранилище.' }, 500)
 }
