@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
+const sharp = require('sharp');
 let auth = {}, store = {}, projects = {}, analytics = {}, http = {};
 try { auth = require('../.test-build/lib/admin-auth.js'); store = require('../.test-build/lib/admin-store.js'); projects = require('../.test-build/lib/admin-projects.js'); analytics = require('../.test-build/lib/admin-analytics.js'); http = require('../.test-build/lib/admin-http.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 let dir;
@@ -73,10 +74,19 @@ test('image validation rejects SVG, traversal and incompatible magic; safe image
   assert.equal(typeof projects.uploadImages, 'function');
   await assert.rejects(() => projects.uploadImages([new File(['<svg/>'], 'x.svg', { type: 'image/svg+xml' })]));
   await assert.rejects(() => projects.uploadImages([new File(['not png'], 'x.png', { type: 'image/png' })]));
-  const data = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZe8AAAAASUVORK5CYII=', 'base64');
+  const data = await sharp({ create: { width: 2600, height: 1300, channels: 3, background: '#aabbcc' } }).png().toBuffer();
   const [url] = await projects.uploadImages([new File([data], '../../x.png', { type: 'image/png' })]);
-  assert.match(url, /^\/media\/[a-f0-9-]+\.png$/);
-  assert.equal((await projects.readMedia(url.slice(7))).data.length, data.length);
+  assert.match(url, /^\/media\/[a-f0-9-]+\.webp$/);
+  const saved = await projects.readMedia(url.slice(7));
+  const meta = await sharp(saved.data).metadata();
+  assert.equal(saved.contentType, 'image/webp');
+  assert.equal(meta.width, 2200);
+  assert.equal(meta.height, 1100);
+  assert.equal(meta.format, 'webp');
+  const before = await fs.readdir(path.join(dir, 'uploads'));
+  await assert.rejects(() => projects.uploadImages([new File([data], 'good.png'), new File(['broken'], 'bad.png')]));
+  assert.deepEqual(await fs.readdir(path.join(dir, 'uploads')), before);
+  await assert.rejects(() => projects.uploadImages([new File([Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0])], 'bad.png')]));
   await assert.rejects(() => projects.readMedia('../projects.json'));
 });
 test('same-origin requests and bounded bodies reject cross-site and oversized submissions', async () => {
@@ -164,4 +174,10 @@ test('explicit additional origins work without relying on Railway runtime hostna
       if (value === undefined) delete process.env[name]; else process.env[name] = value;
     }
   }
+});
+
+test('storage exhaustion returns an actionable 507 response', async () => {
+  const response = http.apiError(Object.assign(new Error('disk full'), { code: 'ENOSPC' }));
+  assert.equal(response.status, 507);
+  assert.match((await response.json()).error, /Хранилище заполнено/);
 });

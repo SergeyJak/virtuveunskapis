@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, writeFile, unlink } from 'node:fs/promises'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 
@@ -27,8 +27,13 @@ export async function mutateDocument<T>(name: string, fallback: T, change: (valu
     await mkdir(dir, { recursive: true, mode: 0o700 })
     const next = await change(await readDocument(name, fallback))
     const temporary = `${key}.${randomUUID()}.tmp`
-    await writeFile(temporary, JSON.stringify(next), { mode: 0o600 })
-    await rename(temporary, key)
+    try {
+      await writeFile(temporary, JSON.stringify(next), { mode: 0o600, flag: 'wx' })
+      await rename(temporary, key)
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') await unlink(temporary).catch(() => {})
+      throw error
+    }
     return next
   })
   queues.set(key, operation)
