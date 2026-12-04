@@ -1,5 +1,6 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile, unlink, statfs } from 'node:fs/promises'
 import path from 'node:path'
+import sharp from 'sharp'
 import { randomUUID } from 'node:crypto'
 import { projects as originals, categories, type Project } from '../data/site'
 import { AdminError, dataDir, mutateDocument, readDocument } from './admin-store'
@@ -58,17 +59,65 @@ function imageType(data: Buffer) {
   if (data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') return 'webp'
   throw new AdminError('Разрешены только JPEG, PNG и WebP. SVG не поддерживается.')
 }
-export async function uploadImages(files: File[]) {
+// Serialize upload batches so the space check and rollback cannot race each other.
+let uploadQueue: Promise<unknown> = Promise.resolve()
+const STORAGE_RESERVE = 8 * 1024 * 1024
+
+export async function optimizeImage(data: Buffer) {
+  imageType(data)
+  try {
+    const source = sharp(data, { limitInputPixels: 60_000_000, failOn: 'error' })
+    const metadata = await source.metadata()
+    if ((metadata.pages || 1) > 1) throw new AdminError('Анимированные фотографии не поддерживаются.')
+    const result = await source.rotate().resize(2200, 2200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 84, effort: 4 }).toBuffer()
+    // Browser-compressed WebP needs no second lossy encode if it is already small.
+    if (metadata.format === 'webp' && (metadata.width || 0) <= 2200 && (metadata.height || 0) <= 2200 &&
+        (!metadata.orientation || metadata.orientation === 1) && data.length <= result.length && data.length <= 1_500_000) return data
+    return result
+  } catch (error) {
+    if (error instanceof AdminError) throw error
+    throw new AdminError('Не удалось обработать фотографию. Проверьте формат и размер изображения.')
+  }
+}
+
+async function persistImages(files: File[]) {
   if (!files.length || files.length > 10) throw new AdminError('Загрузите от 1 до 10 фотографий за раз.')
-  const prepared = await Promise.all(files.map(async file => {
-    if (file.size > 8 * 1024 * 1024 || !file.size) throw new AdminError('Размер фотографии: от 1 байта до 8 МБ.')
-    const data = Buffer.from(await file.arrayBuffer())
-    return { data, name: `${randomUUID()}.${imageType(data)}` }
-  }))
+  const prepared: { data: Buffer; name: string }[] = []
+  for (const file of files) {
+    if (file.size > 8 * 1024 * 1024 || !file.size) throw new AdminError('Размер фотографии: от 1 байта до 8 МБ.', 413)
+    const data = await optimizeImage(Buffer.from(await file.arrayBuffer()))
+    prepared.push({ data, name: `${randomUUID()}.webp` })
+  }
   const dir = path.join(/* turbopackIgnore: true */ dataDir(true), 'uploads')
   await mkdir(dir, { recursive: true, mode: 0o700 })
-  for (const file of prepared) await writeFile(path.join(dir, file.name), file.data, { flag: 'wx', mode: 0o600 })
+  const space = await statfs(dir)
+  if (space.bavail * space.bsize < STORAGE_RESERVE + prepared.reduce((sum, file) => sum + file.data.length, 0)) {
+    throw new AdminError('Недостаточно места в хранилище фотографий. Обратитесь к администратору.', 507)
+  }
+  const attempted: string[] = []
+  try {
+    for (const file of prepared) {
+      const target = path.join(dir, file.name)
+      try {
+        await writeFile(target, file.data, { flag: 'wx', mode: 0o600 })
+        attempted.push(target)
+      } catch (error) {
+        // A failed write can leave a partial new file. Never unlink an existing collision.
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') attempted.push(target)
+        throw error
+      }
+    }
+  } catch (error) {
+    await Promise.allSettled(attempted.map(target => unlink(target)))
+    throw error
+  }
   return prepared.map(file => `/media/${file.name}`)
+}
+
+export function uploadImages(files: File[]) {
+  const operation = uploadQueue.catch(() => {}).then(() => persistImages(files))
+  uploadQueue = operation
+  return operation
 }
 export async function readMedia(name: string) {
   if (!mediaPattern.test(name)) throw new AdminError('Файл не найден.', 404)
