@@ -181,3 +181,12 @@ test('storage exhaustion returns an actionable 507 response', async () => {
   assert.equal(response.status, 507);
   assert.match((await response.json()).error, /Хранилище заполнено/);
 });
+
+test('original photos up to 100 MiB are accepted for browser compression', () => {
+  const limits = require('../.test-build/lib/admin-upload-limits.js');
+  const file = size => ({ size, type: 'image/jpeg' });
+  for (const size of [8, 9, 40, 41, 100]) assert.doesNotThrow(() => limits.validateOriginalPhoto(file(size * 1024 * 1024)));
+  assert.throws(() => limits.validateOriginalPhoto(file(100 * 1024 * 1024 + 1)), /100/);
+  assert.throws(() => limits.validateOriginalPhoto(file(0)));
+  assert.throws(() => limits.validateOriginalPhoto({ size: 10, type: 'image/svg+xml' }));
+});
