@@ -190,3 +190,45 @@ test('original photos up to 100 MiB are accepted for browser compression', () =>
   assert.throws(() => limits.validateOriginalPhoto(file(0)));
   assert.throws(() => limits.validateOriginalPhoto({ size: 10, type: 'image/svg+xml' }));
 });
+
+test('bulk publication changes only selected drafts and preserves their metadata', async () => {
+  const base = (await projects.getProjects())[0];
+  const a = await projects.saveProject({ title: 'A', description: 'Details', categorySlug: 'kitchens', images: [base.cover], published: false, order: 10 });
+  const b = await projects.saveProject({ title: 'B', categorySlug: 'bathrooms', images: [base.cover], published: false, order: 20 });
+  const c = await projects.saveProject({ title: 'C', categorySlug: 'wardrobes', images: [base.cover], published: false });
+  await projects.saveProject({ ...base, published: false });
+  const selected = await projects.publishProjects([a.slug, b.slug, base.slug]);
+  assert.equal(selected.length, 3);
+  assert.deepEqual(selected.find(p => p.slug === a.slug), { ...a, published: true });
+  assert.deepEqual(selected.find(p => p.slug === b.slug), { ...b, published: true });
+  const live = await projects.getProjects();
+  assert.ok([a, b, base].every(p => live.some(row => row.slug === p.slug)));
+  assert.ok(!live.some(p => p.slug === c.slug));
+  assert.deepEqual(await projects.publishProjects([a.slug]), [{ ...a, published: true }]);
+});
+test('bulk publication rejects invalid and missing selections without partial writes', async () => {
+  const cover = (await projects.getProjects())[0].cover;
+  const draft = await projects.saveProject({ title: 'Draft', categorySlug: 'kitchens', images: [cover], published: false });
+  const before = await fs.readFile(path.join(dir, 'projects.json'), 'utf8');
+  for (const invalid of [null, [], [draft.slug, draft.slug], [draft.slug, '../bad'], [draft.slug, 'unknown-project'], [false]]) {
+    await assert.rejects(() => projects.publishProjects(invalid));
+    assert.equal(await fs.readFile(path.join(dir, 'projects.json'), 'utf8'), before);
+  }
+  assert.ok(!(await projects.getProjects()).some(p => p.slug === draft.slug));
+});
+test('bulk publication preserves concurrent edits and rejects missing media atomically', async () => {
+  const cover = (await projects.getProjects())[0].cover;
+  const a = await projects.saveProject({ title: 'Draft A', categorySlug: 'kitchens', images: [cover], published: false });
+  const raw = await sharp({ create: { width: 10, height: 10, channels: 3, background: '#ffffff' } }).png().toBuffer();
+  const [image] = await projects.uploadImages([new File([raw], 'photo.png')]);
+  const b = await projects.saveProject({ title: 'Draft B', categorySlug: 'bathrooms', images: [image], published: false });
+  await fs.unlink(path.join(dir, 'uploads', image.slice(7)));
+  const before = await fs.readFile(path.join(dir, 'projects.json'), 'utf8');
+  await assert.rejects(() => projects.publishProjects([a.slug, b.slug]));
+  assert.equal(await fs.readFile(path.join(dir, 'projects.json'), 'utf8'), before);
+  await projects.saveProject({ ...a, title: 'Edited title', description: 'New description' });
+  await projects.publishProjects([a.slug]);
+  const saved = (await projects.getProjects()).find(p => p.slug === a.slug);
+  assert.equal(saved.title, 'Edited title');
+  assert.equal(saved.description, 'New description');
+});
