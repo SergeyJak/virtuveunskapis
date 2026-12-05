@@ -52,8 +52,13 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
     if (picker === null) return
     const dialog = pickerRef.current
     if (!dialog) return
+    const previousOverflow = document.body.style.overflow
     if (!dialog.open) dialog.showModal()
-    return () => { if (dialog.open) dialog.close() }
+    document.body.style.overflow = 'hidden'
+    return () => {
+      if (dialog.open) dialog.close()
+      document.body.style.overflow = previousOverflow
+    }
   }, [picker])
   function openPicker(index: number) {
     if (locked || index > photos.length || index >= 3) return
@@ -121,7 +126,7 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
         <button type="button" className={styles.iconButton} onClick={() => setPicker(null)} aria-label="Закрыть выбор фото"><X size={20}/></button>
       </div>
       <div className={heroStyles.pickerToolbar}>
-        <label className={styles.search}><Search size={17}/><input autoFocus aria-label="Поиск фотографий по названию проекта" placeholder="Поиск по названию проекта" value={search} onChange={event => { setSearch(event.target.value); setLimit(36) }}/></label>
+        <label className={styles.search}><Search size={17}/><input aria-label="Поиск фотографий по названию проекта" placeholder="Поиск по названию проекта" value={search} onChange={event => { setSearch(event.target.value); setLimit(36) }}/></label>
         <span className={styles.muted}>Найдено: {matching.length}</span>
       </div>
       <div className={heroStyles.pickerScroll}>
