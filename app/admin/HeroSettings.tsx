@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUp, Check, Plus, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import { ArrowDown, ArrowUp, Check, ImagePlus, Plus, Search, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
 import type { HeroPhoto } from '@/lib/admin-hero'
 import styles from './admin.module.css'
@@ -15,6 +16,10 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [picker, setPicker] = useState<number | null>(null)
+  const [search, setSearch] = useState('')
+  const [limit, setLimit] = useState(36)
+  const pickerRef = useRef<HTMLDialogElement>(null)
   const kitchens = projects.filter(p => p.published && p.categorySlug === 'kitchens')
   const locked = disabled || loading || saving || !ready
   const dirty = JSON.stringify(photos) !== JSON.stringify(saved)
@@ -41,10 +46,34 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
     })
     setNotice('')
   }
-  function add() {
-    const project = kitchens.find(p => p.images.some(image => !photos.some(photo => photo.image === image)))
-    const image = project?.images.find(image => !photos.some(photo => photo.image === image))
-    if (project && image) { setPhotos(previous => [...previous, { slug: project.slug, image, mobilePosition: 'center' }]); setNotice('') }
+  const gallery = kitchens.flatMap(project => project.images.map((image, index) => ({ project, image, index })))
+  const matching = gallery.filter(({ project }) => project.title.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
+  useEffect(() => {
+    if (picker === null) return
+    const dialog = pickerRef.current
+    if (!dialog) return
+    const previousOverflow = document.body.style.overflow
+    if (!dialog.open) dialog.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      if (dialog.open) dialog.close()
+      document.body.style.overflow = previousOverflow
+    }
+  }, [picker])
+  function openPicker(index: number) {
+    if (locked || index > photos.length || index >= 3) return
+    setSearch(''); setLimit(36); setPicker(index)
+  }
+  function choosePhoto(project: ManagedProject, image: string) {
+    if (picker === null || locked || picker >= 3 || picker > photos.length || !project.published || !project.images.includes(image)) return
+    if (photos.some((photo, i) => i !== picker && photo.image === image)) return
+    const chosen: HeroPhoto = { slug: project.slug, image, mobilePosition: 'center' }
+    setPhotos(previous => {
+      if (previous.some((photo, i) => i !== picker && photo.image === image)) return previous
+      if (picker === previous.length && previous.length < 3) return [...previous, chosen]
+      return previous.map((photo, i) => i === picker ? (photo.image === image && photo.slug === project.slug ? photo : chosen) : photo)
+    })
+    setNotice(''); setPicker(null)
   }
   async function save() {
     if (locked || invalid || !dirty) return
@@ -69,17 +98,8 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
           </div>
           <div className={heroStyles.fields}>
             <strong>Фото {index + 1}{index === 0 ? ' · основное' : ''}</strong>
-            <label>Проект<select disabled={locked} value={photo.slug} onChange={event => {
-              const next = kitchens.find(p => p.slug === event.target.value)
-              if (next) change(index, { slug: next.slug, image: next.images.find(image => !photos.some((p, i) => i !== index && p.image === image)) || next.cover })
-            }}>
-              {!project && <option value={photo.slug}>Проект скрыт или недоступен</option>}
-              {kitchens.map(p => <option key={p.slug} value={p.slug}>{p.title} · {p.slug}</option>)}
-            </select></label>
-            <label>Фотография<select disabled={locked || !project} value={photo.image} onChange={e => change(index, { image: e.target.value })}>
-              {!valid && <option value={photo.image}>Фото недоступно</option>}
-              {project?.images.map((image, i) => <option key={image} value={image} disabled={photos.some((p, j) => j !== index && p.image === image)}>Фото {i + 1}</option>)}
-            </select></label>
+            <p className={styles.muted}>{valid ? project?.title : 'Фото недоступно — выберите другое'}</p>
+            <button type="button" className={styles.secondary} disabled={locked} onClick={() => openPicker(index)}><ImagePlus size={16}/>Заменить фото</button>
             <label>Кадр на телефоне<select disabled={locked} value={photo.mobilePosition} onChange={e => change(index, { mobilePosition: e.target.value as HeroPhoto['mobilePosition'] })}>
               <option value="left">Левая часть</option><option value="center">Центр</option><option value="right">Правая часть</option>
             </select></label>
@@ -95,10 +115,34 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
       {error && <p className={styles.error} role="alert">{error}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}
       <div className={heroStyles.actions}>
-        <button type="button" className={styles.secondary} disabled={locked || photos.length >= 3 || !kitchens.some(p => p.images.some(image => !photos.some(photo => photo.image === image)))} onClick={add}><Plus size={16}/>Добавить фото</button>
+        <button type="button" className={styles.secondary} disabled={locked || photos.length >= 3 || !kitchens.some(p => p.images.some(image => !photos.some(photo => photo.image === image)))} onClick={() => openPicker(photos.length)}><Plus size={16}/>Добавить фото</button>
         <button type="button" className={styles.primary} disabled={locked || invalid || !dirty} onClick={() => void save()}><Check size={16}/>{saving ? 'Сохраняем…' : 'Сохранить'}</button>
         {dirty && <button type="button" className={styles.secondary} disabled={locked} onClick={() => { setPhotos(saved); setNotice('') }}>Отмена</button>}
       </div>
     </div>
+    {picker !== null && <dialog ref={pickerRef} className={heroStyles.picker} aria-labelledby="hero-picker-title" onCancel={event => { event.preventDefault(); setPicker(null) }} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setPicker(null) } }}>
+      <div className={heroStyles.pickerHeader}>
+        <div><h2 id="hero-picker-title">Выберите фотографию</h2><p className={styles.muted}>Нажмите на нужное фото. Уже выбранные фотографии отмечены.</p></div>
+        <button type="button" className={styles.iconButton} onClick={() => setPicker(null)} aria-label="Закрыть выбор фото"><X size={20}/></button>
+      </div>
+      <div className={heroStyles.pickerToolbar}>
+        <label className={styles.search}><Search size={17}/><input aria-label="Поиск фотографий по названию проекта" placeholder="Поиск по названию проекта" value={search} onChange={event => { setSearch(event.target.value); setLimit(36) }}/></label>
+        <span className={styles.muted}>Найдено: {matching.length}</span>
+      </div>
+      <div className={heroStyles.pickerScroll}>
+        <div className={heroStyles.pickerGrid}>
+          {matching.slice(0, limit).map(({ project, image, index }) => {
+            const selectedIndex = photos.findIndex(photo => photo.image === image)
+            const unavailable = selectedIndex !== -1 && selectedIndex !== picker
+            return <button type="button" key={project.slug + ':' + image} className={heroStyles.choice} disabled={locked || unavailable} aria-label={project.title + ', фото ' + (index + 1) + (selectedIndex !== -1 ? ', выбрано' : '')} onClick={() => choosePhoto(project, image)}>
+              <div className={heroStyles.thumbnail}><Image src={image} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1000px) 30vw, 220px" loading="lazy"/>{selectedIndex !== -1 && <span className={heroStyles.chosen}><Check size={14}/> {selectedIndex + 1}</span>}</div>
+              <span className={heroStyles.choiceTitle}>{project.title}</span><small>Фото {index + 1}</small>
+            </button>
+          })}
+        </div>
+        {!matching.length && <p className={styles.empty}>Фотографии не найдены.</p>}
+        {matching.length > limit && <button type="button" className={`${styles.secondary} ${heroStyles.more}`} onClick={() => setLimit(n => n + 36)}>Показать ещё ({matching.length - limit})</button>}
+      </div>
+    </dialog>}
   </details>
 }
