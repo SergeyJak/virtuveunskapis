@@ -25,6 +25,8 @@ export function HomeHero({ photos, lang }: { photos: HeroPhoto[]; lang: Locale }
   const [failed, setFailed] = useState<number[]>([])
   const [error, setError] = useState(false)
 
+  const canMove = slides.some((_, index) => index !== active && !failed.includes(index))
+
   function choose(index: number) {
     if (index === active || requested !== null || failed.includes(index)) return
     setError(false)
@@ -49,7 +51,7 @@ export function HomeHero({ photos, lang }: { photos: HeroPhoto[]; lang: Locale }
             setLoaded(previous => previous.includes(index) ? previous : [...previous, index])
             if (requested === index) { setActive(index); setRequested(null) }
           }} onError={() => {
-            setFailed(previous => [...previous, index])
+            setFailed(previous => previous.includes(index) ? previous : [...previous, index])
             if (requested === index) { setRequested(null); setError(true) }
           }}/>
         </div>
@@ -67,10 +69,10 @@ export function HomeHero({ photos, lang }: { photos: HeroPhoto[]; lang: Locale }
       </div>
     </div>
     {slides.length > 1 && <div className={`container ${styles.controls}`} role="group" aria-label={t.gallery}>
-      <button type="button" onClick={() => move(-1)} disabled={requested !== null || failed.length >= slides.length - 1} aria-label={t.previous}><ChevronLeft size={20}/></button>
+      <button type="button" onClick={() => move(-1)} disabled={requested !== null || !canMove} aria-label={t.previous}><ChevronLeft size={20}/></button>
       <span className={styles.count} aria-live="polite">{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
       <div className={styles.dots}>{slides.map((slide, index) => <button key={slide.image} type="button" className={index === active ? styles.dotActive : ''} disabled={requested !== null || failed.includes(index)} aria-label={`${t.photo} ${index + 1}`} aria-pressed={index === active} onClick={() => choose(index)}/>)}</div>
-      <button type="button" onClick={() => move(1)} disabled={requested !== null || failed.length >= slides.length - 1} aria-label={t.next}><ChevronRight size={20}/></button>
+      <button type="button" onClick={() => move(1)} disabled={requested !== null || !canMove} aria-label={t.next}><ChevronRight size={20}/></button>
       {error && <span role="status" className={styles.error}>{t.unavailable}</span>}
     </div>}
   </section>
