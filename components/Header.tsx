@@ -60,11 +60,11 @@ export function Header({ lang = 'lv', hero = false }: { lang?: Locale; hero?: bo
       <Link href={withLocale('/', lang)} className={styles.brand} aria-label="Virtuve un Skapis">{hero ? <span className={styles.heroLogo}>
         <img src="/logo/logo-original.png" alt="Virtuve un Skapis" width={433} height={160} />
         <svg className={styles.heroMark} viewBox="0 0 433 160" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
+          <g transform="translate(2 10) scale(.83 .86)" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
             <path d="M18 154V57L68 8l52 51v95H41V13l51 50v43"/>
             <path d="M58 154v-35h21v35"/>
           </g>
-          <path d="M129 24v112" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".8"/>
+          <path d="M119 24v112" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".8"/>
         </svg>
         <span className={styles.heroTagline} aria-hidden="true"/>
       </span> : <img src="/logo/logo-original.png" alt="Virtuve un Skapis" width={433} height={160} />}</Link>
