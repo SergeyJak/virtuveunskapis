@@ -23,3 +23,5 @@
 .editorBackdrop .error{margin:16px 16px 0}
 @media(max-width:800px){.publicationStats>button{padding:16px}.editorBackdrop{padding:12px}.bulkBar{padding:10px 12px}}
 @media(max-width:480px){.publicationStats>button{padding:13px 10px}.publicationStats>button span{overflow-wrap:anywhere}.bulkActions{width:100%}.bulkActions .primary{flex:1}.bulkActions button{min-height:42px}.editorBackdrop{padding:8px;scrollbar-gutter:auto}}
+
+.categoryPhotoSettings{margin-bottom:20px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.categoryPhotoSettings>summary{padding:16px 6px;cursor:pointer;font-weight:600}.categoryPhotoSettings>details{margin-bottom:12px}
