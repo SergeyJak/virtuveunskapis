@@ -232,3 +232,38 @@ test('bulk publication preserves concurrent edits and rejects missing media atom
   assert.equal(saved.title, 'Edited title');
   assert.equal(saved.description, 'New description');
 });
+
+test('hero settings preserve photo order and mobile crop, reject invalid selections and hide unpublished or removed photos', async () => {
+  const hero = require('../.test-build/lib/admin-hero.js');
+  const cover = (await projects.getProjects())[0].cover;
+  const kitchen = await projects.saveProject({ title: 'Featured kitchen', categorySlug: 'kitchens', images: [cover], published: true });
+  const raw = await sharp({ create: { width: 40, height: 30, channels: 3, background: '#aabbcc' } }).png().toBuffer();
+  const [image] = await projects.uploadImages([new File([raw], 'hero.png')]);
+  const second = await projects.saveProject({ title: 'Second kitchen', categorySlug: 'kitchens', images: [image], published: true });
+  const bathroom = await projects.saveProject({ title: 'Bathroom', categorySlug: 'bathrooms', images: [cover], published: true });
+  const first = { slug: kitchen.slug, image: cover, mobilePosition: 'left' };
+  const last = { slug: second.slug, image, mobilePosition: 'right' };
+  assert.deepEqual(await hero.getHeroPhotos(await projects.getProjects()), []);
+  await hero.saveHeroPhotos([last, first]);
+  assert.deepEqual(await hero.readHeroPhotos(), [last, first]);
+  assert.deepEqual(await hero.getHeroPhotos(await projects.getProjects()), [last, first]);
+  for (const invalid of [[first, first], [first, { ...last, mobilePosition: 'invalid' }], [{ ...first, slug: bathroom.slug }], [{ ...last, image: 'https://external.test/photo.jpg' }], [{ ...first, slug: 'missing' }], null]) {
+    await assert.rejects(() => hero.saveHeroPhotos(invalid));
+    assert.deepEqual(await hero.readHeroPhotos(), [last, first]);
+  }
+  await projects.saveProject({ ...kitchen, published: false });
+  assert.deepEqual(await hero.getHeroPhotos(await projects.getProjects()), [last]);
+  await assert.rejects(() => hero.saveHeroPhotos([first]));
+  await projects.saveProject({ ...second, images: [cover] });
+  assert.deepEqual(await hero.getHeroPhotos(await projects.getProjects()), []);
+  await hero.saveHeroPhotos([]);
+  assert.deepEqual(await hero.readHeroPhotos(), []);
+});
+test('corrupt hero settings do not break public homepage and are not overwritten', async () => {
+  const hero = require('../.test-build/lib/admin-hero.js');
+  const broken = '[{"slug":"bad"}]';
+  await fs.writeFile(path.join(dir, 'hero.json'), broken);
+  assert.deepEqual(await hero.getHeroPhotos(await projects.getProjects()), []);
+  await assert.rejects(() => hero.saveHeroPhotos([]));
+  assert.equal(await fs.readFile(path.join(dir, 'hero.json'), 'utf8'), broken);
+});

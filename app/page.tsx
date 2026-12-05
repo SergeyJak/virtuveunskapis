@@ -5,6 +5,8 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { ProjectCard } from '@/components/ProjectCard'
 import { getProjects } from '@/lib/admin-projects'
+import { getHeroPhotos } from '@/lib/admin-hero'
+import { HomeHero } from '@/components/HomeHero'
 
 export const dynamic = 'force-dynamic'
 import { copy, normalizeLocale, withLocale, type Locale } from '@/data/i18n'
@@ -30,9 +32,10 @@ const icons=[DraftingCompass,Sparkles,ShieldCheck,Timer]
 
 export default async function HomePage({searchParams}:{searchParams:Promise<{lang?:string}>}) {
  const projects = await getProjects()
+ const heroPhotos = await getHeroPhotos(projects)
  const {lang:rawLang}=await searchParams; const lang=normalizeLocale(rawLang); const t=copy[lang]; const advantages=advantageCopy[lang]; const categories=categoryData.map(([href,image],index)=>({href,image,title:categoryNames[lang][index]}))
  return <>
-  <div className="hero-shell hero-shell-home"><Header lang={lang}/><main id="main-content"><section className="hero"><Image className="hero-image" src="/images/hero.jpg" alt={t.home.heroTitle.join(' ')} fill priority sizes="100vw"/><div className="hero-shade hero-shade-home"/><div className="container hero-content"><h1>{t.home.heroTitle.map(line=><span key={line}>{line}<br/></span>)}</h1><p>{t.home.heroText}</p><div className="hero-buttons"><Link className="button button-primary" href={withLocale('/portfolio',lang)}>{t.home.projectsCta} <ArrowRight size={18}/></Link><Link className="button button-ghost" href={withLocale('/contacts',lang)}>{t.home.contactCta}</Link></div></div></section></main></div>
+  <div className="hero-shell hero-shell-home"><Header lang={lang}/><main id="main-content"><HomeHero key={heroPhotos.map(photo => photo.image + photo.mobilePosition).join('|')} photos={heroPhotos} lang={lang}/></main></div>
   <section id="about" className={aboutStyles.section}><div className={`container ${aboutStyles.inner}`}><div><p className={aboutStyles.eyebrow}>{t.home.aboutEyebrow}</p><h2 className={aboutStyles.title}>{t.home.aboutTitle}</h2></div><div className={aboutStyles.content}><p className={aboutStyles.lead}>{t.home.aboutLead}</p><p className={aboutStyles.text}>{t.home.aboutText}</p><div className={aboutStyles.stats}>{t.home.stats.map(([value,label])=><div key={value} className={aboutStyles.stat}><strong>{value}</strong><span>{label}</span></div>)}</div></div></div></section>
   <section className={advantageStyles.section}><div className={`container ${advantageStyles.inner}`}><div className={advantageStyles.heading}><div><p className={advantageStyles.eyebrow}>{advantages.eyebrow}</p><h2 className={advantageStyles.title}>{advantages.title}</h2></div><p className={advantageStyles.intro}>{advantages.intro}</p></div><div className={advantageStyles.grid}>{advantages.items.map(([label,title,description],index)=><article className={advantageStyles.item} key={label}><span className={advantageStyles.number}>0{index+1} · {label}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
   <section className="section"><div className="container"><div className="section-heading"><h2>{t.home.categoriesTitle}</h2><Link href={withLocale('/portfolio',lang)}>{t.home.allProjects} →</Link></div><div className="category-grid">{categories.map(category=><Link key={category.title} className="category-card" href={withLocale(category.href,lang)}><Image src={category.image} alt={category.title} fill sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw"/><div className="category-overlay"><h3>{category.title}</h3><span>→</span></div></Link>)}</div></div></section>
