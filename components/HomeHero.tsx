@@ -37,6 +37,10 @@ export function HomeHero({ photos, lang }: { photos: HeroPhoto[]; lang: Locale }
     sync()
     document.addEventListener('visibilitychange', sync)
     media.addEventListener('change', sync)
+    if (!('IntersectionObserver' in window)) {
+      setInViewport(true)
+      return () => { document.removeEventListener('visibilitychange', sync); media.removeEventListener('change', sync) }
+    }
     const observer = new IntersectionObserver(entries => setInViewport(entries.some(entry => entry.isIntersecting)), { threshold: 0 })
     if (heroRef.current) observer.observe(heroRef.current)
     return () => {
@@ -75,6 +79,12 @@ export function HomeHero({ photos, lang }: { photos: HeroPhoto[]; lang: Locale }
     }, imageTimeout)
     return () => window.clearTimeout(timer)
   }, [requested, canRotate, loaded, failed])
+
+  useEffect(() => {
+    if (previous === null) return
+    const timer = window.setTimeout(() => setFrame(current => ({ ...current, previous: null })), 1300)
+    return () => window.clearTimeout(timer)
+  }, [previous, active])
 
   return <section ref={heroRef} className={styles.hero}>
     <div className={styles.photos} aria-hidden="true">
