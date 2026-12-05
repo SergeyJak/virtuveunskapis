@@ -86,7 +86,7 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
   return <details className={heroStyles.settings}>
     <summary>Фотографии главной страницы <span>{ready ? photos.length + ' / 3' : ''}</span></summary>
     <div className={heroStyles.body}>
-      <p className={styles.muted}>Выберите до трёх фотографий опубликованных кухонь. Первая открывается сразу, остальные можно листать. Если ничего не выбрано, используется текущая обложка сайта.</p>
+      <p className={styles.muted}>Выберите до трёх фотографий опубликованных кухонь. Первая открывается сразу, остальные автоматически меняются примерно каждые 8 секунд. Если ничего не выбрано, используется текущая обложка сайта.</p>
       {loading && <p role="status">Загружаем настройки…</p>}
       {photos.map((photo, index) => {
         const project = kitchens.find(p => p.slug === photo.slug)
