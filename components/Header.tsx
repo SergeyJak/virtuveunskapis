@@ -8,7 +8,7 @@ import { navigation } from '@/data/site'
 import { copy, type Locale, withLocale } from '@/data/i18n'
 import styles from './Header.module.css'
 
-export function Header({ lang = 'lv' }: { lang?: Locale }) {
+export function Header({ lang = 'lv', hero = false }: { lang?: Locale; hero?: boolean }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const t = copy[lang]
@@ -55,9 +55,19 @@ export function Header({ lang = 'lv' }: { lang?: Locale }) {
     setOpen(false)
   }
 
-  return <header className={styles.header}>
+  return <header className={`${styles.header} ${hero ? styles.heroHeader : ''}`}>
     <div className={`container ${styles.inner}`}>
-      <Link href={withLocale('/', lang)} className={styles.brand} aria-label="Virtuve un Skapis"><img src="/logo/logo-original.png" alt="Virtuve un Skapis" width={433} height={160} /></Link>
+      <Link href={withLocale('/', lang)} className={styles.brand} aria-label="Virtuve un Skapis">{hero ? <span className={styles.heroLogo}>
+        <img src="/logo/logo-original.png" alt="Virtuve un Skapis" width={433} height={160} />
+        <svg className={styles.heroMark} viewBox="0 0 433 160" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M18 154V57L68 8l52 51v95H41V13l51 50v43"/>
+            <path d="M58 154v-35h21v35"/>
+          </g>
+          <path d="M129 24v112" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".8"/>
+        </svg>
+        <span className={styles.heroTagline} aria-hidden="true"/>
+      </span> : <img src="/logo/logo-original.png" alt="Virtuve un Skapis" width={433} height={160} />}</Link>
       <nav className={styles.desktopNav} aria-label="Navigation">{headerNavigation.map((item) => <Link onClick={(event) => handlePortfolioNavigation(event, item.href)} key={item.href + item.label} href={localize(item.href)} className={`${styles.navLink} ${isActive(item.href) ? styles.navLinkActive : ''}`} aria-current={isActive(item.href) ? 'page' : undefined}>{labels[item.label] ?? item.label}</Link>)}</nav>
       <div className={styles.actions}><div className={styles.languages} aria-label="Language">{languages}</div><Link className={styles.cta} href={withLocale('/contacts', lang)}>{t.nav.contactCta}</Link><button className={styles.menuButton} type="button" onClick={() => setOpen(v => !v)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button></div>
     </div>

@@ -157,3 +157,86 @@
 @media (prefers-reduced-motion: reduce) {
   .navLink, .navLink::after, .cta, .quickContact { transition: none; }
 }
+
+/* Homepage: keep the original wordmark legible over every hero photograph. */
+.heroHeader::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 150px;
+  background: linear-gradient(180deg,rgba(16,14,11,.62),rgba(16,14,11,.24) 60%,transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.heroHeader .brand, .heroHeader .menuButton {
+  background: rgba(26,23,19,.78);
+  border: 1px solid rgba(229,212,187,.36);
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0,0,0,.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.heroHeader .brand {
+  justify-self: start;
+  height: auto;
+  min-width: 0;
+  padding: 8px 11px;
+  margin-block: 10px;
+  overflow: visible;
+}
+.heroLogo {
+  display: block;
+  position: relative;
+  color: #efc78d;
+  width: 188px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.heroHeader .heroLogo img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  clip-path: inset(0 0 0 30%);
+  filter: brightness(1.4);
+}
+.heroMark, .heroTagline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@supports ((mask-image: url('/logo/logo-original.png')) or (-webkit-mask-image: url('/logo/logo-original.png'))) {
+  .heroTagline {
+    background: #efc78d;
+    -webkit-mask: url('/logo/logo-original.png') center / 100% 100% no-repeat;
+    mask: url('/logo/logo-original.png') center / 100% 100% no-repeat;
+    clip-path: inset(78% 0 0 30%);
+  }
+}
+.heroHeader .menuButton {
+  width: 52px;
+  height: 52px;
+}
+.heroHeader .menuButton svg { width: 27px; height: 27px; stroke-width: 2; }
+.heroHeader .brand:focus-visible, .heroHeader .menuButton:focus-visible {
+  outline: 2px solid #efc78d;
+  outline-offset: 4px;
+}
+.heroHeader .navLink { color: #fff; }
+.heroHeader .language { color: rgba(255,255,255,.82); }
+@media (min-width: 981px) and (max-width: 1120px) {
+  .heroHeader .inner { gap: 14px; }
+  .heroHeader .heroLogo { width: 156px; }
+}
+@media (max-width: 980px) {
+  .heroHeader .brand { margin-block: 10px; }
+  .heroHeader .heroLogo { width: 190px; max-width: 58vw; }
+}
+@media (max-width: 640px) {
+  .heroHeader .inner { gap: 12px; }
+  .heroHeader .brand { padding: 9px 10px; border-radius: 11px; }
+  .heroHeader .heroLogo { width: 184px; max-width: 54vw; }
+  .heroHeader .menuButton { border-radius: 11px; }
+}
