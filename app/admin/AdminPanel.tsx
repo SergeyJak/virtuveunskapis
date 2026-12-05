@@ -159,7 +159,7 @@ export function AdminPanel() {
       const result = await api('projects', { method: 'POST', body: JSON.stringify(draft) })
       const saved = result.project as ManagedProject
       setProjects(rows => [...rows.filter(p => p.slug !== saved.slug), saved].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug)))
-      if (saved.published) setSelected(ids => ids.filter(id => id !== saved.slug))
+      if (saved.published || (category && saved.categorySlug !== category) || (projectSearch && !saved.title.toLowerCase().includes(projectSearch.toLowerCase()))) setSelected(ids => ids.filter(id => id !== saved.slug))
       setDraft(null); setDirty(false); setNotice('Проект сохранён. Изменения уже доступны на сайте.')
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
@@ -237,7 +237,7 @@ export function AdminPanel() {
       <div className={styles.sidebarBottom}><a href="/" target="_blank" rel="noreferrer"><ExternalLink size={16}/>Открыть сайт</a><button onClick={logout} disabled={busy || editorOpen}><LogOut size={16}/>Выйти</button><small>Администратор · защищённый доступ</small></div>
     </aside>
     <main id="main-content" className={styles.main}>
-      <header className={styles.header}><div><p className={styles.eyebrow}>ВАШЕ РАБОЧЕЕ ПРОСТРАНСТВО</p><h1>{tab === 'projects' ? 'Проекты и фотографии' : 'Посетители сайта'}</h1><p className={styles.muted}>{tab === 'projects' ? 'Показывайте лучшие работы. Обновления появляются сразу после сохранения.' : 'Кто приходит на сайт, что смотрит и как связывается с вами.'}</p></div>{tab === 'projects' && !draft && <button className={styles.primary} disabled={busy} onClick={() => edit()}><Plus size={18}/>Добавить проект</button>}</header>
+      <header className={styles.header}><div><p className={styles.eyebrow}>ВАШЕ РАБОЧЕЕ ПРОСТРАНСТВО</p><h1>{tab === 'projects' ? 'Проекты и фотографии' : 'Посетители сайта'}</h1><p className={styles.muted}>{tab === 'projects' ? 'Показывайте лучшие работы. Обновления появляются сразу после сохранения.' : 'Кто приходит на сайт, что смотрит и как связывается с вами.'}</p></div>{tab === 'projects' && <button className={styles.primary} disabled={busy || editorOpen} onClick={() => edit()}><Plus size={18}/>Добавить проект</button>}</header>
       {error && !draft && <div className={styles.error} role="alert">{error}</div>}{notice && <div className={styles.success} role="status"><Check size={17}/>{notice}</div>}
       {tab === 'projects' ? <>
         {draft && <div className={styles.editorBackdrop} role="dialog" aria-modal="true" aria-labelledby="project-editor-title"><form ref={editorRef} onSubmit={save} className={styles.editor} onKeyDown={event => {
