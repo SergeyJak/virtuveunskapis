@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, ExternalLink, ImagePlus, LayoutGrid, LogOut, Plus, RefreshCw, Search, ShieldCheck, Users, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
 import type { AnalyticsEvent, VisitorRow } from '@/lib/admin-analytics'
@@ -8,6 +8,7 @@ import styles from './admin.module.css'
 import { ORIGINAL_PHOTO_MAX_MB, ORIGINAL_PHOTO_MAX_PIXELS, validateOriginalPhoto } from '@/lib/admin-upload-limits'
 
 type VisitorData = { items: VisitorRow[]; total: number; page: number; limit: number; summary: { uniqueVisitors: number; sessions: number; pageViews: number; returningVisitors: number; contactClicks: number }; trend: { date: string; views: number }[]; retentionDays: number }
+type PublicationFilter = 'all' | 'published' | 'drafts'
 type Draft = { slug?: string; title: string; description: string; categorySlug: string; images: string[]; published: boolean; order: number }
 const categoryLabels: Record<string,string> = { kitchens: 'Кухни', wardrobes: 'Шкафы', bathrooms: 'Ванные комнаты' }
 const emptyDraft = (): Draft => ({ title: '', description: '', categorySlug: 'kitchens', images: [], published: false, order: -1 })
@@ -50,6 +51,8 @@ export function AdminPanel() {
   const [projects, setProjects] = useState<ManagedProject[]>([])
   const [category, setCategory] = useState('')
   const [projectSearch, setProjectSearch] = useState('')
+  const [publicationFilter, setPublicationFilter] = useState<PublicationFilter>('all')
+  const [selected, setSelected] = useState<string[]>([])
   const [draft, setDraft] = useState<Draft | null>(null)
   const [dirty, setDirty] = useState(false)
   const [visitors, setVisitors] = useState<VisitorData | null>(null)
@@ -62,6 +65,30 @@ export function AdminPanel() {
   const [page, setPage] = useState(1)
   const [includeBots, setIncludeBots] = useState(false)
   const [detail, setDetail] = useState<{ visitor: VisitorRow; events: AnalyticsEvent[] } | null>(null)
+
+  const editorRef = useRef<HTMLFormElement>(null)
+  const returnPosition = useRef<{ slug?: string; top: number; scrollY: number } | null>(null)
+  const editorOpen = !!draft && authenticated === true && tab === 'projects'
+  useLayoutEffect(() => {
+    if (!editorOpen) {
+      const position = returnPosition.current
+      returnPosition.current = null
+      if (position && authenticated && tab === 'projects') {
+        const card = position.slug ? document.getElementById('project-' + position.slug) : null
+        const top = card ? window.scrollY + card.getBoundingClientRect().top - position.top : position.scrollY
+        window.scrollTo({ top, behavior: 'instant' })
+      }
+      return
+    }
+    const previous = document.activeElement as HTMLElement | null
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    editorRef.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true })
+    return () => {
+      document.body.style.overflow = overflow
+      if (previous?.isConnected) previous.focus({ preventScroll: true })
+    }
+  }, [editorOpen, authenticated, tab])
 
   const dialogRef = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -89,7 +116,7 @@ export function AdminPanel() {
     const response = await fetch(`/api/admin/${path}`, { ...options, cache: 'no-store', headers: options?.body instanceof FormData ? undefined : { 'Content-Type': 'application/json' } })
     const data = await response.json().catch(() => null)
     if (!response.ok) {
-      if (response.status === 401 && path !== 'login') { setAuthenticated(false); setDetail(null) }
+      if (response.status === 401 && path !== 'login') { setAuthenticated(false); setDetail(null); setDraft(null); setDirty(false); setSelected([]) }
       throw new Error(data?.error || (response.status === 413 ? 'Фотографии превышают размер запроса.' : response.status === 507 ? 'Хранилище заполнено.' : 'Не удалось выполнить запрос.'))
     }
     if (!data) throw new Error('Сервер вернул некорректный ответ.')
@@ -98,7 +125,6 @@ export function AdminPanel() {
   useEffect(() => { let active = true; api('session').then(data => { if (active) { setConfigured(data.configured); setAuthenticated(data.authenticated) } }).catch(e => { if (active) { setError(e.message); setAuthenticated(false) } }); return () => { active = false } }, [api])
 
   const visitorQuery = new URLSearchParams({ days: period, search: appliedSearch, sort, page: String(page), includeBots: String(includeBots), ...(from ? { from } : {}), ...(to ? { to } : {}) }).toString()
-  const loadProjects = useCallback(async () => { const result = await api('projects'); setProjects(result.items) }, [api])
   useEffect(() => {
     if (!authenticated) return
     let active = true
@@ -119,8 +145,10 @@ export function AdminPanel() {
     setDraft(null); setDirty(false); return true
   }
   function edit(project?: ManagedProject) {
-    if (draft && !closeDraft()) return
-    setError(''); setNotice(''); setDirty(false)
+    if (busy || draft) return
+    const card = project ? document.getElementById('project-' + project.slug) : null
+    returnPosition.current = { slug: project?.slug, top: card?.getBoundingClientRect().top ?? 0, scrollY: window.scrollY }
+    setError(''); setDirty(false)
     setDraft(project ? { ...project, images: [...project.images] } : emptyDraft())
   }
   function update(change: Partial<Draft>) { setDraft(value => value ? { ...value, ...change } : value); setDirty(true) }
@@ -128,9 +156,22 @@ export function AdminPanel() {
     event.preventDefault(); if (!draft) return
     setBusy(true); setError(''); setNotice('')
     try {
-      await api('projects', { method: 'POST', body: JSON.stringify(draft) })
+      const result = await api('projects', { method: 'POST', body: JSON.stringify(draft) })
+      const saved = result.project as ManagedProject
+      setProjects(rows => [...rows.filter(p => p.slug !== saved.slug), saved].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug)))
+      if (saved.published || (category && saved.categorySlug !== category) || (projectSearch && !saved.title.toLowerCase().includes(projectSearch.toLowerCase()))) setSelected(ids => ids.filter(id => id !== saved.slug))
       setDraft(null); setDirty(false); setNotice('Проект сохранён. Изменения уже доступны на сайте.')
-      await loadProjects()
+    } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+  }
+  async function publishSelected(slugs: string[]) {
+    if (busy || !slugs.length || !window.confirm('Опубликовать выбранные проекты (' + slugs.length + ')?')) return
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const result = await api('projects/publish', { method: 'POST', body: JSON.stringify({ slugs }) })
+      const updated = new Map<string, ManagedProject>((result.items as ManagedProject[]).map(p => [p.slug, p]))
+      setProjects(rows => rows.map(p => updated.get(p.slug) || p))
+      setSelected([])
+      setNotice('Опубликовано проектов: ' + updated.size + '.')
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
   async function upload(files: FileList | null) {
@@ -162,7 +203,7 @@ export function AdminPanel() {
   async function logout() {
     if (draft && !closeDraft()) return
     setBusy(true); setError('')
-    try { await api('logout', { method: 'POST', body: '{}' }); setAuthenticated(false); setDetail(null); setProjects([]); setVisitors(null) }
+    try { await api('logout', { method: 'POST', body: '{}' }); setAuthenticated(false); setDetail(null); setProjects([]); setSelected([]); setVisitors(null) }
     catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
 
@@ -180,19 +221,36 @@ export function AdminPanel() {
     </form>
   </main>
 
-  const visible = projects.filter(p => (!category || p.categorySlug === category) && (!projectSearch || p.title.toLowerCase().includes(projectSearch.toLowerCase())))
+  const visible = projects.filter(p => (publicationFilter === 'all' || p.published === (publicationFilter === 'published')) && (!category || p.categorySlug === category) && (!projectSearch || p.title.toLowerCase().includes(projectSearch.toLowerCase())))
+  const eligible = visible.filter(p => !p.published).map(p => p.slug)
+  const selectedVisible = eligible.filter(slug => selected.includes(slug))
+  const allSelected = eligible.length > 0 && selectedVisible.length === eligible.length
+  const publicationStats: { value: PublicationFilter; label: string; count: number }[] = [
+    { value: 'all', label: 'Всего проектов', count: projects.length },
+    { value: 'published', label: 'Опубликовано', count: projects.filter(p => p.published).length },
+    { value: 'drafts', label: 'Черновики', count: projects.filter(p => !p.published).length },
+  ]
   return <div className={styles.app}>
     <aside className={styles.sidebar}>
       <a className={styles.brand} href="/">VIRTUVE<span>UN SKAPIS<span className={styles.brandDot}>.</span></span></a><span className={styles.sidebarLabel}>УПРАВЛЕНИЕ САЙТОМ</span>
-      <nav aria-label="Администрирование"><button className={tab === 'projects' ? styles.navActive : ''} onClick={() => { if (draft && !closeDraft()) return; setTab('projects'); setDetail(null) }}><LayoutGrid size={19}/>Проекты<span>{projects.length || '—'}</span></button><button className={tab === 'visitors' ? styles.navActive : ''} onClick={() => { if (draft && !closeDraft()) return; setTab('visitors'); setDetail(null) }}><Users size={19}/>Посетители</button></nav>
-      <div className={styles.sidebarBottom}><a href="/" target="_blank" rel="noreferrer"><ExternalLink size={16}/>Открыть сайт</a><button onClick={logout} disabled={busy}><LogOut size={16}/>Выйти</button><small>Администратор · защищённый доступ</small></div>
+      <nav aria-label="Администрирование"><button className={tab === 'projects' ? styles.navActive : ''} disabled={busy || editorOpen} onClick={() => { if (draft && !closeDraft()) return; setTab('projects'); setDetail(null) }}><LayoutGrid size={19}/>Проекты<span>{projects.length || '—'}</span></button><button className={tab === 'visitors' ? styles.navActive : ''} disabled={busy || editorOpen} onClick={() => { if (draft && !closeDraft()) return; setTab('visitors'); setDetail(null) }}><Users size={19}/>Посетители</button></nav>
+      <div className={styles.sidebarBottom}><a href="/" target="_blank" rel="noreferrer"><ExternalLink size={16}/>Открыть сайт</a><button onClick={logout} disabled={busy || editorOpen}><LogOut size={16}/>Выйти</button><small>Администратор · защищённый доступ</small></div>
     </aside>
     <main id="main-content" className={styles.main}>
-      <header className={styles.header}><div><p className={styles.eyebrow}>ВАШЕ РАБОЧЕЕ ПРОСТРАНСТВО</p><h1>{tab === 'projects' ? 'Проекты и фотографии' : 'Посетители сайта'}</h1><p className={styles.muted}>{tab === 'projects' ? 'Показывайте лучшие работы. Обновления появляются сразу после сохранения.' : 'Кто приходит на сайт, что смотрит и как связывается с вами.'}</p></div>{tab === 'projects' && !draft && <button className={styles.primary} onClick={() => edit()}><Plus size={18}/>Добавить проект</button>}</header>
-      {error && <div className={styles.error} role="alert">{error}</div>}{notice && <div className={styles.success} role="status"><Check size={17}/>{notice}</div>}
+      <header className={styles.header}><div><p className={styles.eyebrow}>ВАШЕ РАБОЧЕЕ ПРОСТРАНСТВО</p><h1>{tab === 'projects' ? 'Проекты и фотографии' : 'Посетители сайта'}</h1><p className={styles.muted}>{tab === 'projects' ? 'Показывайте лучшие работы. Обновления появляются сразу после сохранения.' : 'Кто приходит на сайт, что смотрит и как связывается с вами.'}</p></div>{tab === 'projects' && <button className={styles.primary} disabled={busy || editorOpen} onClick={() => edit()}><Plus size={18}/>Добавить проект</button>}</header>
+      {error && !draft && <div className={styles.error} role="alert">{error}</div>}{notice && <div className={styles.success} role="status"><Check size={17}/>{notice}</div>}
       {tab === 'projects' ? <>
-        {draft ? <form onSubmit={save} className={styles.editor}>
-          <div className={styles.editorHeading}><div><p className={styles.eyebrow}>{draft.slug ? 'РЕДАКТИРОВАНИЕ' : 'НОВЫЙ ПРОЕКТ'}</p><h2>{draft.title || 'Расскажите о своей работе'}</h2></div><button type="button" className={styles.iconButton} aria-label="Закрыть редактор" onClick={closeDraft} disabled={busy}><X/></button></div>
+        {draft && <div className={styles.editorBackdrop} role="dialog" aria-modal="true" aria-labelledby="project-editor-title"><form ref={editorRef} onSubmit={save} className={styles.editor} onKeyDown={event => {
+          if (event.key === 'Escape') { event.preventDefault(); closeDraft(); return }
+          if (event.key !== 'Tab') return
+          const controls = Array.from(editorRef.current?.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href]') || []).filter(el => !el.matches(':disabled') && el.getClientRects().length > 0)
+          if (!controls.length) { event.preventDefault(); return }
+          const first = controls[0], last = controls[controls.length - 1]
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+        }}>
+          <div className={styles.editorHeading}><div><p className={styles.eyebrow}>{draft.slug ? 'РЕДАКТИРОВАНИЕ' : 'НОВЫЙ ПРОЕКТ'}</p><h2 id="project-editor-title">{draft.title || 'Расскажите о своей работе'}</h2></div><button type="button" className={styles.iconButton} aria-label="Закрыть редактор" onClick={closeDraft} disabled={busy}><X/></button></div>
+          {error && <div className={styles.error} role="alert">{error}</div>}
           <fieldset disabled={busy} className={styles.fields}>
             <label>Название проекта<input required maxLength={160} value={draft.title} onChange={e => update({ title: e.target.value })} placeholder="Например, кухня в Риге"/></label>
             <div className={styles.twoColumns}><label>Категория<select value={draft.categorySlug} onChange={e => update({ categorySlug: e.target.value })}>{Object.entries(categoryLabels).map(([slug,label]) => <option key={slug} value={slug}>{label}</option>)}</select></label><label>Порядок в портфолио<input type="number" required min={-100000} max={100000} value={draft.order} onChange={e => update({ order: Number(e.target.value) })}/><small>Меньшее число — выше в списке.</small></label></div>
@@ -203,11 +261,16 @@ export function AdminPanel() {
             <label className={styles.check}><input type="checkbox" checked={draft.published} onChange={e => update({ published: e.target.checked })}/><span>Опубликовать на сайте<small>Выключите, чтобы сохранить проект как черновик или скрыть его.</small></span></label>
           </fieldset>
           <div className={styles.editorFooter}><button type="button" className={styles.secondary} disabled={busy} onClick={closeDraft}>Отмена</button><button className={styles.primary} disabled={busy || !draft.images.length}>{busy ? 'Сохраняем…' : 'Сохранить проект'}<Check size={17}/></button></div>
-        </form> : <>
-          <div className={styles.stats}><div><span>Всего проектов</span><strong>{projects.length}</strong></div><div><span>Опубликовано</span><strong>{projects.filter(p => p.published).length}</strong></div><div><span>Черновики</span><strong>{projects.filter(p => !p.published).length}</strong></div></div>
-          <div className={styles.toolbar}><div className={styles.pills}><button className={!category ? styles.pillActive : ''} onClick={() => setCategory('')}>Все проекты</button>{Object.entries(categoryLabels).map(([slug,label]) => <button key={slug} className={category === slug ? styles.pillActive : ''} onClick={() => setCategory(slug)}>{label}</button>)}</div><label className={styles.search}><Search size={17}/><input aria-label="Поиск проектов" placeholder="Найти проект" value={projectSearch} onChange={e => setProjectSearch(e.target.value)}/></label></div>
-          {loading ? <p role="status" className={styles.empty}>Загружаем проекты…</p> : visible.length ? <div className={styles.projectGrid}>{visible.map(p => <article key={p.slug} className={styles.projectCard}><button className={styles.cardImage} onClick={() => edit(p)} aria-label={`Редактировать ${p.title}`}><img src={p.cover} alt={p.title} loading="lazy"/><span className={p.published ? styles.published : styles.draftBadge}>{p.published ? 'На сайте' : 'Черновик'}</span><span className={styles.photoCount}>{p.images.length} фото</span></button><div className={styles.cardBody}><span className={styles.categoryName}>{categoryLabels[p.categorySlug]}</span><h2>{p.title}</h2><div><button onClick={() => edit(p)}>Редактировать <ArrowRight size={15}/></button>{p.published && <a href={`/projects/${p.slug}`} target="_blank" rel="noreferrer" aria-label={`Открыть ${p.title} на сайте`}><ExternalLink size={17}/></a>}</div></div></article>)}</div> : <div className={styles.empty}><LayoutGrid size={32}/><h2>Проектов не найдено</h2><p>Измените фильтр или добавьте новую работу.</p></div>}
-        </>}
+        </form></div>}
+        <div aria-hidden={editorOpen || undefined} ref={element => { if (element) { if (editorOpen) element.setAttribute('inert', ''); else element.removeAttribute('inert') } }}>
+          <div className={`${styles.stats} ${styles.publicationStats}`}>{publicationStats.map(stat => <button key={stat.value} type="button" aria-pressed={publicationFilter === stat.value} disabled={busy} onClick={() => { if (publicationFilter !== stat.value) { setPublicationFilter(stat.value); setSelected([]) } }}><span>{stat.label}</span><strong>{stat.count}</strong></button>)}</div>
+          <div className={styles.toolbar}><div className={styles.pills}><button className={!category ? styles.pillActive : ''} disabled={busy} onClick={() => { if (category) { setCategory(''); setSelected([]) } }}>Все проекты</button>{Object.entries(categoryLabels).map(([slug,label]) => <button key={slug} className={category === slug ? styles.pillActive : ''} disabled={busy} onClick={() => { if (category !== slug) { setCategory(slug); setSelected([]) } }}>{label}</button>)}</div><label className={styles.search}><Search size={17}/><input aria-label="Поиск проектов" placeholder="Найти проект" value={projectSearch} disabled={busy} onChange={e => { setProjectSearch(e.target.value); setSelected([]) }}/></label></div>
+          {eligible.length > 0 && !loading && <div className={`${styles.bulkBar} ${selectedVisible.length ? styles.bulkSticky : ''}`}>
+            <label className={styles.check}><input type="checkbox" checked={allSelected} disabled={busy} onChange={e => setSelected(e.target.checked ? eligible : [])}/>Выбрать все черновики ({eligible.length})</label>
+            <div className={styles.bulkActions}><span aria-live="polite">Выбрано: {selectedVisible.length}</span><button type="button" className={styles.primary} disabled={busy || !selectedVisible.length} onClick={() => void publishSelected(selectedVisible)}>{busy && !draft ? 'Публикуем…' : 'Опубликовать'}<Check size={17}/></button>{selectedVisible.length > 0 && <button className={styles.secondary} disabled={busy} type="button" onClick={() => setSelected([])}>Сбросить</button>}</div>
+          </div>}
+          {loading ? <p role="status" className={styles.empty}>Загружаем проекты…</p> : visible.length ? <div className={styles.projectGrid}>{visible.map(p => <article key={p.slug} id={'project-' + p.slug} className={styles.projectCard}>{!p.published && <label className={styles.cardSelect}><input type="checkbox" aria-label={'Выбрать ' + p.title} checked={selected.includes(p.slug)} disabled={busy} onChange={e => { const checked = e.target.checked; setSelected(ids => checked ? [...ids, p.slug] : ids.filter(id => id !== p.slug)) }}/></label>}<button className={styles.cardImage} disabled={busy} onClick={() => edit(p)} aria-label={`Редактировать ${p.title}`}><img src={p.cover} alt={p.title} loading="lazy"/><span className={p.published ? styles.published : styles.draftBadge}>{p.published ? 'На сайте' : 'Черновик'}</span><span className={styles.photoCount}>{p.images.length} фото</span></button><div className={styles.cardBody}><span className={styles.categoryName}>{categoryLabels[p.categorySlug]}</span><h2>{p.title}</h2><div><button disabled={busy} onClick={() => edit(p)}>Редактировать <ArrowRight size={15}/></button>{p.published && <a href={`/projects/${p.slug}`} target="_blank" rel="noreferrer" aria-label={`Открыть ${p.title} на сайте`}><ExternalLink size={17}/></a>}</div></div></article>)}</div> : <div className={styles.empty}><LayoutGrid size={32}/><h2>Проектов не найдено</h2><p>Измените фильтр или добавьте новую работу.</p></div>}
+        </div>
       </> : <>
         <div className={styles.visitorFilters}><div className={styles.pills}>{['7','14','30'].map(days => <button key={days} className={period === days && !from && !to ? styles.pillActive : ''} onClick={() => { setPeriod(days); setFrom(''); setTo(''); setPage(1) }}>{days} дней</button>)}</div><label>С<input type="date" value={from} onChange={e => { setFrom(e.target.value); setPage(1) }}/></label><label>По<input type="date" value={to} onChange={e => { setTo(e.target.value); setPage(1) }}/></label><button className={styles.iconButton} aria-label="Обновить статистику" disabled={loading} onClick={async () => { setLoading(true); setError(''); try { setVisitors(await api(`visitors?${visitorQuery}`)) } catch(e) { setError((e as Error).message) } finally { setLoading(false) } }}><RefreshCw size={18}/></button></div>
         {visitors && <><div className={`${styles.stats} ${styles.visitorStats}`}>{[['Посетители',visitors.summary.uniqueVisitors],['Сессии',visitors.summary.sessions],['Просмотры',visitors.summary.pageViews],['Вернулись',visitors.summary.returningVisitors],['Контакты',visitors.summary.contactClicks]].map(([label,value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>

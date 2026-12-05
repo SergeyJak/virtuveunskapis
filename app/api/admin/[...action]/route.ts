@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { authConfigured, checkCredentials, COOKIE, createSession, requestSession, SESSION_SECONDS } from '@/lib/admin-auth'
 import { apiError, assertOrigin, clientIp, json, rateLimit, readBody, readJson } from '@/lib/admin-http'
 import { AdminError } from '@/lib/admin-store'
-import { listAdminProjects, saveProject, uploadImages } from '@/lib/admin-projects'
+import { listAdminProjects, publishProjects, saveProject, uploadImages } from '@/lib/admin-projects'
 import { listVisitors, visitorDetail } from '@/lib/admin-analytics'
 
 export const runtime = 'nodejs'
@@ -31,6 +31,11 @@ async function handle(request: NextRequest, context: { params: Promise<{ action:
     }
     if (key === 'projects' && request.method === 'GET') return json({ items: await listAdminProjects() })
     if (key === 'projects' && request.method === 'POST') return json({ project: await saveProject(await readJson(request)) })
+    if (key === 'projects/publish' && request.method === 'POST') {
+      rateLimit('projects:publish', 30)
+      const body = await readJson(request, 2 * 1024 * 1024)
+      return json({ items: await publishProjects(body.slugs) })
+    }
     if (key === 'uploads' && request.method === 'POST') {
       rateLimit('uploads', 30)
       const body = await readBody(request, 32 * 1024 * 1024)
