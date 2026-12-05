@@ -267,3 +267,34 @@ test('corrupt hero settings do not break public homepage and are not overwritten
   await assert.rejects(() => hero.saveHeroPhotos([]));
   assert.equal(await fs.readFile(path.join(dir, 'hero.json'), 'utf8'), broken);
 });
+
+test('featured homepage settings preserve order and exclude drafts after publication changes', async () => {
+  const featured = require('../.test-build/lib/admin-featured.js');
+  const cover = (await projects.getProjects())[0].cover;
+  const a = await projects.saveProject({ title: 'Featured A', categorySlug: 'kitchens', images: [cover], published: true });
+  const b = await projects.saveProject({ title: 'Featured B', categorySlug: 'wardrobes', images: [cover], published: true });
+  const draft = await projects.saveProject({ title: 'Hidden', categorySlug: 'bathrooms', images: [cover], published: false });
+  assert.deepEqual(await featured.readFeaturedProjects(), []);
+  const defaults = await featured.getFeaturedProjects(await projects.getProjects());
+  assert.equal(new Set(defaults.map(p => p.categorySlug)).size, defaults.length);
+  assert.ok(!defaults.some(p => p.slug === draft.slug));
+  await featured.saveFeaturedProjects([b.slug, a.slug]);
+  assert.deepEqual((await featured.getFeaturedProjects(await projects.getProjects())).map(p => p.slug), [b.slug, a.slug]);
+  for (const invalid of [null, [a.slug, a.slug], [draft.slug], ['missing'], Array(7).fill(a.slug)]) {
+    await assert.rejects(() => featured.saveFeaturedProjects(invalid));
+    assert.deepEqual(await featured.readFeaturedProjects(), [b.slug, a.slug]);
+  }
+  await projects.saveProject({ ...b, published: false });
+  assert.deepEqual((await featured.getFeaturedProjects(await projects.getProjects())).map(p => p.slug), [a.slug]);
+  await featured.saveFeaturedProjects([]);
+  assert.deepEqual(await featured.readFeaturedProjects(), []);
+});
+test('corrupt featured settings fall back safely without overwriting existing data', async () => {
+  const featured = require('../.test-build/lib/admin-featured.js');
+  const broken = '{"bad":true}';
+  await fs.writeFile(path.join(dir, 'featured-projects.json'), broken);
+  const published = await projects.getProjects();
+  assert.deepEqual(await featured.getFeaturedProjects(published), featured.resolveFeaturedProjects([], published));
+  await assert.rejects(() => featured.saveFeaturedProjects([]));
+  assert.equal(await fs.readFile(path.join(dir, 'featured-projects.json'), 'utf8'), broken);
+});
