@@ -4,6 +4,7 @@ import { ArrowRight, CalendarCheck, Layers3, MessageCircle, Monitor, Ruler, Sett
 import { copy, withLocale, type Locale } from '@/data/i18n'
 import { localizeProject } from '@/data/project-i18n'
 import type { Project } from '@/data/site'
+import type { HomePhoto, HomePhotoSlot } from '@/lib/admin-home-photos'
 import styles from './HomeSections.module.css'
 
 const content = {
@@ -33,15 +34,16 @@ const kinds: Project['categorySlug'][] = ['kitchens', 'wardrobes', 'bathrooms']
 const benefitIcons = [Ruler, Layers3, CalendarCheck, ShieldCheck]
 const processIcons = [MessageCircle, Ruler, Monitor, Settings, Truck]
 
-export function HomeSections({ projects, featured, lang }: { projects: Project[]; featured: Project[]; lang: Locale }) {
+export function HomeSections({ projects, featured, homePhotos, lang }: { projects: Project[]; featured: Project[]; homePhotos: Partial<Record<HomePhotoSlot, HomePhoto>>; lang: Locale }) {
   const t = content[lang]
   const h = copy[lang].home
   const categories = kinds.flatMap((kind, index) => {
-    const project = featured.find(p => p.categorySlug === kind) || projects.find(p => p.categorySlug === kind)
-    return project ? [{ kind, project, name: t.categoryNames[index] }] : []
+    const selected = homePhotos[kind]
+    const project = projects.find(p => p.slug === selected?.slug && p.categorySlug === kind) || projects.find(p => p.categorySlug === kind)
+    return project ? [{ kind, image: selected?.image || project.cover, name: t.categoryNames[index] }] : []
   })
-  const detail = featured.find(p => p.images.length > 1) || featured[0] || projects[0]
-  const detailImage = detail?.images[1] || detail?.cover
+  const detail = projects.find(p => p.slug === homePhotos.about?.slug) || projects.find(p => p.images.length > 1) || projects[0]
+  const detailImage = homePhotos.about?.image || detail?.images[1] || detail?.cover
   return <div className={styles.showroom}>
     <section id="about" className={styles.about}>
       <div className="container">
@@ -52,7 +54,7 @@ export function HomeSections({ projects, featured, lang }: { projects: Project[]
             <p className={styles.lead}>{h.aboutTitle}. {h.aboutLead}</p>
             <p>{h.aboutText}</p>
           </div>
-          {detailImage && <div className={styles.aboutPhoto}><Image src={detailImage} alt={localizeProject(detail, lang).title} fill sizes="(max-width: 700px) 100vw, 45vw"/></div>}
+          {detailImage && detail && <div className={styles.aboutPhoto}><Image src={detailImage} alt={localizeProject(detail, lang).title} fill sizes="(max-width: 700px) 100vw, 45vw"/></div>}
         </div>
         <div className={styles.benefits}>{t.benefits.map((label, index) => {
           const Icon = benefitIcons[index]
@@ -63,8 +65,8 @@ export function HomeSections({ projects, featured, lang }: { projects: Project[]
     {categories.length > 0 && <section className={styles.section}>
       <div className="container">
         <div className={styles.heading}><h2 className={styles.sectionTitle}>{t.categories}</h2></div>
-        <div className={styles.categories}>{categories.map(({ kind, project, name }) => <Link key={kind} href={withLocale('/portfolio?category=' + kind, lang)} className={styles.category}>
-          <Image src={project.cover} alt="" fill sizes="(max-width: 640px) 100vw, 33vw"/>
+        <div className={styles.categories}>{categories.map(({ kind, image, name }) => <Link key={kind} href={withLocale('/portfolio?category=' + kind, lang)} className={styles.category}>
+          <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, 33vw"/>
           <span className={styles.categoryLabel}><strong>{name}</strong><span className={styles.circle}><ArrowRight size={19} aria-hidden="true"/></span></span>
         </Link>)}</div>
       </div>

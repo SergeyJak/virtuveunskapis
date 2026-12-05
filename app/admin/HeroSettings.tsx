@@ -5,10 +5,15 @@ import Image from 'next/image'
 import { ArrowDown, ArrowUp, Check, ImagePlus, Plus, Search, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
 import type { HeroPhoto } from '@/lib/admin-hero'
+import type { HomePhotoSlot } from '@/lib/admin-home-photos'
 import styles from './admin.module.css'
 import heroStyles from './HeroSettings.module.css'
 
-export function HeroSettings({ projects, api, disabled }: { projects: ManagedProject[]; api: (path: string, options?: RequestInit) => Promise<any>; disabled: boolean }) {
+const slotNames = { hero: 'Фон первого экрана', about: 'Фото блока «О компании»', kitchens: 'Обложка категории «Кухни»', wardrobes: 'Обложка категории «Шкафы»', bathrooms: 'Обложка категории «Ванные комнаты»' }
+export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { projects: ManagedProject[]; api: (path: string, options?: RequestInit) => Promise<any>; disabled: boolean; slot?: 'hero' | HomePhotoSlot }) {
+  const isHero = slot === 'hero'
+  const maxPhotos = isHero ? 3 : 1
+  const endpoint = isHero ? 'hero' : 'home-photo/' + slot
   const [photos, setPhotos] = useState<HeroPhoto[]>([])
   const [saved, setSaved] = useState<HeroPhoto[]>([])
   const [loading, setLoading] = useState(true)
@@ -20,18 +25,18 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
   const [search, setSearch] = useState('')
   const [limit, setLimit] = useState(36)
   const pickerRef = useRef<HTMLDialogElement>(null)
-  const kitchens = projects.filter(p => p.published && p.categorySlug === 'kitchens')
+  const kitchens = projects.filter(p => p.published && (slot === 'about' || p.categorySlug === (isHero ? 'kitchens' : slot)))
   const locked = disabled || loading || saving || !ready
   const dirty = JSON.stringify(photos) !== JSON.stringify(saved)
   const invalid = photos.some(photo => !kitchens.some(p => p.slug === photo.slug && p.images.includes(photo.image))) || new Set(photos.map(p => p.image)).size !== photos.length
 
   useEffect(() => {
     let active = true
-    api('hero').then(data => {
+    api(endpoint).then(data => {
       if (active) { setPhotos(data.photos); setSaved(data.photos); setReady(true) }
     }).catch(e => { if (active) setError(e.message) }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [api])
+  }, [api, endpoint])
 
   function change(index: number, patch: Partial<HeroPhoto>) {
     setPhotos(previous => previous.map((photo, i) => i === index ? { ...photo, ...patch } : photo))
@@ -61,16 +66,16 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
     }
   }, [picker])
   function openPicker(index: number) {
-    if (locked || index > photos.length || index >= 3) return
+    if (locked || index > photos.length || index >= maxPhotos) return
     setSearch(''); setLimit(36); setPicker(index)
   }
   function choosePhoto(project: ManagedProject, image: string) {
-    if (picker === null || locked || picker >= 3 || picker > photos.length || !project.published || !project.images.includes(image)) return
+    if (picker === null || locked || picker >= maxPhotos || picker > photos.length || !project.published || !project.images.includes(image)) return
     if (photos.some((photo, i) => i !== picker && photo.image === image)) return
     const chosen: HeroPhoto = { slug: project.slug, image, mobilePosition: 'center' }
     setPhotos(previous => {
       if (previous.some((photo, i) => i !== picker && photo.image === image)) return previous
-      if (picker === previous.length && previous.length < 3) return [...previous, chosen]
+      if (picker === previous.length && previous.length < maxPhotos) return [...previous, chosen]
       return previous.map((photo, i) => i === picker ? (photo.image === image && photo.slug === project.slug ? photo : chosen) : photo)
     })
     setNotice(''); setPicker(null)
@@ -79,14 +84,14 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
     if (locked || invalid || !dirty) return
     setSaving(true); setError(''); setNotice('')
     try {
-      const data = await api('hero', { method: 'POST', body: JSON.stringify({ photos }) })
+      const data = await api(endpoint, { method: 'POST', body: JSON.stringify({ photos }) })
       setPhotos(data.photos); setSaved(data.photos); setNotice('Главная страница обновлена.')
     } catch (e) { setError((e as Error).message) } finally { setSaving(false) }
   }
   return <details className={heroStyles.settings}>
-    <summary>Фотографии главной страницы <span>{ready ? photos.length + ' / 3' : ''}</span></summary>
+    <summary>{slotNames[slot]} <span>{ready ? photos.length + ' / ' + maxPhotos : ''}</span></summary>
     <div className={heroStyles.body}>
-      <p className={styles.muted}>Выберите до трёх фотографий опубликованных кухонь. Первая открывается сразу, остальные автоматически меняются примерно каждые 8 секунд. Если ничего не выбрано, используется текущая обложка сайта.</p>
+      <p className={styles.muted}>{isHero ? 'Выберите до трёх фотографий опубликованных кухонь. Первая открывается сразу, остальные автоматически меняются примерно каждые 8 секунд. Если ничего не выбрано, используется текущая обложка сайта.' : 'Выберите одну фотографию из опубликованных работ. Она не зависит от избранных проектов и других фотографий главной. Если фото не выбрано, используется автоматическая обложка.'}</p>
       {loading && <p role="status">Загружаем настройки…</p>}
       {photos.map((photo, index) => {
         const project = kitchens.find(p => p.slug === photo.slug)
@@ -94,18 +99,18 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
         return <div key={index} className={heroStyles.item}>
           <div className={heroStyles.previews}>
             <div className={heroStyles.desktop}>{valid && <img src={photo.image} alt="Предпросмотр на компьютере" loading="lazy"/>}</div>
-            <div className={heroStyles.mobile}>{valid && <img src={photo.image} alt="Предпросмотр на телефоне" loading="lazy" style={{ objectPosition: photo.mobilePosition === 'left' ? '18% center' : photo.mobilePosition === 'right' ? '82% center' : 'center' }}/>}</div>
+            {isHero && <div className={heroStyles.mobile}>{valid && <img src={photo.image} alt="Предпросмотр на телефоне" loading="lazy" style={{ objectPosition: photo.mobilePosition === 'left' ? '18% center' : photo.mobilePosition === 'right' ? '82% center' : 'center' }}/>}</div>}
           </div>
           <div className={heroStyles.fields}>
             <strong>Фото {index + 1}{index === 0 ? ' · основное' : ''}</strong>
             <p className={styles.muted}>{valid ? project?.title : 'Фото недоступно — выберите другое'}</p>
             <button type="button" className={styles.secondary} disabled={locked} onClick={() => openPicker(index)}><ImagePlus size={16}/>Заменить фото</button>
-            <label>Кадр на телефоне<select disabled={locked} value={photo.mobilePosition} onChange={e => change(index, { mobilePosition: e.target.value as HeroPhoto['mobilePosition'] })}>
+            {isHero && <label>Кадр на телефоне<select disabled={locked} value={photo.mobilePosition} onChange={e => change(index, { mobilePosition: e.target.value as HeroPhoto['mobilePosition'] })}>
               <option value="left">Левая часть</option><option value="center">Центр</option><option value="right">Правая часть</option>
-            </select></label>
+            </select></label>}
             <div className={heroStyles.actions}>
-              <button type="button" className={styles.iconButton} disabled={locked || index === 0} onClick={() => move(index, -1)} aria-label="Переместить выше"><ArrowUp size={18}/></button>
-              <button type="button" className={styles.iconButton} disabled={locked || index === photos.length - 1} onClick={() => move(index, 1)} aria-label="Переместить ниже"><ArrowDown size={18}/></button>
+              {isHero && <><button type="button" className={styles.iconButton} disabled={locked || index === 0} onClick={() => move(index, -1)} aria-label="Переместить выше"><ArrowUp size={18}/></button>
+              <button type="button" className={styles.iconButton} disabled={locked || index === photos.length - 1} onClick={() => move(index, 1)} aria-label="Переместить ниже"><ArrowDown size={18}/></button></>}
               <button type="button" className={styles.iconButton} disabled={locked} onClick={() => { setPhotos(previous => previous.filter((_, i) => i !== index)); setNotice('') }} aria-label="Убрать фото"><X size={18}/></button>
             </div>
           </div>
@@ -115,14 +120,14 @@ export function HeroSettings({ projects, api, disabled }: { projects: ManagedPro
       {error && <p className={styles.error} role="alert">{error}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}
       <div className={heroStyles.actions}>
-        <button type="button" className={styles.secondary} disabled={locked || photos.length >= 3 || !kitchens.some(p => p.images.some(image => !photos.some(photo => photo.image === image)))} onClick={() => openPicker(photos.length)}><Plus size={16}/>Добавить фото</button>
+        <button type="button" className={styles.secondary} disabled={locked || photos.length >= maxPhotos || !kitchens.some(p => p.images.some(image => !photos.some(photo => photo.image === image)))} onClick={() => openPicker(photos.length)}><Plus size={16}/>Добавить фото</button>
         <button type="button" className={styles.primary} disabled={locked || invalid || !dirty} onClick={() => void save()}><Check size={16}/>{saving ? 'Сохраняем…' : 'Сохранить'}</button>
         {dirty && <button type="button" className={styles.secondary} disabled={locked} onClick={() => { setPhotos(saved); setNotice('') }}>Отмена</button>}
       </div>
     </div>
-    {picker !== null && <dialog ref={pickerRef} className={heroStyles.picker} aria-labelledby="hero-picker-title" onCancel={event => { event.preventDefault(); setPicker(null) }} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setPicker(null) } }}>
+    {picker !== null && <dialog ref={pickerRef} className={heroStyles.picker} aria-labelledby={slot + "-picker-title"} onCancel={event => { event.preventDefault(); setPicker(null) }} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setPicker(null) } }}>
       <div className={heroStyles.pickerHeader}>
-        <div><h2 id="hero-picker-title">Выберите фотографию</h2><p className={styles.muted}>Нажмите на нужное фото. Уже выбранные фотографии отмечены.</p></div>
+        <div><h2 id={slot + "-picker-title"}>Выберите фотографию</h2><p className={styles.muted}>Нажмите на нужное фото. Уже выбранные фотографии отмечены.</p></div>
         <button type="button" className={styles.iconButton} onClick={() => setPicker(null)} aria-label="Закрыть выбор фото"><X size={20}/></button>
       </div>
       <div className={heroStyles.pickerToolbar}>

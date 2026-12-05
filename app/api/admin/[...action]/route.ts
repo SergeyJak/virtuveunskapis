@@ -5,6 +5,7 @@ import { AdminError } from '@/lib/admin-store'
 import { listAdminProjects, publishProjects, saveProject, uploadImages } from '@/lib/admin-projects'
 import { readHeroPhotos, saveHeroPhotos } from '@/lib/admin-hero'
 import { readFeaturedProjects, saveFeaturedProjects } from '@/lib/admin-featured'
+import { isHomePhotoSlot, readHomePhoto, saveHomePhoto } from '@/lib/admin-home-photos'
 import { listVisitors, visitorDetail } from '@/lib/admin-analytics'
 
 export const runtime = 'nodejs'
@@ -30,6 +31,14 @@ async function handle(request: NextRequest, context: { params: Promise<{ action:
       const response = NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } })
       response.cookies.set(COOKIE, '', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 0, path: '/' })
       return response
+    }
+    if (action[0] === 'home-photo' && action.length === 2 && isHomePhotoSlot(action[1])) {
+      const slot = action[1]
+      if (request.method === 'GET') return json({ photos: await readHomePhoto(slot) })
+      if (request.method === 'POST') {
+        rateLimit('home-photo:save', 30)
+        return json({ photos: await saveHomePhoto(slot, (await readJson(request)).photos) })
+      }
     }
     if (key === 'featured' && request.method === 'GET') return json({ slugs: await readFeaturedProjects() })
     if (key === 'featured' && request.method === 'POST') {

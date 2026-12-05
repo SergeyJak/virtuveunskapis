@@ -298,3 +298,38 @@ test('corrupt featured settings fall back safely without overwriting existing da
   await assert.rejects(() => featured.saveFeaturedProjects([]));
   assert.equal(await fs.readFile(path.join(dir, 'featured-projects.json'), 'utf8'), broken);
 });
+
+test('homepage photos are independent of featured projects and other photo slots', async () => {
+  const home = require('../.test-build/lib/admin-home-photos.js');
+  const featured = require('../.test-build/lib/admin-featured.js');
+  const cover = (await projects.getProjects())[0].cover;
+  const a = await projects.saveProject({ title: 'Kitchen', categorySlug: 'kitchens', images: [cover], published: true });
+  const b = await projects.saveProject({ title: 'Wardrobe', categorySlug: 'wardrobes', images: [cover], published: true });
+  const first = { slug: a.slug, image: cover, mobilePosition: 'center' };
+  const second = { slug: b.slug, image: cover, mobilePosition: 'center' };
+  await home.saveHomePhoto('about', [second]);
+  await home.saveHomePhoto('kitchens', [first]);
+  await featured.saveFeaturedProjects([a.slug]);
+  assert.deepEqual(await home.getHomePhotos(await projects.getProjects()), { about: second, kitchens: first });
+  await featured.saveFeaturedProjects([b.slug]);
+  assert.deepEqual(await home.getHomePhotos(await projects.getProjects()), { about: second, kitchens: first });
+  for (const invalid of [[second], [first, first], [{ ...first, image: 'https://external.test/photo.jpg' }], null]) {
+    await assert.rejects(() => home.saveHomePhoto('kitchens', invalid));
+    assert.deepEqual(await home.readHomePhoto('kitchens'), [first]);
+  }
+  await projects.saveProject({ ...b, published: false });
+  assert.deepEqual(await home.getHomePhotos(await projects.getProjects()), { kitchens: first });
+  await home.saveHomePhoto('kitchens', []);
+  assert.deepEqual(await home.getHomePhotos(await projects.getProjects()), {});
+  assert.deepEqual(await home.readHomePhoto('about'), [second]);
+});
+test('invalid homepage photo slot names and corrupt settings do not leak into public display', async () => {
+  const home = require('../.test-build/lib/admin-home-photos.js');
+  assert.equal(home.isHomePhotoSlot('../bad'), false);
+  assert.equal(home.isHomePhotoSlot('about'), true);
+  const broken = '{"invalid":true}';
+  await fs.writeFile(path.join(dir, 'home-photo-about.json'), broken);
+  assert.deepEqual(await home.getHomePhotos(await projects.getProjects()), {});
+  await assert.rejects(() => home.saveHomePhoto('about', []));
+  assert.equal(await fs.readFile(path.join(dir, 'home-photo-about.json'), 'utf8'), broken);
+});
