@@ -55,7 +55,7 @@ export function FeaturedSettings({ projects, api, disabled }: { projects: Manage
   return <details className={featured.settings} onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary>Избранные проекты главной страницы <span>{ready ? slugs.length + ' / 6' : ''}</span></summary>
     {expanded && <div className={featured.body}>
-      <p className={styles.muted}>Выберите до шести опубликованных работ. Они появятся на главной в выбранном порядке. Первое выбранное фото каждой категории также станет её обложкой. Если ничего не выбрано, показывается по одной работе из каждой доступной категории.</p>
+      <p className={styles.muted}>Выберите до шести опубликованных работ. Они появятся на главной в выбранном порядке. Фотография блока «О компании» и обложки категорий настраиваются отдельно. Если ничего не выбрано, показывается по одной работе из каждой доступной категории.</p>
       {!ready && !error && <p role="status">Загружаем настройки…</p>}
       {slugs.length > 0 && <div className={featured.selected}>
         {slugs.map((slug, index) => {
