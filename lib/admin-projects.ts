@@ -84,7 +84,7 @@ async function persistImages(files: File[]) {
   if (!files.length || files.length > 10) throw new AdminError('Загрузите от 1 до 10 фотографий за раз.')
   const prepared: { data: Buffer; name: string }[] = []
   for (const file of files) {
-    if (file.size > 8 * 1024 * 1024 || !file.size) throw new AdminError('Размер фотографии: от 1 байта до 8 МБ.', 413)
+    if (file.size > 8 * 1024 * 1024 || !file.size) throw new AdminError('Размер уже обработанной фотографии превышает 8 МБ или файл пуст. Обновите страницу админки для автоматического сжатия.', 413)
     const data = await optimizeImage(Buffer.from(await file.arrayBuffer()))
     prepared.push({ data, name: `${randomUUID()}.webp` })
   }
