@@ -4,6 +4,7 @@ import { apiError, assertOrigin, clientIp, json, rateLimit, readBody, readJson }
 import { AdminError } from '@/lib/admin-store'
 import { listAdminProjects, publishProjects, saveProject, uploadImages } from '@/lib/admin-projects'
 import { readHeroPhotos, saveHeroPhotos } from '@/lib/admin-hero'
+import { readFeaturedProjects, saveFeaturedProjects } from '@/lib/admin-featured'
 import { listVisitors, visitorDetail } from '@/lib/admin-analytics'
 
 export const runtime = 'nodejs'
@@ -29,6 +30,11 @@ async function handle(request: NextRequest, context: { params: Promise<{ action:
       const response = NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } })
       response.cookies.set(COOKIE, '', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 0, path: '/' })
       return response
+    }
+    if (key === 'featured' && request.method === 'GET') return json({ slugs: await readFeaturedProjects() })
+    if (key === 'featured' && request.method === 'POST') {
+      rateLimit('featured:save', 30)
+      return json({ slugs: await saveFeaturedProjects((await readJson(request)).slugs) })
     }
     if (key === 'hero' && request.method === 'GET') return json({ photos: await readHeroPhotos() })
     if (key === 'hero' && request.method === 'POST') {

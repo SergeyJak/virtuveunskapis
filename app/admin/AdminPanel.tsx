@@ -6,6 +6,7 @@ import type { ManagedProject } from '@/lib/admin-projects'
 import type { AnalyticsEvent, VisitorRow } from '@/lib/admin-analytics'
 import styles from './admin.module.css'
 import { HeroSettings } from './HeroSettings'
+import { FeaturedSettings } from './FeaturedSettings'
 import { ORIGINAL_PHOTO_MAX_MB, ORIGINAL_PHOTO_MAX_PIXELS, validateOriginalPhoto } from '@/lib/admin-upload-limits'
 
 type VisitorData = { items: VisitorRow[]; total: number; page: number; limit: number; summary: { uniqueVisitors: number; sessions: number; pageViews: number; returningVisitors: number; contactClicks: number }; trend: { date: string; views: number }[]; retentionDays: number }
@@ -265,6 +266,7 @@ export function AdminPanel() {
         </form></div>}
         <div aria-hidden={editorOpen || undefined} ref={element => { if (element) { if (editorOpen) element.setAttribute('inert', ''); else element.removeAttribute('inert') } }}>
           <HeroSettings projects={projects} api={api} disabled={busy || loading || editorOpen}/>
+          <FeaturedSettings projects={projects} api={api} disabled={busy || loading || editorOpen}/>
           <div className={`${styles.stats} ${styles.publicationStats}`}>{publicationStats.map(stat => <button key={stat.value} type="button" aria-pressed={publicationFilter === stat.value} disabled={busy} onClick={() => { if (publicationFilter !== stat.value) { setPublicationFilter(stat.value); setSelected([]) } }}><span>{stat.label}</span><strong>{stat.count}</strong></button>)}</div>
           <div className={styles.toolbar}><div className={styles.pills}><button className={!category ? styles.pillActive : ''} disabled={busy} onClick={() => { if (category) { setCategory(''); setSelected([]) } }}>Все проекты</button>{Object.entries(categoryLabels).map(([slug,label]) => <button key={slug} className={category === slug ? styles.pillActive : ''} disabled={busy} onClick={() => { if (category !== slug) { setCategory(slug); setSelected([]) } }}>{label}</button>)}</div><label className={styles.search}><Search size={17}/><input aria-label="Поиск проектов" placeholder="Найти проект" value={projectSearch} disabled={busy} onChange={e => { setProjectSearch(e.target.value); setSelected([]) }}/></label></div>
           {eligible.length > 0 && !loading && <div className={`${styles.bulkBar} ${selectedVisible.length ? styles.bulkSticky : ''}`}>
