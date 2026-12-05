@@ -36,7 +36,7 @@ export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { proje
       if (active) { setPhotos(data.photos); setSaved(data.photos); setReady(true) }
     }).catch(e => { if (active) setError(e.message) }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [api, endpoint]
+  }, [api, endpoint])
 
   function change(index: number, patch: Partial<HeroPhoto>) {
     setPhotos(previous => previous.map((photo, i) => i === index ? { ...photo, ...patch } : photo))
