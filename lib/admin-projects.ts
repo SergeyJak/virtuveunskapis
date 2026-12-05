@@ -51,6 +51,33 @@ export async function saveProject(input: Record<string, unknown>): Promise<Manag
   })
   return project
 }
+// Publish only the selected projects, without replacing their current metadata.
+export async function publishProjects(input: unknown): Promise<ManagedProject[]> {
+  if (!Array.isArray(input) || !input.length || input.length > 5000 || !input.every(validSlug)) throw new AdminError('Выберите от 1 до 5000 проектов.')
+  const slugs = new Set<string>(input)
+  if (slugs.size !== input.length) throw new AdminError('Проекты не должны повторяться.')
+  let published: ManagedProject[] = []
+  await mutateDocument<ManagedProject[]>('projects.json', [], async rows => {
+    validateRows(rows)
+    const merged = new Map(baseline.map(p => [p.slug, p]))
+    for (const p of rows) merged.set(p.slug, p)
+    const selected = [...slugs].map(slug => merged.get(slug))
+    if (selected.some(p => !p)) throw new AdminError('Один из проектов не найден.', 404)
+    const changes = new Map<string, ManagedProject>()
+    for (const p of selected as ManagedProject[]) {
+      if (p.published) continue
+      if (p.images.length > 40 || new Set(p.images).size !== p.images.length) throw new AdminError('Проверьте фотографии проекта: ' + p.title)
+      for (const image of p.images) if (image.startsWith('/media/')) await readMedia(image.slice(7))
+      changes.set(p.slug, { ...p, published: true, managed: true })
+    }
+    const next = new Map(rows.map(p => [p.slug, p]))
+    for (const [slug, p] of changes) next.set(slug, p)
+    if (next.size > 5000) throw new AdminError('Достигнут лимит проектов.')
+    published = (selected as ManagedProject[]).map(p => changes.get(p.slug) || p)
+    return [...next.values()]
+  })
+  return published
+}
 const mediaPattern = /^[a-f0-9-]{36}\.(jpg|png|webp)$/
 function imageType(data: Buffer) {
   if (data.length < 12) throw new AdminError('Повреждённое изображение.')
