@@ -32,20 +32,19 @@
   max-width: 430px;
 }
 
-.logoPlate {
-  width: fit-content;
-  padding: 14px 18px;
-  border: 1px solid rgba(212,173,117,.28);
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(246,239,228,.96), rgba(229,214,193,.92));
-  box-shadow: 0 16px 40px rgba(0,0,0,.22);
-}
-
-.logo {
+.logoLink {
   display: block;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 4px;
+}
+.logoLink:focus-visible {
+  outline: 2px solid #efc78d;
+  outline-offset: 6px;
+}
+.logo {
   width: 230px;
-  height: auto;
-  object-fit: contain;
+  max-width: 100%;
 }
 
 .brandText {
@@ -137,13 +136,8 @@
     gap: 22px;
   }
 
-  .logoPlate {
-    padding: 12px 14px;
-    border-radius: 12px;
-  }
-
   .logo {
-    width: 210px;
+    width: 190px;
   }
 
   .brandText {
