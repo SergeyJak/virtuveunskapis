@@ -110,8 +110,7 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     swipe.current = null; gesture.current = null
     if (cancelled || !s?.eligible || current.current.scale !== 1) return
     const dx = p.x - s.point.x, dy = p.y - s.point.y
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) { move(dx < 0 ? 1 : -1); lastTap.current = 0; return }
-
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1)
   }
 
   return <dialog ref={dialog} className={styles.viewer} aria-label={t.gallery} onCancel={event => { event.preventDefault(); close() }} onKeyDown={event => {
