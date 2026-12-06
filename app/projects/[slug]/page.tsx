@@ -6,8 +6,9 @@ import { getProjects } from '@/lib/admin-projects'
 
 export const dynamic = 'force-dynamic'
 import { localizeProject } from '@/data/project-i18n'
-import { hasCategory, isCategory } from '@/data/project-categories'
-import { copy, normalizeLocale, withLocale } from '@/data/i18n'
+import { projectReturnHref } from '@/data/portfolio-navigation'
+import { Header } from '@/components/Header'
+import { copy, normalizeLocale } from '@/data/i18n'
 import styles from './project-photo.module.css'
 
 
@@ -36,13 +37,9 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const lang = normalizeLocale(rawLang)
   const t = copy[lang]
   const localized = localizeProject(project, lang)
-  const category = from === 'all' ? '' : isCategory(from) && hasCategory(project, from) ? from : project.categorySlug
-  const query = new URLSearchParams()
-  if (category) query.set('category', category)
-  if (view === 'compact') query.set('view', view)
-  const portfolioHref = `${withLocale('/portfolio' + (query.size ? '?' + query.toString() : ''), lang)}#project-${project.slug}`
+  const portfolioHref = projectReturnHref(project, from, view, lang)
 
-  return <main id="main-content" className={styles.page}>
+  return <><div className="dark-header"><Header lang={lang}/></div><main id="main-content" className={styles.page}>
     <div className={styles.topbar}>
       <Link className={styles.back} href={portfolioHref}>{t.project.back}</Link>
     </div>
@@ -51,5 +48,5 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         <Image src={image} alt={`${localized.title} ${index + 1}`} fill priority={index === 0} sizes="(max-width: 1180px) 100vw, 1180px" />
       </div>)}
     </section>
-  </main>
+  </main></>
 }
