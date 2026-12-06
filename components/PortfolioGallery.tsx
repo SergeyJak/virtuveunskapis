@@ -3,12 +3,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { ArrowRight, ChevronLeft, ChevronRight, Images, LayoutGrid, Rows3 } from 'lucide-react'
 import type { Project } from '@/data/site'
 import { type Locale, withLocale, copy } from '@/data/i18n'
 import { categoryLabels, localizeProject, localizedCategories } from '@/data/project-i18n'
-import { categorySlugs, categoryPhotos, filterPortfolio, isCategory } from '@/data/project-categories'
+import { categorySlugs, categoryPhotos, filterPortfolio } from '@/data/project-categories'
 import styles from '@/app/portfolio/portfolio.module.css'
+import { portfolioCategory, portfolioView, portfolioHref } from '@/data/portfolio-navigation'
 
 const labels = {
   lv: { filters: 'Projektu kategorijas', view: 'Skats', large: 'Lieli attēli', compact: 'Režģis', prev: 'Iepriekšējais foto', next: 'Nākamais foto', featured: 'Izcelts', empty: 'Šajā kategorijā vēl nav projektu.', photos: 'foto', overview: 'Visa projekta foto' },
@@ -16,8 +18,6 @@ const labels = {
   en: { filters: 'Project categories', view: 'Gallery layout', large: 'Large photos', compact: 'Grid', prev: 'Previous photo', next: 'Next photo', featured: 'Featured', empty: 'No projects in this category yet.', photos: 'photos', overview: 'Full project photos' },
 }
 type View = 'large' | 'compact'
-const normalizeCategory = (value: string) => isCategory(value) ? value : ''
-const normalizeView = (value: string): View => value === 'compact' ? 'compact' : 'large'
 
 function PortfolioCard({ project, category, lang, view, featured }: { project: Project; category: string; lang: Locale; view: View; featured: boolean }) {
   const t = labels[lang]
@@ -48,25 +48,12 @@ function PortfolioCard({ project, category, lang, view, featured }: { project: P
 }
 
 export function PortfolioGallery({ projects, featured, lang, initialCategory = '', initialView = '' }: { projects: Project[]; featured: string[]; lang: Locale; initialCategory?: string; initialView?: string }) {
-  const [category, setCategory] = useState(normalizeCategory(initialCategory))
-  const [view, setView] = useState<View>(normalizeView(initialView))
+  const search = useSearchParams()
+  const category = portfolioCategory(search ? search.get('category') : initialCategory)
+  const view = portfolioView(search ? search.get('view') : initialView)
   const t = labels[lang]
   const filters = [{ label: copy[lang].portfolio.all, slug: '', count: projects.length }, ...categorySlugs.map(slug => ({ label: categoryLabels[lang][slug], slug, count: filterPortfolio(projects, slug).length }))]
   const visible = useMemo(() => filterPortfolio(projects, category), [category, projects])
-  useEffect(() => { setCategory(normalizeCategory(initialCategory)); setView(normalizeView(initialView)) }, [initialCategory, initialView])
-  useEffect(() => {
-    function sync() {
-      const url = new URL(window.location.href)
-      setCategory(normalizeCategory(url.searchParams.get('category') || ''))
-      setView(normalizeView(url.searchParams.get('view') || ''))
-    }
-    function onCategoryChange(event: Event) {
-      setCategory(normalizeCategory((event as CustomEvent<{ category?: string }>).detail?.category || ''))
-    }
-    window.addEventListener('portfolio-category-change', onCategoryChange)
-    window.addEventListener('popstate', sync)
-    return () => { window.removeEventListener('portfolio-category-change', onCategoryChange); window.removeEventListener('popstate', sync) }
-  }, [])
   useEffect(() => {
     const hash = window.location.hash
     if (!hash.startsWith('#project-')) return
@@ -75,23 +62,15 @@ export function PortfolioGallery({ projects, featured, lang, initialCategory = '
     return () => cancelAnimationFrame(frame)
   }, [category, view])
   function selectCategory(slug: string) {
-    setCategory(normalizeCategory(slug))
-    const url = new URL(window.location.href)
-    if (slug) url.searchParams.set('category', slug)
-    else url.searchParams.delete('category')
-    url.hash = ''
-    window.history.replaceState(window.history.state, '', url.pathname + url.search)
+    const next = portfolioHref(slug, view, lang)
+    if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState(null, '', next)
   }
   function selectView(next: View) {
-    setView(next)
-    const url = new URL(window.location.href)
-    if (next === 'compact') url.searchParams.set('view', next)
-    else url.searchParams.delete('view')
-    url.hash = ''
-    window.history.replaceState(window.history.state, '', url.pathname + url.search)
+    const href = portfolioHref(category, next, lang)
+    if (href !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState(null, '', href)
   }
   return <>
-    <div className={styles.toolbar}>
+    <div id="portfolio-filters" className={styles.toolbar}>
       <nav className={styles.filters} aria-label={t.filters}>
         {filters.map(filter => <button key={filter.slug} type="button" data-analytics-category={filter.slug || 'all'} aria-pressed={category === filter.slug} onClick={() => selectCategory(filter.slug)}><span>{filter.label}</span><small>{filter.count}</small></button>)}
       </nav>
