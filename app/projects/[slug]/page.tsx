@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { ProjectPhotoGallery } from '@/components/ProjectPhotoGallery'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getProjects } from '@/lib/admin-projects'
@@ -43,10 +43,6 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     <div className={styles.topbar}>
       <Link className={styles.back} href={portfolioHref}>{t.project.back}</Link>
     </div>
-    <section className={styles.gallery} aria-label="Project gallery">
-      {project.images.map((image, index) => <div className={styles.photo} key={image}>
-        <Image src={image} alt={`${localized.title} ${index + 1}`} fill priority={index === 0} sizes="(max-width: 1180px) 100vw, 1180px" />
-      </div>)}
-    </section>
+    <ProjectPhotoGallery images={project.images} title={localized.title} lang={lang}/>
   </main></>
 }
