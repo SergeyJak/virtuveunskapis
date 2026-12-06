@@ -27,3 +27,5 @@
 .categoryPhotoSettings{margin-bottom:20px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.categoryPhotoSettings>summary{padding:16px 6px;cursor:pointer;font-weight:600}.categoryPhotoSettings>details{margin-bottom:12px}
 
 .categoryEditor{display:grid;gap:8px;align-content:start}.categoryEditor>small{font-size:12px;color:var(--muted)}.categoryChecks{display:flex;flex-wrap:wrap;gap:10px 16px}.categoryChecks .check{min-height:32px}.photoTile{min-width:0;display:grid;align-content:start;gap:6px}.app .photoCategory{font-size:11px;color:var(--muted);gap:4px}.app .photoCategory select{font-size:12px;padding:8px 5px}
+
+.projectDetailsEditor{border:1px solid var(--line);border-radius:8px;padding:12px}.projectDetailsEditor summary{font-weight:600;cursor:pointer}.projectDetailsEditor[open] summary{margin-bottom:10px}.projectDetailsEditor p{margin:0 0 12px}.projectDetailsEditor .twoColumns{gap:12px}
