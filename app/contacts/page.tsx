@@ -3,14 +3,19 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { ContactForm } from '@/components/ContactForm'
 import { businessContacts } from '@/data/site'
+import { getProjects } from '@/lib/admin-projects'
+import { inquiryProject } from '@/data/project-details'
+import { localizeProject } from '@/data/project-i18n'
 import { copy, normalizeLocale } from '@/data/i18n'
 
 export const metadata = { title: 'Kontakti', description: 'Sazinieties ar Virtuve un Skapis par individuālu mēbeļu projektu.' }
 
-export default async function ContactsPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const { lang: rawLang } = await searchParams
+export default async function ContactsPage({ searchParams }: { searchParams: Promise<{ lang?: string; project?: string }> }) {
+  const { lang: rawLang, project: requestedProject } = await searchParams
   const lang = normalizeLocale(rawLang)
   const t = copy[lang]
+  const project = typeof requestedProject === 'string' ? inquiryProject(await getProjects(), requestedProject) : undefined
+  const context = project ? { slug: project.slug, title: localizeProject(project, lang).title, category: project.categorySlug } : undefined
   const quickLabels = lang === 'ru'
     ? { phone: 'Позвонить', email: 'Написать на email', whatsapp: 'Написать в WhatsApp' }
     : lang === 'en'
@@ -40,9 +45,9 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
             </div>
           </div>
         </section>
-        <section className="contact-premium-form-wrap">
+        <section id="request-form" className="contact-premium-form-wrap">
           <div className="contact-form-heading"><p className="small-label">{t.contacts.formEyebrow}</p><h2>{t.contacts.formTitle}</h2><p>{t.contacts.formText}</p></div>
-          <ContactForm lang={lang}/>
+          <ContactForm key={context?.slug || 'general'} lang={lang} project={context}/>
         </section>
       </div>
     </main>
@@ -63,7 +68,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
       .contact-quick-action svg{width:24px;height:24px;stroke-width:1.8;fill:none;stroke:currentColor}
       .contact-quick-action:last-child svg{fill:currentColor;stroke:none;width:25px;height:25px}
       .contact-quick-action:hover,.contact-quick-action:focus-visible{background:#b68d54;color:#fff;border-color:#b68d54;transform:translateY(-2px)}
-      .contact-premium-form-wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:72px;align-items:start;padding:64px;border:1px solid rgba(31,28,24,.1);background:rgba(255,255,255,.8);box-shadow:0 34px 100px rgba(31,28,24,.1);backdrop-filter:blur(12px)}
+      .contact-premium-form-wrap{scroll-margin-top:16px;display:grid;grid-template-columns:.78fr 1.22fr;gap:72px;align-items:start;padding:64px;border:1px solid rgba(31,28,24,.1);background:rgba(255,255,255,.8);box-shadow:0 34px 100px rgba(31,28,24,.1);backdrop-filter:blur(12px)}
       .contact-form-heading{position:sticky;top:32px;padding-top:8px}.contact-form-heading h2{max-width:430px;margin:12px 0 18px;font-size:clamp(38px,4vw,60px);line-height:1;letter-spacing:-.045em;overflow-wrap:anywhere}
       .contact-form-heading p:not(.small-label){max-width:420px;margin:0;color:var(--muted);font-size:17px;line-height:1.65}
       .contact-page-premium .contact-form{min-width:0;padding:0;gap:22px;border:0;background:transparent}.contact-page-premium .contact-form label{min-width:0;gap:9px;color:#2a2824;font-size:14px}
