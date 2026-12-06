@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ProjectShare } from '@/components/ProjectShare'
 import { ProjectPhotoGallery } from '@/components/ProjectPhotoGallery'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -42,6 +43,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   return <><div className="dark-header"><Header lang={lang}/></div><main id="main-content" className={styles.page}>
     <div className={styles.topbar}>
       <Link className={styles.back} href={portfolioHref}>{t.project.back}</Link>
+      <ProjectShare slug={project.slug} title={localized.title} lang={lang} dark/>
     </div>
     <ProjectPhotoGallery images={project.images} title={localized.title} lang={lang}/>
   </main></>
