@@ -26,7 +26,7 @@ export default async function PortfolioPage({ searchParams }: { searchParams: Pr
           <h1>{t.portfolio.title}</h1>
           <p>{t.portfolio.text}</p>
         </div>
-        <PortfolioGallery projects={projects} featured={featured} lang={lang} initialCategory={category} initialView={view} />
+        <PortfolioGallery projects={projects} lang={lang} initialCategory={category} initialView={view} />
       </div>
     </main>
     <Footer lang={lang} />
