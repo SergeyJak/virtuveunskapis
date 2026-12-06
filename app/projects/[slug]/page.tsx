@@ -6,6 +6,7 @@ import { getProjects } from '@/lib/admin-projects'
 
 export const dynamic = 'force-dynamic'
 import { localizeProject } from '@/data/project-i18n'
+import { hasCategory, isCategory } from '@/data/project-categories'
 import { copy, normalizeLocale, withLocale } from '@/data/i18n'
 import styles from './project-photo.module.css'
 
@@ -26,8 +27,8 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
   }
 }
 
-export default async function ProjectPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> }) {
-  const [{ slug }, { lang: rawLang }] = await Promise.all([params, searchParams])
+export default async function ProjectPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string; from?: string; view?: string }> }) {
+  const [{ slug }, { lang: rawLang, from, view }] = await Promise.all([params, searchParams])
   const projects = await getProjects()
   const project = projects.find((item) => item.slug === slug)
   if (!project) notFound()
@@ -35,7 +36,11 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const lang = normalizeLocale(rawLang)
   const t = copy[lang]
   const localized = localizeProject(project, lang)
-  const portfolioHref = `${withLocale(`/portfolio?category=${project.categorySlug}`, lang)}#project-${project.slug}`
+  const category = from === 'all' ? '' : isCategory(from) && hasCategory(project, from) ? from : project.categorySlug
+  const query = new URLSearchParams()
+  if (category) query.set('category', category)
+  if (view === 'compact') query.set('view', view)
+  const portfolioHref = `${withLocale('/portfolio' + (query.size ? '?' + query.toString() : ''), lang)}#project-${project.slug}`
 
   return <main id="main-content" className={styles.page}>
     <div className={styles.topbar}>

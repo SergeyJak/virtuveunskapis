@@ -1,4 +1,5 @@
 import type { Project } from '../data/site'
+import { hasCategory } from '../data/project-categories'
 import { listAdminProjects } from './admin-projects'
 import { AdminError, mutateDocument, readDocument } from './admin-store'
 
@@ -30,10 +31,12 @@ export function resolveFeaturedProjects(selected: string[], published: Project[]
   })
   if (curated.length) return curated
   // An unconfigured homepage represents each available category, not an arbitrary first three.
-  return kinds.flatMap(kind => {
-    const p = published.find(project => project.categorySlug === kind)
-    return p ? [p] : []
-  })
+  const defaults: Project[] = []
+  for (const kind of kinds) {
+    const p = published.find(project => project.categorySlug === kind && !defaults.some(x => x.slug === project.slug)) || published.find(project => hasCategory(project, kind) && !defaults.some(x => x.slug === project.slug))
+    if (p) defaults.push(p)
+  }
+  return defaults
 }
 export async function getFeaturedProjects(published: Project[]): Promise<Project[]> {
   try { return resolveFeaturedProjects(await readFeaturedProjects(), published) }

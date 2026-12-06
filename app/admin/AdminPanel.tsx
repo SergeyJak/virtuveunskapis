@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, ExternalLink, ImagePlus, LayoutGrid, LogOut, Plus, RefreshCw, Search, ShieldCheck, Users, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
+import { projectCategories, hasCategory, type Category } from '@/data/project-categories'
 import type { AnalyticsEvent, VisitorRow } from '@/lib/admin-analytics'
 import styles from './admin.module.css'
 import { HeroSettings } from './HeroSettings'
@@ -11,9 +12,9 @@ import { ORIGINAL_PHOTO_MAX_MB, ORIGINAL_PHOTO_MAX_PIXELS, validateOriginalPhoto
 
 type VisitorData = { items: VisitorRow[]; total: number; page: number; limit: number; summary: { uniqueVisitors: number; sessions: number; pageViews: number; returningVisitors: number; contactClicks: number }; trend: { date: string; views: number }[]; retentionDays: number }
 type PublicationFilter = 'all' | 'published' | 'drafts'
-type Draft = { slug?: string; title: string; description: string; categorySlug: string; images: string[]; published: boolean; order: number }
+type Draft = { slug?: string; title: string; description: string; categorySlug: Category; categorySlugs: Category[]; photoCategories: Record<string, Category>; images: string[]; published: boolean; order: number }
 const categoryLabels: Record<string,string> = { kitchens: 'Кухни', wardrobes: 'Шкафы', bathrooms: 'Ванные комнаты' }
-const emptyDraft = (): Draft => ({ title: '', description: '', categorySlug: 'kitchens', images: [], published: false, order: -1 })
+const emptyDraft = (): Draft => ({ title: '', description: '', categorySlug: 'kitchens', categorySlugs: ['kitchens'], photoCategories: {}, images: [], published: false, order: -1 })
 const formatDate = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
 const eventLabels: Record<string,string> = { page_view: 'Просмотр страницы', project_view: 'Просмотр проекта', category_select: 'Выбор категории', contact_click: 'Переход к контактам' }
 
@@ -151,9 +152,29 @@ export function AdminPanel() {
     const card = project ? document.getElementById('project-' + project.slug) : null
     returnPosition.current = { slug: project?.slug, top: card?.getBoundingClientRect().top ?? 0, scrollY: window.scrollY }
     setError(''); setDirty(false)
-    setDraft(project ? { ...project, images: [...project.images] } : emptyDraft())
+    setDraft(project ? { ...project, categorySlugs: projectCategories(project), photoCategories: { ...project.photoCategories }, images: [...project.images] } : emptyDraft())
   }
   function update(change: Partial<Draft>) { setDraft(value => value ? { ...value, ...change } : value); setDirty(true) }
+  function toggleProjectCategory(category: Category) {
+    if (!draft) return
+    const next = draft.categorySlugs.includes(category) ? draft.categorySlugs.filter(c => c !== category) : [...draft.categorySlugs, category]
+    if (!next.length) return
+    const primary = next.includes(draft.categorySlug) ? draft.categorySlug : next[0]
+    update({ categorySlug: primary, categorySlugs: [primary, ...next.filter(c => c !== primary)], photoCategories: Object.fromEntries(Object.entries(draft.photoCategories).filter(([, c]) => next.includes(c))) })
+  }
+  function setPhotoCategory(image: string, category: string) {
+    if (!draft) return
+    const next = { ...draft.photoCategories }
+    if (draft.categorySlugs.some(c => c === category)) next[image] = category as Category
+    else delete next[image]
+    update({ photoCategories: next })
+  }
+  function removePhoto(image: string) {
+    if (!draft) return
+    const next = { ...draft.photoCategories }
+    delete next[image]
+    update({ images: draft.images.filter(x => x !== image), photoCategories: next })
+  }
   async function save(event: FormEvent) {
     event.preventDefault(); if (!draft) return
     setBusy(true); setError(''); setNotice('')
@@ -161,7 +182,7 @@ export function AdminPanel() {
       const result = await api('projects', { method: 'POST', body: JSON.stringify(draft) })
       const saved = result.project as ManagedProject
       setProjects(rows => [...rows.filter(p => p.slug !== saved.slug), saved].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug)))
-      if (saved.published || (category && saved.categorySlug !== category) || (projectSearch && !saved.title.toLowerCase().includes(projectSearch.toLowerCase()))) setSelected(ids => ids.filter(id => id !== saved.slug))
+      if (saved.published || (category && !hasCategory(saved, category)) || (projectSearch && !saved.title.toLowerCase().includes(projectSearch.toLowerCase()))) setSelected(ids => ids.filter(id => id !== saved.slug))
       setDraft(null); setDirty(false); setNotice('Проект сохранён. Изменения уже доступны на сайте.')
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
@@ -223,7 +244,7 @@ export function AdminPanel() {
     </form>
   </main>
 
-  const visible = projects.filter(p => (publicationFilter === 'all' || p.published === (publicationFilter === 'published')) && (!category || p.categorySlug === category) && (!projectSearch || p.title.toLowerCase().includes(projectSearch.toLowerCase())))
+  const visible = projects.filter(p => (publicationFilter === 'all' || p.published === (publicationFilter === 'published')) && (!category || hasCategory(p, category)) && (!projectSearch || p.title.toLowerCase().includes(projectSearch.toLowerCase())))
   const eligible = visible.filter(p => !p.published).map(p => p.slug)
   const selectedVisible = eligible.filter(slug => selected.includes(slug))
   const allSelected = eligible.length > 0 && selectedVisible.length === eligible.length
@@ -255,11 +276,11 @@ export function AdminPanel() {
           {error && <div className={styles.error} role="alert">{error}</div>}
           <fieldset disabled={busy} className={styles.fields}>
             <label>Название проекта<input required maxLength={160} value={draft.title} onChange={e => update({ title: e.target.value })} placeholder="Например, кухня в Риге"/></label>
-            <div className={styles.twoColumns}><label>Категория<select value={draft.categorySlug} onChange={e => update({ categorySlug: e.target.value })}>{Object.entries(categoryLabels).map(([slug,label]) => <option key={slug} value={slug}>{label}</option>)}</select></label><label>Порядок в портфолио<input type="number" required min={-100000} max={100000} value={draft.order} onChange={e => update({ order: Number(e.target.value) })}/><small>Меньшее число — выше в списке.</small></label></div>
+            <div className={styles.twoColumns}><div className={styles.categoryEditor}><strong>Категории проекта</strong><small>Можно выбрать несколько. Основная используется для неразмеченных фотографий.</small><div className={styles.categoryChecks}>{(Object.keys(categoryLabels) as Category[]).map(slug => <label key={slug} className={styles.check}><input type="checkbox" checked={draft.categorySlugs.includes(slug)} disabled={draft.categorySlugs.length === 1 && draft.categorySlugs.includes(slug)} onChange={() => toggleProjectCategory(slug)}/>{categoryLabels[slug]}</label>)}</div>{draft.categorySlugs.length > 1 && <label>Основная категория<select value={draft.categorySlug} onChange={e => { const primary = e.target.value as Category; update({ categorySlug: primary, categorySlugs: [primary, ...draft.categorySlugs.filter(c => c !== primary)] }) }}>{draft.categorySlugs.map(slug => <option key={slug} value={slug}>{categoryLabels[slug]}</option>)}</select></label>}</div><label>Порядок в портфолио<input type="number" required min={-100000} max={100000} value={draft.order} onChange={e => update({ order: Number(e.target.value) })}/><small>Меньшее число — выше в списке.</small></label></div>
             <label>Описание<textarea rows={3} maxLength={4000} value={draft.description} onChange={e => update({ description: e.target.value })} placeholder="Материалы, особенности и детали проекта"/></label>
             <div className={styles.photoHeading}><div><h3>Фотографии <span>{draft.images.length}/40</span></h3><p className={styles.muted}>Первая фотография — обложка. JPEG, PNG или WebP, до {ORIGINAL_PHOTO_MAX_MB} МБ и 60 Мп на фото. Фото автоматически оптимизируются.</p></div><label className={styles.uploadButton}><ImagePlus size={18}/>Загрузить фото<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void upload(e.target.files); e.target.value = '' }}/></label></div>
             {!draft.images.length && <div className={styles.uploadEmpty}><ImagePlus size={36}/><h3>Добавьте фотографии проекта</h3><p>До 40 фотографий в проекте.</p></div>}
-            <div className={styles.photoGrid}>{draft.images.map((image,index) => <div className={styles.photo} key={image}><img src={image} alt={`Фото ${index + 1}`} loading="lazy"/>{index === 0 && <span className={styles.coverBadge}>Обложка</span>}<div className={styles.photoActions}><button type="button" disabled={index === 0} onClick={() => movePhoto(index,-1)} aria-label={`Переместить фото ${index+1} назад`}><ArrowLeft size={16}/></button><button type="button" disabled={index === draft.images.length-1} onClick={() => movePhoto(index,1)} aria-label={`Переместить фото ${index+1} вперёд`}><ArrowRight size={16}/></button><button type="button" onClick={() => update({ images: draft.images.filter(x => x !== image) })} aria-label={`Удалить фото ${index+1} из проекта`}><X size={16}/></button></div></div>)}</div>
+            <div className={styles.photoGrid}>{draft.images.map((image,index) => <div className={styles.photoTile} key={image}><div className={styles.photo}><img src={image} alt={`Фото ${index + 1}`} loading="lazy"/>{index === 0 && <span className={styles.coverBadge}>Обложка</span>}<div className={styles.photoActions}><button type="button" disabled={index === 0} onClick={() => movePhoto(index,-1)} aria-label={`Переместить фото ${index+1} назад`}><ArrowLeft size={16}/></button><button type="button" disabled={index === draft.images.length-1} onClick={() => movePhoto(index,1)} aria-label={`Переместить фото ${index+1} вперёд`}><ArrowRight size={16}/></button><button type="button" onClick={() => removePhoto(image)} aria-label={`Удалить фото ${index+1} из проекта`}><X size={16}/></button></div></div>{draft.categorySlugs.length > 1 && <label className={styles.photoCategory}>Категория фото {index + 1}<select value={draft.photoCategories[image] || ""} onChange={e => setPhotoCategory(image, e.target.value)}><option value="">Основная: {categoryLabels[draft.categorySlug]}</option>{draft.categorySlugs.map(c => <option key={c} value={c}>{categoryLabels[c]}</option>)}</select></label>}</div>)}</div>
             <label className={styles.check}><input type="checkbox" checked={draft.published} onChange={e => update({ published: e.target.checked })}/><span>Опубликовать на сайте<small>Выключите, чтобы сохранить проект как черновик или скрыть его.</small></span></label>
           </fieldset>
           <div className={styles.editorFooter}><button type="button" className={styles.secondary} disabled={busy} onClick={closeDraft}>Отмена</button><button className={styles.primary} disabled={busy || !draft.images.length}>{busy ? 'Сохраняем…' : 'Сохранить проект'}<Check size={17}/></button></div>
@@ -277,7 +298,7 @@ export function AdminPanel() {
             <label className={styles.check}><input type="checkbox" checked={allSelected} disabled={busy} onChange={e => setSelected(e.target.checked ? eligible : [])}/>Выбрать все черновики ({eligible.length})</label>
             <div className={styles.bulkActions}><span aria-live="polite">Выбрано: {selectedVisible.length}</span><button type="button" className={styles.primary} disabled={busy || !selectedVisible.length} onClick={() => void publishSelected(selectedVisible)}>{busy && !draft ? 'Публикуем…' : 'Опубликовать'}<Check size={17}/></button>{selectedVisible.length > 0 && <button className={styles.secondary} disabled={busy} type="button" onClick={() => setSelected([])}>Сбросить</button>}</div>
           </div>}
-          {loading ? <p role="status" className={styles.empty}>Загружаем проекты…</p> : visible.length ? <div className={styles.projectGrid}>{visible.map(p => <article key={p.slug} id={'project-' + p.slug} className={styles.projectCard}>{!p.published && <label className={styles.cardSelect}><input type="checkbox" aria-label={'Выбрать ' + p.title} checked={selected.includes(p.slug)} disabled={busy} onChange={e => { const checked = e.target.checked; setSelected(ids => checked ? [...ids, p.slug] : ids.filter(id => id !== p.slug)) }}/></label>}<button className={styles.cardImage} disabled={busy} onClick={() => edit(p)} aria-label={`Редактировать ${p.title}`}><img src={p.cover} alt={p.title} loading="lazy"/><span className={p.published ? styles.published : styles.draftBadge}>{p.published ? 'На сайте' : 'Черновик'}</span><span className={styles.photoCount}>{p.images.length} фото</span></button><div className={styles.cardBody}><span className={styles.categoryName}>{categoryLabels[p.categorySlug]}</span><h2>{p.title}</h2><div><button disabled={busy} onClick={() => edit(p)}>Редактировать <ArrowRight size={15}/></button>{p.published && <a href={`/projects/${p.slug}`} target="_blank" rel="noreferrer" aria-label={`Открыть ${p.title} на сайте`}><ExternalLink size={17}/></a>}</div></div></article>)}</div> : <div className={styles.empty}><LayoutGrid size={32}/><h2>Проектов не найдено</h2><p>Измените фильтр или добавьте новую работу.</p></div>}
+          {loading ? <p role="status" className={styles.empty}>Загружаем проекты…</p> : visible.length ? <div className={styles.projectGrid}>{visible.map(p => <article key={p.slug} id={'project-' + p.slug} className={styles.projectCard}>{!p.published && <label className={styles.cardSelect}><input type="checkbox" aria-label={'Выбрать ' + p.title} checked={selected.includes(p.slug)} disabled={busy} onChange={e => { const checked = e.target.checked; setSelected(ids => checked ? [...ids, p.slug] : ids.filter(id => id !== p.slug)) }}/></label>}<button className={styles.cardImage} disabled={busy} onClick={() => edit(p)} aria-label={`Редактировать ${p.title}`}><img src={p.cover} alt={p.title} loading="lazy"/><span className={p.published ? styles.published : styles.draftBadge}>{p.published ? 'На сайте' : 'Черновик'}</span><span className={styles.photoCount}>{p.images.length} фото</span></button><div className={styles.cardBody}><span className={styles.categoryName}>{projectCategories(p).map(c => categoryLabels[c]).join(' · ')}</span><h2>{p.title}</h2><div><button disabled={busy} onClick={() => edit(p)}>Редактировать <ArrowRight size={15}/></button>{p.published && <a href={`/projects/${p.slug}`} target="_blank" rel="noreferrer" aria-label={`Открыть ${p.title} на сайте`}><ExternalLink size={17}/></a>}</div></div></article>)}</div> : <div className={styles.empty}><LayoutGrid size={32}/><h2>Проектов не найдено</h2><p>Измените фильтр или добавьте новую работу.</p></div>}
         </div>
       </> : <>
         <div className={styles.visitorFilters}><div className={styles.pills}>{['7','14','30'].map(days => <button key={days} className={period === days && !from && !to ? styles.pillActive : ''} onClick={() => { setPeriod(days); setFrom(''); setTo(''); setPage(1) }}>{days} дней</button>)}</div><label>С<input type="date" value={from} onChange={e => { setFrom(e.target.value); setPage(1) }}/></label><label>По<input type="date" value={to} onChange={e => { setTo(e.target.value); setPage(1) }}/></label><button className={styles.iconButton} aria-label="Обновить статистику" disabled={loading} onClick={async () => { setLoading(true); setError(''); try { setVisitors(await api(`visitors?${visitorQuery}`)) } catch(e) { setError((e as Error).message) } finally { setLoading(false) } }}><RefreshCw size={18}/></button></div>

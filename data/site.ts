@@ -26,6 +26,8 @@ export type Project = {
   title: string
   category: string
   categorySlug: 'kitchens' | 'wardrobes' | 'bathrooms'
+  categorySlugs?: Project['categorySlug'][]
+  photoCategories?: Record<string, Project['categorySlug']>
   cover: string
   description: string
   images: string[]

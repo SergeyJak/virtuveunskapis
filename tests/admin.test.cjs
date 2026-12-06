@@ -333,3 +333,49 @@ test('invalid homepage photo slot names and corrupt settings do not leak into pu
   await assert.rejects(() => home.saveHomePhoto('about', []));
   assert.equal(await fs.readFile(path.join(dir, 'home-photo-about.json'), 'utf8'), broken);
 });
+
+test('mixed furniture project remains one published project and appears in each selected category', async () => {
+  const cat = require('../.test-build/data/project-categories.js');
+  const originals = await projects.getProjects();
+  const first = originals[0].cover;
+  const second = originals.flatMap(p => p.images).find(image => image !== first);
+  assert.ok(second);
+  const draft = await projects.saveProject({ title: 'Kitchen and wardrobe', categorySlug: 'kitchens', categorySlugs: ['kitchens','wardrobes'], images: [first, second], photoCategories: { [second]: 'wardrobes' }, published: false });
+  assert.ok(!(await projects.getProjects()).some(p => p.slug === draft.slug));
+  await projects.publishProjects([draft.slug]);
+  const published = await projects.getProjects();
+  const mixed = published.find(p => p.slug === draft.slug);
+  assert.deepEqual(cat.projectCategories(mixed), ['kitchens','wardrobes']);
+  assert.deepEqual(cat.categoryPhotos(mixed,'kitchens'), [first]);
+  assert.deepEqual(cat.categoryPhotos(mixed,'wardrobes'), [second]);
+  assert.equal(cat.categoryCover(mixed,'wardrobes'), second);
+  assert.ok(cat.filterPortfolio(published,'kitchens').some(p => p.slug === draft.slug));
+  assert.ok(cat.filterPortfolio(published,'wardrobes').some(p => p.slug === draft.slug));
+  assert.ok(!cat.filterPortfolio(published,'bathrooms').some(p => p.slug === draft.slug));
+  assert.equal(cat.filterPortfolio(published,'').filter(p => p.slug === draft.slug).length, 1);
+  assert.equal(cat.orderPortfolio(published,[draft.slug])[0].slug, draft.slug);
+  assert.deepEqual(cat.projectCategories(originals[0]), [originals[0].categorySlug]);
+  const edited = await projects.saveProject({ ...mixed, title: 'Edited mixed order', categorySlugs: undefined, photoCategories: undefined });
+  assert.equal(edited.slug,draft.slug);
+  assert.deepEqual(edited.categorySlugs,['kitchens','wardrobes']);
+  assert.deepEqual(edited.photoCategories,{ [second]: 'wardrobes' });
+  assert.deepEqual(edited.images,[first,second]);
+});
+test('mixed category validation rejects invalid category and image assignments without changing the catalog', async () => {
+  const cover = (await projects.getProjects())[0].cover;
+  const p = await projects.saveProject({ title: 'Mixed', categorySlug: 'kitchens', categorySlugs: ['kitchens','wardrobes'], images: [cover], photoCategories: { [cover]: 'wardrobes' }, published: true });
+  const before = await fs.readFile(path.join(dir,'projects.json'),'utf8');
+  for (const patch of [{categorySlugs: []},{categorySlugs: ['wardrobes']},{categorySlugs: ['kitchens','kitchens']},{categorySlugs: ['kitchens','invalid']},{photoCategories: {[cover]:'bathrooms'}},{photoCategories: {'/unknown.jpg':'kitchens'}}]) {
+    await assert.rejects(() => projects.saveProject({...p,...patch}));
+    assert.equal(await fs.readFile(path.join(dir,'projects.json'),'utf8'),before);
+  }
+  const hero = require('../.test-build/lib/admin-hero.js');
+  const home = require('../.test-build/lib/admin-home-photos.js');
+  const photo = {slug:p.slug,image:cover,mobilePosition:'center'};
+  await home.saveHomePhoto('wardrobes',[photo]);
+  await assert.rejects(() => hero.saveHeroPhotos([photo]));
+  await assert.rejects(() => home.saveHomePhoto('kitchens',[photo]));
+  assert.deepEqual((await home.getHomePhotos(await projects.getProjects())).wardrobes,photo);
+  await projects.saveProject({...p,categorySlugs:['kitchens'],photoCategories:{}});
+  assert.equal((await home.getHomePhotos(await projects.getProjects())).wardrobes,undefined);
+});

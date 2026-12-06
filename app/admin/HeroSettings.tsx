@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowDown, ArrowUp, Check, ImagePlus, Plus, Search, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
+import { hasCategory, categoryPhotos } from '@/data/project-categories'
 import type { HeroPhoto } from '@/lib/admin-hero'
 import type { HomePhotoSlot } from '@/lib/admin-home-photos'
 import styles from './admin.module.css'
@@ -25,10 +26,11 @@ export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { proje
   const [search, setSearch] = useState('')
   const [limit, setLimit] = useState(36)
   const pickerRef = useRef<HTMLDialogElement>(null)
-  const kitchens = projects.filter(p => p.published && (slot === 'about' || p.categorySlug === (isHero ? 'kitchens' : slot)))
+  const kitchens = projects.filter(p => p.published && (slot === 'about' || hasCategory(p, isHero ? 'kitchens' : slot)))
+  const eligiblePhotos = (p: ManagedProject) => categoryPhotos(p, slot === 'about' ? '' : isHero ? 'kitchens' : slot)
   const locked = disabled || loading || saving || !ready
   const dirty = JSON.stringify(photos) !== JSON.stringify(saved)
-  const invalid = photos.some(photo => !kitchens.some(p => p.slug === photo.slug && p.images.includes(photo.image))) || new Set(photos.map(p => p.image)).size !== photos.length
+  const invalid = photos.some(photo => !kitchens.some(p => p.slug === photo.slug && eligiblePhotos(p).includes(photo.image))) || new Set(photos.map(p => p.image)).size !== photos.length
 
   useEffect(() => {
     let active = true
@@ -51,7 +53,7 @@ export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { proje
     })
     setNotice('')
   }
-  const gallery = kitchens.flatMap(project => project.images.map((image, index) => ({ project, image, index })))
+  const gallery = kitchens.flatMap(project => eligiblePhotos(project).map((image, index) => ({ project, image, index })))
   const matching = gallery.filter(({ project }) => project.title.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
   useEffect(() => {
     if (picker === null) return
@@ -70,7 +72,7 @@ export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { proje
     setSearch(''); setLimit(36); setPicker(index)
   }
   function choosePhoto(project: ManagedProject, image: string) {
-    if (picker === null || locked || picker >= maxPhotos || picker > photos.length || !project.published || !project.images.includes(image)) return
+    if (picker === null || locked || picker >= maxPhotos || picker > photos.length || !project.published || !eligiblePhotos(project).includes(image)) return
     if (photos.some((photo, i) => i !== picker && photo.image === image)) return
     const chosen: HeroPhoto = { slug: project.slug, image, mobilePosition: 'center' }
     setPhotos(previous => {
@@ -95,7 +97,7 @@ export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { proje
       {loading && <p role="status">Загружаем настройки…</p>}
       {photos.map((photo, index) => {
         const project = kitchens.find(p => p.slug === photo.slug)
-        const valid = project?.images.includes(photo.image)
+        const valid = project && eligiblePhotos(project).includes(photo.image)
         return <div key={index} className={heroStyles.item}>
           <div className={heroStyles.previews}>
             <div className={heroStyles.desktop}>{valid && <img src={photo.image} alt="Предпросмотр на компьютере" loading="lazy"/>}</div>
@@ -120,7 +122,7 @@ export function HeroSettings({ projects, api, disabled, slot = 'hero' }: { proje
       {error && <p className={styles.error} role="alert">{error}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}
       <div className={heroStyles.actions}>
-        <button type="button" className={styles.secondary} disabled={locked || photos.length >= maxPhotos || !kitchens.some(p => p.images.some(image => !photos.some(photo => photo.image === image)))} onClick={() => openPicker(photos.length)}><Plus size={16}/>Добавить фото</button>
+        <button type="button" className={styles.secondary} disabled={locked || photos.length >= maxPhotos || !kitchens.some(p => eligiblePhotos(p).some(image => !photos.some(photo => photo.image === image)))} onClick={() => openPicker(photos.length)}><Plus size={16}/>Добавить фото</button>
         <button type="button" className={styles.primary} disabled={locked || invalid || !dirty} onClick={() => void save()}><Check size={16}/>{saving ? 'Сохраняем…' : 'Сохранить'}</button>
         {dirty && <button type="button" className={styles.secondary} disabled={locked} onClick={() => { setPhotos(saved); setNotice('') }}>Отмена</button>}
       </div>

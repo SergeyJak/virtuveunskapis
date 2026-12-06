@@ -34,7 +34,15 @@ export function Header({ lang = 'lv', hero = false }: { lang?: Locale; hero?: bo
 
   const isActive = (href: string) => (href === '/portfolio' && (pathname === '/portfolio' || pathname.startsWith('/projects/'))) || (href === '/partners' && pathname === '/partners')
   const localeHref = (locale: Locale) => locale === 'lv' ? pathname : `${pathname}?lang=${locale}`
-  const languages = <>{(['lv','ru','en'] as Locale[]).map((locale) => <Link key={locale} href={localeHref(locale)} className={lang === locale ? styles.languageActive : styles.language} aria-current={lang === locale ? 'page' : undefined}>{locale.toUpperCase()}</Link>)}</>
+  function changePortfolioLanguage(event: MouseEvent<HTMLAnchorElement>, locale: Locale) {
+    if (pathname !== '/portfolio' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const url = new URL(window.location.href)
+    if (locale === 'lv') url.searchParams.delete('lang')
+    else url.searchParams.set('lang', locale)
+    window.location.assign(url.pathname + url.search + url.hash)
+  }
+  const languages = <>{(['lv','ru','en'] as Locale[]).map((locale) => <Link key={locale} onClick={event => changePortfolioLanguage(event, locale)} href={localeHref(locale)} className={lang === locale ? styles.languageActive : styles.language} aria-current={lang === locale ? 'page' : undefined}>{locale.toUpperCase()}</Link>)}</>
   const contactLabels = lang === 'ru'
     ? { phone: 'Позвонить', email: 'Написать на email', whatsapp: 'Написать в WhatsApp' }
     : lang === 'en'

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUp, Check, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
+import { hasCategory } from '@/data/project-categories'
 import styles from './admin.module.css'
 import featured from './FeaturedSettings.module.css'
 
@@ -22,7 +23,7 @@ export function FeaturedSettings({ projects, api, disabled }: { projects: Manage
   const locked = disabled || !ready || saving
   const dirty = JSON.stringify(saved) !== JSON.stringify(slugs)
   const invalid = slugs.some(slug => !published.some(p => p.slug === slug))
-  const visible = published.filter(p => (!category || p.categorySlug === category) && p.title.toLowerCase().includes(query.trim().toLowerCase()))
+  const visible = published.filter(p => (!category || hasCategory(p, category)) && p.title.toLowerCase().includes(query.trim().toLowerCase()))
   useEffect(() => {
     let active = true
     api('featured').then(data => {

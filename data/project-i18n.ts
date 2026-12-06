@@ -1,5 +1,15 @@
 import type { Locale } from './i18n'
 import type { Project } from './site'
+import { projectCategories, type Category } from './project-categories'
+
+export const categoryLabels: Record<Locale, Record<Category, string>> = {
+  lv: { kitchens: 'Virtuves', wardrobes: 'Skapji', bathrooms: 'Vannas istabas' },
+  ru: { kitchens: 'Кухни', wardrobes: 'Шкафы', bathrooms: 'Ванные комнаты' },
+  en: { kitchens: 'Kitchens', wardrobes: 'Wardrobes', bathrooms: 'Bathrooms' },
+}
+export function localizedCategories(project: Project, lang: Locale) {
+  return projectCategories(project).map(category => categoryLabels[lang][category]).join(' · ')
+}
 
 type ProjectCopy = { title: string; category: string; description: string }
 
@@ -62,7 +72,7 @@ function wardrobeTitle(project: Project, lang: Locale) {
 }
 
 export function localizeProject(project: Project, lang: Locale): ProjectCopy {
-  if (project.managed) return { title: project.title, category: project.category, description: project.description }
+  if (project.managed) return { title: project.title, category: localizedCategories(project, lang), description: project.description }
   const source = project.sourceName.toLowerCase()
   const title = project.title.toLowerCase()
 

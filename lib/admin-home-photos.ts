@@ -1,4 +1,5 @@
 import type { Project } from '../data/site'
+import { hasCategory, photoCategory } from '../data/project-categories'
 import { listAdminProjects } from './admin-projects'
 import { AdminError, mutateDocument, readDocument } from './admin-store'
 
@@ -21,7 +22,7 @@ export async function readHomePhoto(slot: HomePhotoSlot): Promise<HomePhoto[]> {
   return value
 }
 export function resolveHomePhoto(slot: HomePhotoSlot, value: HomePhoto[], published: Project[]): HomePhoto | undefined {
-  return value.find(photo => published.some(p => p.slug === photo.slug && (slot === 'about' || p.categorySlug === slot) && p.images.includes(photo.image)))
+  return value.find(photo => published.some(p => p.slug === photo.slug && (slot === 'about' || (hasCategory(p, slot) && photoCategory(p, photo.image) === slot)) && p.images.includes(photo.image)))
 }
 export async function saveHomePhoto(slot: HomePhotoSlot, value: unknown): Promise<HomePhoto[]> {
   if (!valid(value)) throw new AdminError('Выберите одну фотографию.')
