@@ -1,0 +1,11 @@
+.share{display:inline-grid;place-items:center;flex-shrink:0;width:44px;height:44px;padding:0;border:1px solid #e6ddd0;border-radius:10px;background:#faf6ef;color:#946d39;cursor:pointer;transition:background .18s ease}
+.share[data-dark=true]{background:#24211e;color:#efc78d;border-color:#ffffff30}
+.share:hover{background:#eee3d2}.share[data-dark=true]:hover{background:#40372b}.share:disabled{opacity:.6;cursor:default}
+.share:focus-visible,.dialog button:focus-visible,.dialog input:focus-visible{outline:2px solid #b88d51;outline-offset:2px}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dialog{width:min(420px,calc(100% - 32px));max-width:none;box-sizing:border-box;padding:20px;border:1px solid #e6ddd0;border-radius:14px;background:#fffaf2;color:#30271e;box-shadow:0 12px 50px #0005}
+.dialog::backdrop{background:#0009}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.heading strong{font-size:17px}
+.close{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:#eee3d2;color:#30271e;cursor:pointer}
+.dialog input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d6c9b8;border-radius:8px;background:white;color:#30271e;font-size:16px}
+.copy{display:block;width:100%;min-height:44px;margin-top:12px;border:0;border-radius:8px;background:#30271e;color:white;font:inherit;cursor:pointer}.dialog p{font-size:13px;color:#665d52;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.share{transition:none}}
