@@ -24,7 +24,6 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
   const pointers = useRef(new Map<number, Point>())
   const gesture = useRef<{ transform: PhotoTransform; point: Point; distance: number } | null>(null)
   const swipe = useRef<{ point: Point; eligible: boolean } | null>(null)
-  const lastTap = useRef(0)
 
   function bounds() {
     return { width: stage.current?.clientWidth || 0, height: stage.current?.clientHeight || 0, imageWidth: image.current?.naturalWidth || 0, imageHeight: image.current?.naturalHeight || 0 }
@@ -39,7 +38,7 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
   function move(delta: number) {
     const next = index + delta
     if (next < 0 || next >= images.length) return
-    pointers.current.clear(); gesture.current = null; swipe.current = null; lastTap.current = 0
+    pointers.current.clear(); gesture.current = null; swipe.current = null
     apply(initialTransform)
     setIndex(next)
   }
@@ -109,14 +108,10 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     if (pointers.current.size) { rebase(); return }
     const s = swipe.current
     swipe.current = null; gesture.current = null
-    if (cancelled || !s?.eligible || current.current.scale !== 1) { lastTap.current = 0; return }
+    if (cancelled || !s?.eligible || current.current.scale !== 1) return
     const dx = p.x - s.point.x, dy = p.y - s.point.y
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) { move(dx < 0 ? 1 : -1); lastTap.current = 0; return }
-    if (Math.hypot(dx, dy) < 10 && event.pointerType !== 'mouse') {
-      const now = Date.now()
-      if (now - lastTap.current < 300) { changeZoom(2.5, p); lastTap.current = 0 }
-      else lastTap.current = now
-    }
+
   }
 
   return <dialog ref={dialog} className={styles.viewer} aria-label={t.gallery} onCancel={event => { event.preventDefault(); close() }} onKeyDown={event => {
@@ -132,12 +127,7 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
         <button type="button" aria-label={t.close} autoFocus onClick={close}><X size={25}/></button>
       </div>
     </div>
-    <div ref={stage} className={styles.viewerStage} onPointerDown={down} onPointerMove={pointerMove} onPointerUp={up} onPointerCancel={event => up(event, true)} onLostPointerCapture={event => up(event, true)} onDoubleClick={event => {
-      if (event.detail !== 2) return
-      const rect = event.currentTarget.getBoundingClientRect()
-      if (current.current.scale > 1) apply(initialTransform)
-      else changeZoom(2.5, { x: event.clientX - rect.left - rect.width / 2, y: event.clientY - rect.top - rect.height / 2 })
-    }}>
+    <div ref={stage} className={styles.viewerStage} onPointerDown={down} onPointerMove={pointerMove} onPointerUp={event => up(event)} onPointerCancel={event => up(event, true)} onLostPointerCapture={event => up(event, true)}>
       {/* Use the stored photo directly so details are not limited to thumbnail resolution. */}
       <img key={images[index]} ref={image} src={images[index]} alt={title + ' · ' + (index + 1)} draggable={false} onLoad={() => apply(current.current)} style={{ transform: 'translate(' + transform.x + 'px,' + transform.y + 'px) scale(' + transform.scale + ')' }}/>
     </div>
