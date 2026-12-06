@@ -392,3 +392,17 @@ test('portfolio navigation keeps category, language, layout and return anchor fo
   assert.equal(nav.languageHref('/portfolio','category=wardrobes&view=compact&lang=ru','lv','#project-mixed-1'), '/portfolio?category=wardrobes&view=compact#project-mixed-1');
   assert.equal(nav.languageHref('/projects/mixed-1','from=wardrobes&view=compact','en'), '/projects/mixed-1?from=wardrobes&view=compact&lang=en');
 });
+
+test('portfolio carousel snaps to valid slides and distinguishes drags from clicks', () => {
+  const { slideIndex, dragSlide } = require('../.test-build/data/portfolio-carousel.js');
+  assert.equal(slideIndex(220, 320, 3), 1);
+  assert.equal(slideIndex(-100, 320, 3), 0);
+  assert.equal(slideIndex(10000, 320, 3), 2);
+  assert.equal(slideIndex(100, 0, 3), 0);
+  assert.equal(dragSlide(320, -15, 320, 3), 1);
+  assert.equal(dragSlide(320, -80, 320, 3), 2);
+  assert.equal(dragSlide(320, 80, 320, 3), 0);
+  assert.equal(dragSlide(640, -200, 320, 3), 2);
+  assert.equal(dragSlide(0, 200, 320, 3), 0);
+  assert.equal(dragSlide(0, -200, 320, 1), 0);
+});
