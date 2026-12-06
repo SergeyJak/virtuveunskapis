@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, ExternalLink, ImagePlus, LayoutGrid, LogOut, Plus, RefreshCw, Search, ShieldCheck, Users, X } from 'lucide-react'
+import { publicTitleLocales, type PublicTitles } from '@/data/project-public-titles'
 import type { ManagedProject } from '@/lib/admin-projects'
 import { projectCategories, hasCategory, type Category } from '@/data/project-categories'
 import { detailKeys, type ProjectDetails, type DetailKey } from '@/data/project-details'
@@ -13,10 +14,10 @@ import { ORIGINAL_PHOTO_MAX_MB, ORIGINAL_PHOTO_MAX_PIXELS, validateOriginalPhoto
 
 type VisitorData = { items: VisitorRow[]; total: number; page: number; limit: number; summary: { uniqueVisitors: number; sessions: number; pageViews: number; returningVisitors: number; contactClicks: number }; trend: { date: string; views: number }[]; retentionDays: number }
 type PublicationFilter = 'all' | 'published' | 'drafts'
-type Draft = { slug?: string; title: string; description: string; details: ProjectDetails; categorySlug: Category; categorySlugs: Category[]; photoCategories: Record<string, Category>; images: string[]; published: boolean; order: number }
+type Draft = { slug?: string; title: string; publicTitles: PublicTitles; description: string; details: ProjectDetails; categorySlug: Category; categorySlugs: Category[]; photoCategories: Record<string, Category>; images: string[]; published: boolean; order: number }
 const categoryLabels: Record<string,string> = { kitchens: 'Кухни', wardrobes: 'Шкафы', bathrooms: 'Ванные комнаты' }
 const detailLabels: Record<DetailKey, string> = { materials: 'Материалы и фурнитура', dimensions: 'Размеры', features: 'Особенности проекта', duration: 'Срок изготовления', price: 'Стоимость' }
-const emptyDraft = (): Draft => ({ title: '', description: '', details: {}, categorySlug: 'kitchens', categorySlugs: ['kitchens'], photoCategories: {}, images: [], published: false, order: -1 })
+const emptyDraft = (): Draft => ({ title: '', publicTitles: {}, description: '', details: {}, categorySlug: 'kitchens', categorySlugs: ['kitchens'], photoCategories: {}, images: [], published: false, order: -1 })
 const formatDate = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
 const eventLabels: Record<string,string> = { page_view: 'Просмотр страницы', project_view: 'Просмотр проекта', category_select: 'Выбор категории', contact_click: 'Переход к контактам' }
 
@@ -154,7 +155,7 @@ export function AdminPanel() {
     const card = project ? document.getElementById('project-' + project.slug) : null
     returnPosition.current = { slug: project?.slug, top: card?.getBoundingClientRect().top ?? 0, scrollY: window.scrollY }
     setError(''); setDirty(false)
-    setDraft(project ? { ...project, details: { ...project.details }, categorySlugs: projectCategories(project), photoCategories: { ...project.photoCategories }, images: [...project.images] } : emptyDraft())
+    setDraft(project ? { ...project, publicTitles: { ...project.publicTitles }, details: { ...project.details }, categorySlugs: projectCategories(project), photoCategories: { ...project.photoCategories }, images: [...project.images] } : emptyDraft())
   }
   function update(change: Partial<Draft>) { setDraft(value => value ? { ...value, ...change } : value); setDirty(true) }
   function toggleProjectCategory(category: Category) {
@@ -277,7 +278,8 @@ export function AdminPanel() {
           <div className={styles.editorHeading}><div><p className={styles.eyebrow}>{draft.slug ? 'РЕДАКТИРОВАНИЕ' : 'НОВЫЙ ПРОЕКТ'}</p><h2 id="project-editor-title">{draft.title || 'Расскажите о своей работе'}</h2></div><button type="button" className={styles.iconButton} aria-label="Закрыть редактор" onClick={closeDraft} disabled={busy}><X/></button></div>
           {error && <div className={styles.error} role="alert">{error}</div>}
           <fieldset disabled={busy} className={styles.fields}>
-            <label>Название проекта<input required maxLength={160} value={draft.title} onChange={e => update({ title: e.target.value })} placeholder="Например, кухня в Риге"/></label>
+            <label>Внутреннее название<input required maxLength={160} value={draft.title} onChange={e => update({ title: e.target.value })}/><small>Исходное название для работы в админке.</small></label>
+            <div className={styles.publicTitles}><h3>Публичные названия</h3><p className={styles.muted}>Отдельное название для каждого языка сайта. Пустое поле использует прежнее название для этого языка. Адрес проекта не меняется.</p>{publicTitleLocales.map(lang => <label key={lang}>Публичное название {lang.toUpperCase()}<input lang={lang} maxLength={160} value={draft.publicTitles[lang] || ''} onChange={e => update({ publicTitles: { ...draft.publicTitles, [lang]: e.target.value } })}/></label>)}</div>
             <div className={styles.twoColumns}><div className={styles.categoryEditor}><strong>Категории проекта</strong><small>Можно выбрать несколько. Основная используется для неразмеченных фотографий.</small><div className={styles.categoryChecks}>{(Object.keys(categoryLabels) as Category[]).map(slug => <label key={slug} className={styles.check}><input type="checkbox" checked={draft.categorySlugs.includes(slug)} disabled={draft.categorySlugs.length === 1 && draft.categorySlugs.includes(slug)} onChange={() => toggleProjectCategory(slug)}/>{categoryLabels[slug]}</label>)}</div>{draft.categorySlugs.length > 1 && <label>Основная категория<select value={draft.categorySlug} onChange={e => { const primary = e.target.value as Category; update({ categorySlug: primary, categorySlugs: [primary, ...draft.categorySlugs.filter(c => c !== primary)] }) }}>{draft.categorySlugs.map(slug => <option key={slug} value={slug}>{categoryLabels[slug]}</option>)}</select></label>}</div><label>Порядок в портфолио<input type="number" required min={-100000} max={100000} value={draft.order} onChange={e => update({ order: Number(e.target.value) })}/><small>Меньшее число — выше в списке.</small></label></div>
             <label>Описание<textarea rows={3} maxLength={4000} value={draft.description} onChange={e => update({ description: e.target.value })} placeholder="Материалы, особенности и детали проекта"/></label>
             <details className={styles.projectDetailsEditor}><summary>Характеристики проекта (необязательно)</summary><p className={styles.muted}>Заполняйте только известные данные. Пустые поля не показываются на сайте. Значения отображаются в исходном языке.</p><div className={styles.twoColumns}>{detailKeys.map(key => <label key={key}>{detailLabels[key]}<input maxLength={300} value={draft.details[key] || ''} onChange={event => update({ details: { ...draft.details, [key]: event.target.value } })}/></label>)}</div></details>

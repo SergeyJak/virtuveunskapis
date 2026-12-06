@@ -1,0 +1,2235 @@
+{
+  "site": "https://virtuves.heysmart.lv",
+  "reviewedAt": "2026-12-06",
+  "projects": [
+    {
+      "slug": "kitchens-88375f64-5af2-4fc7-a1c6-0c8f9c694068",
+      "internalTitle": "Marupe. Privatmaja",
+      "publicTitles": {
+        "lv": "Gaismas ietvars",
+        "ru": "Светлый контур",
+        "en": "Light Frame"
+      },
+      "visualBasis": "Светлые фасады, тёплая горизонтальная вставка и композиция вокруг окна.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/197f4a7c-81c8-4d74-8aa9-4cc871def772.jpg",
+          "decodedPixelSha256": "d5efcf5dc05257b40c7bb9245051d4e56b48bab2e585306e5b0da7b86ffe88e2"
+        },
+        {
+          "source": "/media/9a8d32e4-6fc8-4a00-9e7f-715dd6056a29.jpg",
+          "decodedPixelSha256": "443b1e5fa77b4e7bfc2600268fc2f5cd137e7c9d826c0ec7809b40bf81ea82d6"
+        },
+        {
+          "source": "/media/ac2ef9cf-17c8-47ca-82c9-e80b521d204b.jpg",
+          "decodedPixelSha256": "dbba0404e452372a8795c7bc4f91f6413af17f97c01fa56ca382ac5d34941483"
+        },
+        {
+          "source": "/media/807de5dd-2421-443d-babf-7656dc501909.jpg",
+          "decodedPixelSha256": "5ef0df18ff41d6694e2f61f04596ce7c886c7f2750c697ad22edc7187a3bea5d"
+        },
+        {
+          "source": "/media/6e732691-cff9-4df5-99da-7b077dfb3265.jpg",
+          "decodedPixelSha256": "709be411b1f9dcf324e089ecb9d1f01e8649cb4682947311d4266f4f4f632678"
+        },
+        {
+          "source": "/media/d8d97072-4071-4f29-b2c8-8d60b186857e.jpg",
+          "decodedPixelSha256": "4e6b7c29ca726dc99fc695fcb9112550c63b8da03dc23be157a453622556e522"
+        },
+        {
+          "source": "/media/82dbfb5b-78f1-46df-a7cc-1d8f93e9dd22.jpg",
+          "decodedPixelSha256": "c3a0883cfad5bdb0a0d3c1950e2471aa7da43487d465d3a5170d2658d26e24e0"
+        },
+        {
+          "source": "/media/77f3d686-54df-4057-b815-1cfb9323494f.jpg",
+          "decodedPixelSha256": "070f222b974da20e38ffa04515660ef0cb23327740360388902a6e0f3559c356"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-b7b6eef4-cbb9-4aac-8cfb-fffc2caea73a",
+      "internalTitle": "Ulbroka, privatmaja",
+      "publicTitles": {
+        "lv": "Grafīta ģeometrija",
+        "ru": "Графитовая геометрия",
+        "en": "Graphite Geometry"
+      },
+      "visualBasis": "Серые плоскости, тёмный фон и прямоугольный остров; в подборке также встроенные системы и ванная.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/3b89e3d4-f505-468c-af73-bbf4323cb913.jpg",
+          "decodedPixelSha256": "a1a0bb82b976d183e77ed931f7aed2dd2f8f695c43eb9192de3d206326ea77e4"
+        },
+        {
+          "source": "/media/0f08f796-6202-4c27-b3b5-5b1891590aea.jpg",
+          "decodedPixelSha256": "601ae465c739c6c60cce243ab2634a61bc0feaa54a268cb909c256d8f2050aa1"
+        },
+        {
+          "source": "/media/ebbf0c7c-e8a8-4837-a62d-10e7ff4896b4.jpg",
+          "decodedPixelSha256": "31cb467c4b66137455ce57e348ebd07a842f249adda64009ef1e5799ba0160b0"
+        },
+        {
+          "source": "/media/95b37fb6-277f-4b74-b439-2df8458d1d3c.jpg",
+          "decodedPixelSha256": "dbc33f9aa254566a4e688d0e2752993ea8aee2b21467eeecde0248d7bfda9ecb"
+        },
+        {
+          "source": "/media/026cf0b3-cd0d-4018-9529-ea4e62dfcbbf.jpg",
+          "decodedPixelSha256": "c5bb06e5095bbaeaebbb0fa01ce80b54b0444ac3a1a564a4f53b52182230aaef"
+        },
+        {
+          "source": "/media/774c43b4-fef1-42a3-87f9-11fd407ca448.jpg",
+          "decodedPixelSha256": "d591407276faa4726f804537631d2e262aa2668f8cd7b29ffaf87d4693e1dd29"
+        },
+        {
+          "source": "/media/aa5fc1b2-189b-4708-a974-98f82a52489d.jpg",
+          "decodedPixelSha256": "47cde095451629ed2d604bdc808793d603889031317272caf04bff3338e26559"
+        },
+        {
+          "source": "/media/88c97056-a282-43c0-b019-42547ac881ad.jpg",
+          "decodedPixelSha256": "bdd61b2b3e4cc73892477fbd3e0781b1ba5323711d19c0d2cb68bb9ae6eceaf5"
+        },
+        {
+          "source": "/media/dcd158c5-0654-434d-82b2-5d76dc6b2d62.jpg",
+          "decodedPixelSha256": "e08f35659052ad76fe60cda5ab7b2130dffd2ea5ae0cf6afeaa06a65caa9005c"
+        },
+        {
+          "source": "/media/5ecad1ea-e8f2-4fc4-9837-ad82fe6bb3cc.jpg",
+          "decodedPixelSha256": "6a912d9a2ac1ccbca0078cbd4d4fe874e3f046111a1433cae9a05d9de6050ed6"
+        },
+        {
+          "source": "/media/eca7b9f7-fcc4-4c84-bd27-294a2bebec70.jpg",
+          "decodedPixelSha256": "98090441b27ec5de6e1e3d4512b86c3ce3e6e933af356af4513b0490cfa42d08"
+        },
+        {
+          "source": "/media/2891e133-2b16-40bd-9441-e1342706bd03.jpg",
+          "decodedPixelSha256": "1378aace31ec7e428245763034ccca8d55111a4bfc5fe775bf2f5bc9507d8cdc"
+        },
+        {
+          "source": "/media/11a4e223-f206-47e8-9d87-89eae47eac35.jpg",
+          "decodedPixelSha256": "dbd8e7f5e23b8654c629525194ce5cd8b4570c4944282477933705ee8e3be7ef"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-0edde2ec-1899-4f34-bf61-fdcda0574d24",
+      "internalTitle": "Skapis, Pļavnieki",
+      "publicTitles": {
+        "lv": "Slīpā līnija",
+        "ru": "Наклонная линия",
+        "en": "Sloping Line"
+      },
+      "visualBasis": "Светлые вертикальные фасады, чёрные ручки и переход к скошенной боковой композиции.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/65a48404-7413-4d55-9bdb-f45c2edb2440.jpg",
+          "decodedPixelSha256": "a7272b9b3bd6be0c5e5f8d1d11cd1313ca466e054cd3366b1737aed4d88fd42e"
+        },
+        {
+          "source": "/media/cd1a18dc-3332-4d3e-be2c-262ce47c8bce.jpg",
+          "decodedPixelSha256": "f9e4b10a2fd3d9df6b1d0a9d4b5c3c27fb111e8838a87db2c598e6e4547c5d17"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-8d606f25-5d87-48af-8005-28efc503a616",
+      "internalTitle": "Pljavnieki, Franču projekts",
+      "publicTitles": {
+        "lv": "Baltais atspulgs",
+        "ru": "Белое отражение",
+        "en": "White Reflection"
+      },
+      "visualBasis": "Светлые плоскости и зеркальные створки; в этом же проекте показана светлая угловая композиция.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/5dcc1472-0ba8-41d2-8baf-e4d184989588.jpg",
+          "decodedPixelSha256": "398ba45021723d1ebf20d8158200f460f7d360bea025592ee13a167b83f69912"
+        },
+        {
+          "source": "/media/227faf13-0bd6-45a6-8237-5700acd71d7d.jpg",
+          "decodedPixelSha256": "3f531dc42aaf51dd48652af20c65635faac5738ca278a41f9c7f1c26449b8046"
+        },
+        {
+          "source": "/media/5bbf0b7b-3e7c-4a23-905f-fdfab0b7b1bd.jpg",
+          "decodedPixelSha256": "860eb2d7e562c94fd9b445f30ef651b9e3f0e6194d2982bcc2e24ac79f828e1f"
+        },
+        {
+          "source": "/media/c0cce475-cf48-4efd-8c5a-9c226b19f9f1.jpg",
+          "decodedPixelSha256": "c55eee3a3ea38a5d58fd8d09913b5c425f90b869e445610cc741c5b3a5bf55c7"
+        },
+        {
+          "source": "/media/0c1d2973-c36e-41ef-8d7c-1486721601c2.jpg",
+          "decodedPixelSha256": "422df75028a56644786af62928dee8a1a008d04500263cbdaa196247a232c54e"
+        },
+        {
+          "source": "/media/ebf424ee-67e1-4b06-8e26-6e0dfc4b21e7.jpg",
+          "decodedPixelSha256": "499e580b2785a0203443238d09269ba69f052a7f4f3251b7ecbbbf9562f13d57"
+        },
+        {
+          "source": "/media/a7032cb4-633b-4734-bce7-8c50ea49a056.jpg",
+          "decodedPixelSha256": "573695b8aad7084f85a13d64eaf4ed3c08d184a066efea6171123f1b37e6a9ad"
+        },
+        {
+          "source": "/media/d27cafc4-84c3-4866-a466-b44c034fc60a.jpg",
+          "decodedPixelSha256": "66f0dfa5117dc0fc6c1952fffde1c1833f5cafd5b5c34505b0bcb588459bf849"
+        }
+      ]
+    },
+    {
+      "slug": "bathrooms-jauns-projekts-vanna",
+      "internalTitle": "Vannas istabas mēbeles",
+      "publicTitles": {
+        "lv": "Gaišais pretstats",
+        "ru": "Светлый контраст",
+        "en": "Light Contrast"
+      },
+      "visualBasis": "Белые элементы на насыщенном тёмном узорчатом фоне; дополнительно светлая высокая система хранения.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-vanna/20250131_133140.jpg",
+          "decodedPixelSha256": "ce62d0d87ad7f54fc4e922c54f712fe00f82324e09a4b14b9c6ce26d649a7d9e"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-vanna/20250131_133206.jpg",
+          "decodedPixelSha256": "cbe5bd4a248f5b7544ad6fe21c805eb049f3a9fa4db94f1d8e0a5c0ec05a48e3"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-vanna/20250329_121700.jpg",
+          "decodedPixelSha256": "c2dccc3847ebca87b68fecc5c9f2de796d1f902b40d29f1fc956640e6ac92ade"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-vanna/20250329_121715.jpg",
+          "decodedPixelSha256": "5f04525488d7e18c178a8a96e109096d454443882fd57a3cb75f92a27d354699"
+        }
+      ]
+    },
+    {
+      "slug": "bathrooms-jauns-projekts-jurmala-vanna",
+      "internalTitle": "Vannas istabas mēbeles Jūrmalā",
+      "publicTitles": {
+        "lv": "Apļa līdzsvars",
+        "ru": "Равновесие круга",
+        "en": "Circular Balance"
+      },
+      "visualBasis": "Круглая подсветка зеркала, светлая горизонталь и тёплые вертикальные полосы фасадов.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-Jurmala-vanna/20250417_191709.jpg",
+          "decodedPixelSha256": "537ff9389639aab148e39ff16ce09876cf91f1fe31add01b13b35b4ef9df86ab"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-Jurmala-vanna/20250417_191740.jpg",
+          "decodedPixelSha256": "218143c578913ea2a24a691e54e1e2d7487d4bb482ca3d1548229d18d54194e3"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-Jurmala-vanna/20250417_191749.jpg",
+          "decodedPixelSha256": "6175ff6fe998ae715685bf35113cf1b618f96d190ed3b95bc9b2effe733bc584"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-Jurmala-vanna/20250417_191754.jpg",
+          "decodedPixelSha256": "17aae4eb6fdd4c863423dce444e6c11a04709a626886b162c0d82e0c30d22243"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-Jurmala-vanna/20250417_191830.jpg",
+          "decodedPixelSha256": "e70e77b97f4c3cdd3265fa52165e859045355854e33ac23e034f01bc65b0b9a7"
+        },
+        {
+          "source": "/images/original-projects/sorted/Ванны/jauns-projekts-Jurmala-vanna/20250417_191834.jpg",
+          "decodedPixelSha256": "cb9a290e5370ab6a3fdf20309fd433f7cc145798000c502e982af6aefd951180"
+        }
+      ]
+    },
+    {
+      "slug": "bathrooms-1047bea0-e111-439c-a829-e49457e8cf37",
+      "internalTitle": "Jurmala , vannas istaba",
+      "publicTitles": {
+        "lv": "Siltais atspulgs",
+        "ru": "Тёплое отражение",
+        "en": "Warm Reflection"
+      },
+      "visualBasis": "Круглое зеркало и коричневые вертикальные фасады; визуально тот же интерьер, что в проекте 6.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/ceb28acd-e896-4085-a534-3c54129ed873.webp",
+          "decodedPixelSha256": "bf4aa4addb1e2fc12109a9f43ff0f391024eb310c472f480cbd80269ac74868c"
+        },
+        {
+          "source": "/media/15e0a712-9677-4197-a358-e1561e6b2ee9.webp",
+          "decodedPixelSha256": "b26d3a3f55c6a9d3e8906ca47dbce75cf9b2ac45815759f3eb90d3fb2d9e0705"
+        },
+        {
+          "source": "/media/1ecfc7b4-45e8-4412-88ab-1236e6937aa1.webp",
+          "decodedPixelSha256": "21b9830b1c312abf8a796e26ebe766ac6bf89b68c81dac3d68558b7928918b19"
+        },
+        {
+          "source": "/media/96f64e99-8dbf-44cd-a4f3-0e123b591d48.webp",
+          "decodedPixelSha256": "463c033dfa52bcfff1a7916cc035b9e11ac659a05d8a0759043cd804cb95b200"
+        },
+        {
+          "source": "/media/b51a8178-c2b2-481f-b51d-40e79883ddb7.webp",
+          "decodedPixelSha256": "859f3c11b366c76a4cdf4a223270d73629d587c74ba9310b3314c9a8eedfb33e"
+        },
+        {
+          "source": "/media/1688cde2-90fd-45f1-9029-54223b1978ba.webp",
+          "decodedPixelSha256": "bbbfc6e908b69d3cdb3d5816b2198e0613f6dae9327cd9983e4d49f7ecaeeab2"
+        },
+        {
+          "source": "/media/b9923f6b-1582-4e75-8b2a-1233fcb43552.webp",
+          "decodedPixelSha256": "f4f85ff753ab2b8ec83a23f01c256bade1c6b0a4c57ccda26d2303004d16f65a"
+        },
+        {
+          "source": "/media/4ab35bd1-88aa-4ee1-b5a3-cb5aa27f473e.webp",
+          "decodedPixelSha256": "4707da3bd442da15ff6f9dd1e32aaea8334bb8f5b4e83b6b1a903caf4783bedc"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-01393216-78b7-4d0c-95ed-8426af82175a",
+      "internalTitle": "Skapis, Pļavnieki",
+      "publicTitles": {
+        "lv": "Klusa vertikāle",
+        "ru": "Тихая вертикаль",
+        "en": "Quiet Vertical"
+      },
+      "visualBasis": "Светло-серые высокие фасады с длинными тёмными ручками и боковой открытой секцией.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/8c0449c1-4dc5-4751-b5c6-e0f1f5991c67.jpg",
+          "decodedPixelSha256": "c761d878204e2b951bbe85546b88b146cc39c66cc8df2d3a6050e1ef4831073c"
+        },
+        {
+          "source": "/media/63398b3e-ad3d-4497-aada-5719d27adcd7.jpg",
+          "decodedPixelSha256": "88532e494af2bda89d2555b37a987c836726a9f014f1606689aeef1d1bc8d5b4"
+        },
+        {
+          "source": "/media/8a680126-bbbb-4a01-b3fc-e6f0e5cad601.jpg",
+          "decodedPixelSha256": "30aa029714bdf1e205d7a35df91f96ab3a77a38bbef09fcdbd7ea30843468cbf"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-10be34e7-43cf-488c-9e1b-1e4981e34861",
+      "internalTitle": "Jaunbuve",
+      "publicTitles": {
+        "lv": "Balts un silts",
+        "ru": "Белое и тёплое",
+        "en": "White and Warmth"
+      },
+      "visualBasis": "Белые рамочные фасады на тёплом полосатом фоне стен, компактная угловая композиция.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/bf4d8ba3-6a7d-4e3f-ab12-3cabb753526f.jpg",
+          "decodedPixelSha256": "51c860a1ee248415fcc83907be965463cf762b0d877236bd049ba9396f8a3072"
+        },
+        {
+          "source": "/media/fa7c2bd1-c380-47ff-bf03-f0caa90080e5.jpg",
+          "decodedPixelSha256": "9a70e2ffcf69db6c447989b5f3545bbe00e4f51a137dddf3564bc70f9ca9e198"
+        },
+        {
+          "source": "/media/f6ea3f30-412e-432b-9402-bd1cf047ba2d.jpg",
+          "decodedPixelSha256": "e4f60721279564a92123e19d0f109ba39f40b6875df77dc9a3914aa2e5052fcc"
+        },
+        {
+          "source": "/media/c82707c6-4450-4df8-831c-07b11d1336f3.jpg",
+          "decodedPixelSha256": "3fddc3319446c70139fcf87dab607a6e172dcaf3c9a1df5bdecdfc6a81dfd43e"
+        },
+        {
+          "source": "/media/7a6d0857-0c8b-4ad5-9cb1-00765004730a.jpg",
+          "decodedPixelSha256": "f8305a9d7a1325b585ceefe21a590d7d098080d250af715b607057aa47302728"
+        },
+        {
+          "source": "/media/98df3cbb-41b3-405f-bd8a-eec97c1d10c2.jpg",
+          "decodedPixelSha256": "588d0b278832c0a9d1b149228616ad32503b5d64f66bdcc615d8e14254543a03"
+        },
+        {
+          "source": "/media/5f359089-3b20-4d0a-bb81-aa10f6cbb6b3.jpg",
+          "decodedPixelSha256": "c6d19010c402f28edc7c1a9710841f2cf293abdeceff719f48916b47ed2f26ec"
+        },
+        {
+          "source": "/media/7bcd2ca8-1a60-4987-8d35-ad795a4bd858.jpg",
+          "decodedPixelSha256": "9316b7c2a3b9bd14e0855f97b8859c83eb61a116c686196fe5c5381509d3d1e2"
+        },
+        {
+          "source": "/media/af741357-5db6-439f-a098-3fe255019e2d.jpg",
+          "decodedPixelSha256": "646f0caa3c1fd6c3aa777dfed8f25761f7fb2f4de699bb4a05eab89ded7febd8"
+        },
+        {
+          "source": "/media/c9614b47-c219-4655-9f6c-21f742e8bba4.jpg",
+          "decodedPixelSha256": "f2f3976b9c1c0c2bab8eec995b43f8ddc2b12e72ee7b06a6a3b781b59c11b221"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-11b526d4-bda2-497c-9401-bf032722063d",
+      "internalTitle": "Skapis, Ikea rajons",
+      "publicTitles": {
+        "lv": "Vertikāļu kārtība",
+        "ru": "Порядок вертикалей",
+        "en": "Vertical Order"
+      },
+      "visualBasis": "Ровный светлый фронт с тонкими чёрными вертикалями ручек и организованными внутренними секциями.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/ba4a2def-59ba-4a08-bc1d-fb8ac6d009f7.jpg",
+          "decodedPixelSha256": "15123c7b8f0eb55998a9fb90c4144bd73c598bfbd6721750dcca1aeda65eea53"
+        },
+        {
+          "source": "/media/77562904-2bc5-4c15-958a-60f91d45aa32.jpg",
+          "decodedPixelSha256": "c2f8fd8e2c5dfc182b2abdad78f6a063e94dabab394845b3ac8a6d906b687b7b"
+        },
+        {
+          "source": "/media/388aff84-04e5-4b9c-a46e-2281dfcbc3cb.jpg",
+          "decodedPixelSha256": "f5f0e13648b0b44560a27bf9a6d5d9a338c5288540cd1c80e941c5e76ecbe74d"
+        },
+        {
+          "source": "/media/fd007f25-d7fb-4a54-8bba-831feb688357.jpg",
+          "decodedPixelSha256": "256031b26480afcf134a9b245a19a3bdd02001def92e35f793964d4aa5013928"
+        },
+        {
+          "source": "/media/0fb46329-9107-4a26-b8d1-7a40fbe99ba3.jpg",
+          "decodedPixelSha256": "d384df9b483c8278b4a6a9ae1229d8bca0c54c8a5cf3f66f42870602f69d09d4"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-1da866f7-d15d-4498-8ff0-46ce021beec7",
+      "internalTitle": "Remabtes iela",
+      "publicTitles": {
+        "lv": "Tumšā josla",
+        "ru": "Тёмная полоса",
+        "en": "Dark Band"
+      },
+      "visualBasis": "Широкая тёмно-коричневая горизонталь между светлыми верхними и нижними плоскостями.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/5424cf99-10df-4e89-97eb-3f2e67b0f3fb.jpg",
+          "decodedPixelSha256": "10a852f5e0250b60caf083efadc495f9f23bcfa8a4b257d9fb3812f36919a5e9"
+        },
+        {
+          "source": "/media/68c34839-6705-4316-90ba-9f7408a416f8.jpg",
+          "decodedPixelSha256": "bd100708f1d61e1af694cc8b0caabe301afd476874a23afce0cec6705667c5b4"
+        },
+        {
+          "source": "/media/2aace814-35b7-4ba5-8c45-bb89a458baed.jpg",
+          "decodedPixelSha256": "bcf87422f567a8bacdcb70d1b4d04f07aa6e254e1fd62d75abb9229e5d86c28c"
+        },
+        {
+          "source": "/media/d688207b-4c52-40dc-943e-a98608fab1b5.jpg",
+          "decodedPixelSha256": "abc2a850e028c7598e0ae3cc9f5e1a41e770688ea6b534ec69c2ae83fecf5cca"
+        },
+        {
+          "source": "/media/2cbd3515-ea39-41dd-8a82-e8ad69ac7008.jpg",
+          "decodedPixelSha256": "b379ff77b6d2f19e37e5b60c15354f45d1f10461b0b87cbbadf8f30a60966396"
+        },
+        {
+          "source": "/media/3b030dc0-bc67-4ee5-afd3-0650aa401ec0.jpg",
+          "decodedPixelSha256": "3659f10a2b7c325ad59a79d93c639d5abb1dedfc15f3b3f408a8acd7be6303b3"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-2cb6607b-03b7-4bee-8d70-6d64c5800f38",
+      "internalTitle": "Virtuve, Putnu iela",
+      "publicTitles": {
+        "lv": "Smilšu rāmis",
+        "ru": "Песочная рамка",
+        "en": "Sand Frame"
+      },
+      "visualBasis": "Сдержанные светло-бежевые плоскости обрамляют тёплую коричневую вставку.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/ba9bbde1-532f-42b7-8cf6-7d22d8f1b7f5.webp",
+          "decodedPixelSha256": "43bbf5dc83cf77ad5c92e49275f47d098848fc20578caa5211547dae95af8bca"
+        },
+        {
+          "source": "/media/3658882c-7933-4cf7-a6ec-818145a4c3c5.webp",
+          "decodedPixelSha256": "9528a32c40eb4436fee63222eb8c32336e9a60bbdf61cca29460df005365e8ca"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-3b30d94b-3518-42c5-9882-b8f043e3673f",
+      "internalTitle": "Ķipsala, jauns projekts",
+      "publicTitles": {
+        "lv": "Zeltainā dzīsla",
+        "ru": "Золотистая прожилка",
+        "en": "Golden Vein"
+      },
+      "visualBasis": "Светлые фасады и тёмная угловая поверхность с заметными золотистыми линиями рисунка.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/77475432-2fd2-4c2a-9f1a-9ab1aa1817a6.webp",
+          "decodedPixelSha256": "6c4c63494dd6da625743dd46b3b7a3366025ac9086c245ece90ccdffb8fe814f"
+        },
+        {
+          "source": "/media/775ed0af-40ec-4084-b2e5-70b6d04c9f42.webp",
+          "decodedPixelSha256": "f387ae87f9ba2847f2633f255b4a1132d15472d855066d0cff4739750fb6c385"
+        },
+        {
+          "source": "/media/006ed7fa-6775-451d-8846-2d6c1ffe966d.webp",
+          "decodedPixelSha256": "3f7a1b0eb114a01c65def96f8cc08e459053a4b421112c183a8214451cee09e7"
+        },
+        {
+          "source": "/media/5172abfa-05de-4e39-8780-67b90725f4d7.webp",
+          "decodedPixelSha256": "00ec8def9032754540b9106429ea697949d4b420c81a5eaa22e607d6243c9c09"
+        },
+        {
+          "source": "/media/6ae7c50b-2737-4fc3-8d32-8949c6120dba.webp",
+          "decodedPixelSha256": "3cdba089a30a33290c28857a709983f3f0dac01aa6527b53e1f4d0521e900855"
+        },
+        {
+          "source": "/media/6aa377e1-ad0f-4586-b072-cca0584cd448.webp",
+          "decodedPixelSha256": "be1271c9a5b9e47c1777778b85f516f7907ea3cad4c2cd887cb1bb071832424c"
+        },
+        {
+          "source": "/media/91cb0a86-d962-406e-a556-64e2f79843db.webp",
+          "decodedPixelSha256": "7831769bce8750b9b410cec31ee776600d0babd7710ad06c718059e9a3010a91"
+        },
+        {
+          "source": "/media/25ef9eb8-dd8b-4db9-97d7-688f39ab4bbf.webp",
+          "decodedPixelSha256": "52f04dc53952c10ee7275995e87a01c8c7b3c22d920a2aa925a5f81ff04d6ffc"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-4e3a9db1-c9a8-4050-ace8-5ffae1cd8eb2",
+      "internalTitle": "Ķipsala , jauns projekts",
+      "publicTitles": {
+        "lv": "Dūmakainais siluets",
+        "ru": "Дымчатый силуэт",
+        "en": "Smoky Silhouette"
+      },
+      "visualBasis": "Светло-серые фасады, высокий боковой блок и насыщенная дымчато-серая рабочая полоса.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/354f19a0-8be2-42dd-a0e1-5e21837261c1.webp",
+          "decodedPixelSha256": "c42a08a1b2a076bced27192c8cbee385080cedc77902b5a620059ac2d9756e2d"
+        },
+        {
+          "source": "/media/3e9871d1-064e-4101-9dc0-3d7d5f9ab393.webp",
+          "decodedPixelSha256": "a092e1c9a0cce47fbfbf4e89372d2df3ed92b1558137126dd216c621989c343e"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-5cdc8167-303a-40d3-aaef-d232da213c72",
+      "internalTitle": "Skapis, Putnu iela",
+      "publicTitles": {
+        "lv": "Šaurā elegance",
+        "ru": "Тонкая элегантность",
+        "en": "Slender Elegance"
+      },
+      "visualBasis": "Узкая светлая встроенная композиция с одной длинной тёмной вертикалью ручки.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/ae51615d-ea90-4d32-9a43-0304d22bc358.webp",
+          "decodedPixelSha256": "6e9606b72fa678e9343f6cd136318776f8316e82af6916117cb548f50ef65a45"
+        },
+        {
+          "source": "/media/7888ec01-cde7-4577-8ea7-56febebe1046.webp",
+          "decodedPixelSha256": "ac4131c72e4242beb655d8d90d1203dfad289f8dd2bef0bc83ce6b0b483354ed"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-5e96d052-3af5-46d6-ae65-85ab7b5b8a08",
+      "internalTitle": "virtuve, 602 serija , Imanta",
+      "publicTitles": {
+        "lv": "Baltais miers",
+        "ru": "Белый покой",
+        "en": "White Calm"
+      },
+      "visualBasis": "Гладкие светлые фасады, светлый прожилковый рисунок и спокойные вертикальные системы хранения.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/e3833d69-75be-47a3-9c7a-4866a01f8da4.webp",
+          "decodedPixelSha256": "ee9a591ff8a428a556979761242b2044d2a729ad00be0cee10115e17dbefdd1a"
+        },
+        {
+          "source": "/media/59e5a26f-cc4a-42f4-9089-9030203caab5.webp",
+          "decodedPixelSha256": "9e625530152002ebadfb69d881fe38d6b4582dc52bb3501a8b12ef05f909130c"
+        },
+        {
+          "source": "/media/627f3a38-bb00-40ca-8acd-a5db48bac5b0.webp",
+          "decodedPixelSha256": "53c35021c7bd72bf904d386ec2846e8b73ce63b2ade411b99e6298b8435e1046"
+        },
+        {
+          "source": "/media/ed1c4dea-4d90-488d-a09c-f69a0c4fc1e0.webp",
+          "decodedPixelSha256": "0d5d05a9146c3c3050beb06044a9b3e9f3fcef1126e307dd601ea0093b0af387"
+        },
+        {
+          "source": "/media/4c36355a-6eb1-4966-9ca2-798b3c3abfa5.webp",
+          "decodedPixelSha256": "dcfd761d591af2a1b0ddd420f0f3c62d4583b04ad71f7d3f3d3c6348b7d64636"
+        },
+        {
+          "source": "/media/33c0889d-276d-4cb5-8153-589a8de29950.webp",
+          "decodedPixelSha256": "2d40c647b00062726cf4a54b74ab97f1b6c8c7fa98688f1adb9b403dae8e1fe3"
+        },
+        {
+          "source": "/media/bac02352-14e5-4799-819b-9ab79498fd5e.webp",
+          "decodedPixelSha256": "05fccdd763bbdb25590b140e9b3e97d52c4624b7ffdbdf4e17c4c09b70d1aced"
+        },
+        {
+          "source": "/media/f100469c-b635-4e8b-bb63-098ed8ca06cc.webp",
+          "decodedPixelSha256": "3717f174cfe9f1359f7f75b39f72f12adb3653ea918c434c189d35115aeae333"
+        },
+        {
+          "source": "/media/2458fe3b-2308-4e5c-9b83-4385dba5f224.webp",
+          "decodedPixelSha256": "cccf6f1d772e2cbf3356a19a42e08f915dede572268eccdfb058b78d3ce867c6"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-616b747a-2245-44fe-8db1-0e07aef2ce1a",
+      "internalTitle": "Jurmala, spec projekts",
+      "publicTitles": {
+        "lv": "Krēmīgā harmonija",
+        "ru": "Кремовая гармония",
+        "en": "Cream Harmony"
+      },
+      "visualBasis": "Кремовые рамочные фасады, единый верхний пояс и мягкий бежево-коричневый фон.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/43a8f670-63ca-45ee-bb28-e696e5881e5b.jpg",
+          "decodedPixelSha256": "191c65bf5e4c6ee2100fabef23c1f650c4f3600026b07d23b4e78ceabdeecede"
+        },
+        {
+          "source": "/media/63acd639-dc93-4569-89d8-2ec9872fe327.jpg",
+          "decodedPixelSha256": "881de038e1c0304474a2076592702e451263cf0335a9e356b4574005f285baa0"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-65656a74-8604-4626-9c29-3e510555aa94",
+      "internalTitle": "Imanta, Lit projekts",
+      "publicTitles": {
+        "lv": "Dzintara rūtiņas",
+        "ru": "Янтарные клетки",
+        "en": "Amber Checks"
+      },
+      "visualBasis": "Светлые плоские фасады рядом с ярким оранжево-белым клетчатым фартуком.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/2df3b5b5-aef1-4431-b9e9-533b7d0285e3.jpg",
+          "decodedPixelSha256": "2f48c5189da17744a41fc3d2d9313a22d890500d82c2c5ec5bfe4cc5c7c8262c"
+        },
+        {
+          "source": "/media/08807c39-dd23-4a1b-9158-5b5a9016b97d.jpg",
+          "decodedPixelSha256": "5c7ae9c023da8dd2c7e6866a056fd4b292cdc72ab75fb831dcfeec4f04577adc"
+        },
+        {
+          "source": "/media/ff3de0a9-61aa-4640-989d-e92a59682555.jpg",
+          "decodedPixelSha256": "1ccced7445e91240951c63af8b97296dd132df12a1f9444bb60fee230ebb56ad"
+        },
+        {
+          "source": "/media/e7d3dd92-e8ee-4678-a7cc-1172dc4fb389.jpg",
+          "decodedPixelSha256": "156790a5d87953248ff88d5a4202082b112fc0af7771941744252d61bc33b43e"
+        },
+        {
+          "source": "/media/c033a923-a5fd-4be4-94a0-358fe835d9a1.jpg",
+          "decodedPixelSha256": "eaa4bb6f17098d8133eefe70313ebcc4c0698fe1bbfc03069361f97238119824"
+        },
+        {
+          "source": "/media/71614e52-c16b-4a78-b5aa-7650affed234.jpg",
+          "decodedPixelSha256": "29bff6867a26f606723fca241f1dcd6c2ba14eac1e27fe94fc4ec76400c8f67d"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-706ac069-3e12-4c70-bdd9-2e4eb2e447ae",
+      "internalTitle": "Putnu iela , Virtuve",
+      "publicTitles": {
+        "lv": "Maigais duets",
+        "ru": "Мягкий дуэт",
+        "en": "Soft Duet"
+      },
+      "visualBasis": "Прямая композиция со светлыми нижними и мягко-бежевыми верхними плоскостями.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/780b92c8-f429-46c8-8292-2396dfcf1247.webp",
+          "decodedPixelSha256": "df4e29ae0caf7b284dc0d2bcf19b4ddb43fd150bbb11d9ab4493f537d9a23243"
+        },
+        {
+          "source": "/media/6e57a26f-aac7-4f60-b04d-a995cadd124b.webp",
+          "decodedPixelSha256": "fb9e14c65dbc5fdcef4b622d82da1f6eb04b9277c83ea3e6305d698b49df3dde"
+        },
+        {
+          "source": "/media/f517b31d-85ac-46ea-b5c8-49b55b6d0691.webp",
+          "decodedPixelSha256": "bdf168ee9a0d90fe8f25ea6b7a643a81d9881c71003b8ccdef122dc0a4280025"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-7465c445-4bc2-42f1-9bbd-415387c7f5e1",
+      "internalTitle": "Dubultais skapis, Putnu iela",
+      "publicTitles": {
+        "lv": "Dubultā ass",
+        "ru": "Двойная ось",
+        "en": "Double Axis"
+      },
+      "visualBasis": "Две светлые встроенные секции, объединённые вертикальными чёрными ручками.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/ad6f691a-ecce-4f2a-b27b-2711ffbaf6bd.webp",
+          "decodedPixelSha256": "842f85708bad7d0886f53cc41cbf30717757c730555bdf1643f645418fef7096"
+        },
+        {
+          "source": "/media/fda1402a-2f19-4367-b243-ff9ab612fc51.webp",
+          "decodedPixelSha256": "374ab9da25f2a6216606c6efccc0b0d80bf427b18a782526a0013b0628336670"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-7660b889-c600-433f-855c-3507ad8de4b1",
+      "internalTitle": "Kipsala , jauns projekts",
+      "publicTitles": {
+        "lv": "Tumšā panorāma",
+        "ru": "Тёмная панорама",
+        "en": "Dark Panorama"
+      },
+      "visualBasis": "Тёмный выразительный рисунок поверхности проходит по обеим сторонам угла под светлыми фасадами.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/e53caf96-3ac4-4441-9983-69a6bf3d3951.webp",
+          "decodedPixelSha256": "26d681f0d8f9e5db8ce63d70c9461884c512903e498a8ebd8a0e2ea9621e0f60"
+        },
+        {
+          "source": "/media/fd5a385c-df4f-447c-8d63-0fc9948f56af.webp",
+          "decodedPixelSha256": "982e162fd4bf7e41807811a34afe555513a646d037963c438180339f335c839a"
+        },
+        {
+          "source": "/media/4b299a46-af63-4f2e-83f9-8943554edbd1.webp",
+          "decodedPixelSha256": "d90b1e97b0ccb0b78456e2388e50639afd11412a4596fc86f872b80d23707ca3"
+        },
+        {
+          "source": "/media/b243a466-8607-48c3-8c36-a68bd227c1cb.webp",
+          "decodedPixelSha256": "126766801a705399c1981db889a67c5bd1ad1fbf6c9f1c463fa196c7800b9183"
+        },
+        {
+          "source": "/media/b6b79b73-4278-4d6c-b50f-72ba9f65e565.webp",
+          "decodedPixelSha256": "1499e3992479f85fe112c3334604ae07ecf72bde203b8ac84cdabe2cd68ea996"
+        },
+        {
+          "source": "/media/27240cf6-1be0-4bcd-8834-116aad582513.webp",
+          "decodedPixelSha256": "709af15e99139e20444d013a26100880736a3684f249304856253c075bcc5d52"
+        },
+        {
+          "source": "/media/509b3564-96be-4282-afe0-627f040cbccd.webp",
+          "decodedPixelSha256": "17e60b2cf94423b61bc58c891c9d8ba1a5075f2ebabf13c0c0546ce3e969ac81"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-77c5c8f8-b865-42ba-b078-14d1b6cbbbde",
+      "internalTitle": "Virtuve, Jauns projekts",
+      "publicTitles": {
+        "lv": "Tīrais horizonts",
+        "ru": "Чистый горизонт",
+        "en": "Clean Horizon"
+      },
+      "visualBasis": "Ровный светлый фронт, длинная прямая композиция и лаконичные тёмные ручки.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/afd75467-b3b9-4ee3-8650-79a1898f880a.webp",
+          "decodedPixelSha256": "394e3b22ba930e5bcbba9550658cadd84c6a87c82d6f47d2409f2bb58b78d933"
+        },
+        {
+          "source": "/media/ac4b1958-40a9-415c-b60b-ac414981373c.webp",
+          "decodedPixelSha256": "af1146d91371e523824f7f0dcb49d8d27822a4debf0ea64861177497f59a7f77"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-7a38cda4-9d62-4537-9b45-5550d250f01e",
+      "internalTitle": "Virtuve , 602 serija",
+      "publicTitles": {
+        "lv": "Siltais leņķis",
+        "ru": "Тёплый угол",
+        "en": "Warm Angle"
+      },
+      "visualBasis": "Тёплая коричневая горизонталь фартука и столешницы огибает угол между белыми фасадами.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/beb780a6-a948-49b0-b0a8-49ad4b58b4af.webp",
+          "decodedPixelSha256": "aaf7037c644bbfc437549d69f60a26985b750dbeb349dffedf191f222f27e405"
+        },
+        {
+          "source": "/media/5a8e478c-898a-47af-b124-0830e7af78ca.webp",
+          "decodedPixelSha256": "dc4c3b08a51fcb01e320429fd954ed61479756306dae89d5818bab67604f9e50"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-7c70582a-b685-4cda-9b11-203ae880aa09",
+      "internalTitle": "Skapis, Ulbroka",
+      "publicTitles": {
+        "lv": "Gaišā kadence",
+        "ru": "Светлая каденция",
+        "en": "Light Cadence"
+      },
+      "visualBasis": "Ритм светлых вертикальных створок и трёх тонких тёмных ручек.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/0aaf9b01-553e-48ed-adef-06ed03dd042a.jpg",
+          "decodedPixelSha256": "a1014fc2cbaa32b231076d8d72882a6b747f734ce9b6e17f4e83a0f29d3152d5"
+        },
+        {
+          "source": "/media/8e9e3b4b-47d9-48b4-8402-d5354c165e18.jpg",
+          "decodedPixelSha256": "170a0b6da8c50f738cb4c423c12c57cc61dc43932846da30cfc460617c01541a"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-847803e5-722f-4727-904e-af2ad86eb46f",
+      "internalTitle": "Skapis , Rembates iela",
+      "publicTitles": {
+        "lv": "Trīs akcenti",
+        "ru": "Три акцента",
+        "en": "Three Accents"
+      },
+      "visualBasis": "Светлый фронт с тремя выразительными длинными чёрными ручками и верхним поясом створок.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/f00117ac-f9e7-4cad-a7b7-f2c759e356ce.jpg",
+          "decodedPixelSha256": "61283f18c06e2a150f28b1fb023c8012ad3e6f172ae60d488af4636bd5a4d2f4"
+        },
+        {
+          "source": "/media/22a2a42d-3c7d-45d9-8872-1df4e170eb2d.jpg",
+          "decodedPixelSha256": "01c716c731910a50082d6c41656ccc8ec1087908f3d578eb56777c135952150c"
+        },
+        {
+          "source": "/media/e8986058-8cdf-4ca2-8c74-3209129c4ba0.jpg",
+          "decodedPixelSha256": "6d3cfe54a3063f4688407a02a0fa81d8f73bc17a94b43ad336312d232e4ec064"
+        },
+        {
+          "source": "/media/d9ca676a-501d-4e74-b3af-d0e6167212b6.jpg",
+          "decodedPixelSha256": "953c3e5d85a9a7116b5b2ac54333b134351ffaa1d1b4620db8919c499b77a6c7"
+        },
+        {
+          "source": "/media/af734bf5-4b23-4a66-bade-3db96671c598.jpg",
+          "decodedPixelSha256": "ae9927fd8de78ff335ea7fc4ae52f5ff1a29475e238b023a55084805de9dc733"
+        },
+        {
+          "source": "/media/d2f1e9b7-7793-4981-8d74-44f536ec8c65.jpg",
+          "decodedPixelSha256": "c5938d64bff359d67d3cd828dee6e9c0557db9002cc02653e06c7c46e84c296a"
+        },
+        {
+          "source": "/media/edd5c095-aa03-4835-b8e8-f1676236505e.jpg",
+          "decodedPixelSha256": "f16c61a9022d0658dab56d86ffd6d216458a9218faa0d097997ad5d98c7f186c"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-930d9091-6cd5-4c2e-ab5a-db4e6343baf9",
+      "internalTitle": "Kipsala, jauns projekts",
+      "publicTitles": {
+        "lv": "Nakts lente",
+        "ru": "Ночная лента",
+        "en": "Midnight Ribbon"
+      },
+      "visualBasis": "Тёмная угловая полоса с тонким светлым рисунком между ровными светлыми плоскостями.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/34a41aaf-b74c-4091-b21b-75cc7248ced2.webp",
+          "decodedPixelSha256": "236ba99d5fc3a2bde37b2a92a1e91f1cde41469fb872abddd7f25df302b986b3"
+        },
+        {
+          "source": "/media/3da8ffd9-d335-4b49-80d4-eda4997b1e0c.webp",
+          "decodedPixelSha256": "a1e760394695a561177fbc15e1d769edc5eed483510ef37a49203bb7120a41b6"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-9aa470da-6560-40c0-87d7-8c6ca25f96be",
+      "internalTitle": "Pljavnieki, 119 serija",
+      "publicTitles": {
+        "lv": "Siltā faktūra",
+        "ru": "Тёплая фактура",
+        "en": "Warm Texture"
+      },
+      "visualBasis": "Тёплая полосатая рабочая зона контрастирует с ровными светло-бежевыми фасадами.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/e7f71937-cceb-40a6-95b7-65c24d13f6ce.jpg",
+          "decodedPixelSha256": "8d1757e1136089d4bc519eb15d23037b0052852992c7c6dad75f9038854f5cc2"
+        },
+        {
+          "source": "/media/74591d93-d3a7-46d3-95b9-a5feabede1e3.jpg",
+          "decodedPixelSha256": "536741470f86828c93c6554dbdd890049eab5bcef8f7aa238e9e3a87e73355b1"
+        },
+        {
+          "source": "/media/3ef9c151-7a05-4a8e-a0c4-febb53a7e68b.jpg",
+          "decodedPixelSha256": "2276b4720eedc2abcd69666ffad7078aebb4f93bc39ea79e30824c287a0e8b2a"
+        },
+        {
+          "source": "/media/3097aac0-c07f-4528-971e-b56a9563142c.jpg",
+          "decodedPixelSha256": "b332ab8313704f980936e9816c3dbb73a78e1023fc6e895335e60cbf5c79a673"
+        },
+        {
+          "source": "/media/7d12f05c-3b34-4f57-8667-753867268acf.jpg",
+          "decodedPixelSha256": "618b58940bb8b69ff23660b5d30e594d492bd6e92d96fec433541121cfa047a5"
+        },
+        {
+          "source": "/media/837d9c55-abae-476b-bb58-9a3d3217e968.jpg",
+          "decodedPixelSha256": "7668390946215719f2b28f2672d09d4c2bf3adba6585fd5d9bf8046a727b17e5"
+        },
+        {
+          "source": "/media/b127a0b9-c9ca-44aa-817d-ef6b12fc0bc0.jpg",
+          "decodedPixelSha256": "5ccb6420ffffe81e14750635e6bd577011a42ae045fc3cac7350a39bf18f9a86"
+        },
+        {
+          "source": "/media/464b6771-cc29-46ad-9de1-d895735757ed.jpg",
+          "decodedPixelSha256": "1df49d0de6b1d23268ee99692f5238b5750e6237f146a9d21d70b302a593f736"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-a64396be-3aad-43d0-be26-b8519219f118",
+      "internalTitle": "Virtuve , Jauns projekts",
+      "publicTitles": {
+        "lv": "Maigā grafika",
+        "ru": "Мягкая графика",
+        "en": "Soft Graphics"
+      },
+      "visualBasis": "Мелкий линейный рисунок тёплых верхних фасадов сочетается с ровными светлыми нижними плоскостями.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/9a082695-a75d-4ab0-aeef-14014d6ff97a.webp",
+          "decodedPixelSha256": "467e5e044743cc7d296b0b5c712fd450999867072d6ae6b198302fc59cbd33dd"
+        },
+        {
+          "source": "/media/32111e98-c8d5-4cfc-83bc-934a01266f62.webp",
+          "decodedPixelSha256": "7d0fda86dde59a95cbce5ea9ec54a2c5683dd5c8073b7974e419f84d0c08f0bc"
+        },
+        {
+          "source": "/media/d4f70946-5d62-4d30-922a-2e19a4406867.webp",
+          "decodedPixelSha256": "93be79eea000ec674e3a156683ef1858d4bd2138aaa9b6c657bdca11fdc83b16"
+        },
+        {
+          "source": "/media/ce637224-d227-4ad1-9d01-2f979cfbf91f.webp",
+          "decodedPixelSha256": "693731e6592d947b0f8bcb5367a0ff616bd9a3fcc24495b7c2c2d86b1059a791"
+        },
+        {
+          "source": "/media/7cde8f43-45ce-48f0-8eae-75090f9fc64f.webp",
+          "decodedPixelSha256": "e449776c326990a8e02d4fc2bcd85388e6d6e40e03a8dabef0b23dffa767a337"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-ad29d5c9-85bb-4e24-a911-9c3aa4551664",
+      "internalTitle": "Jaunbuve",
+      "publicTitles": {
+        "lv": "Baltais pagrieziens",
+        "ru": "Белый поворот",
+        "en": "White Turn"
+      },
+      "visualBasis": "Светлая угловая композиция с высоким боковым блоком и отдельной узкой поверхностью у окна.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/bb00f957-d92b-4c9d-b5a9-c32610edba74.jpg",
+          "decodedPixelSha256": "82daa57a7e404ff16762abeead2b2019e8c6716f48d55d39408b97ac6891eee3"
+        },
+        {
+          "source": "/media/a053fcc1-95ea-4a45-8a91-b9058e8e772e.jpg",
+          "decodedPixelSha256": "27fdb87737465141b5070a5a35c10cfe332c777685ad9a1e1478bcd27895204d"
+        },
+        {
+          "source": "/media/1a17e2f6-a832-41f6-a99a-da13f65d4007.jpg",
+          "decodedPixelSha256": "a3e18be00a115eab4afa9e1368e7b8d8fd2f6995382e34c9ad2c50b00ed95348"
+        },
+        {
+          "source": "/media/c98ece4c-a0de-418e-88b3-50a735b52f23.jpg",
+          "decodedPixelSha256": "f8bc606144dd8ba14d774ee01caf563dcd8f478db1535304b4e81e90496e292c"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-b11f10a9-8890-4875-8114-bacda4f0632d",
+      "internalTitle": "Privatmaja",
+      "publicTitles": {
+        "lv": "Līniju saspēle",
+        "ru": "Перекличка линий",
+        "en": "Linear Dialogue"
+      },
+      "visualBasis": "Вертикальный рисунок тёплых плоскостей, светлая верхняя полоса и тонкие чёрные горизонтали.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/6dc6ba1f-26c8-4cb5-8b90-47175ce62187.jpg",
+          "decodedPixelSha256": "a60439057c249ab151ea8301d44898743ad4696f18355341830249d00e690af1"
+        },
+        {
+          "source": "/media/bb68a852-6622-4506-9dad-2d06902b450c.jpg",
+          "decodedPixelSha256": "8cfb654887e0f0ba523153ee27b116d9c6a1769b51501ef6dddc4b6b3403d44d"
+        },
+        {
+          "source": "/media/6f6829a6-da37-4bfa-87f4-bd7d3e686608.jpg",
+          "decodedPixelSha256": "2d57a449973855249ca4ec2224099c9645df601433785834870d2ea977e8eb08"
+        },
+        {
+          "source": "/media/adfb110e-a974-4108-8218-aa52471d4518.jpg",
+          "decodedPixelSha256": "23248b06e54ce43dd6cc9c178e8d862a3c30d240b173723f1d4955477c5765b5"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-b40dde10-e29d-4a97-8d2b-fb405a417cd2",
+      "internalTitle": "Privatmaja",
+      "publicTitles": {
+        "lv": "Pelēkais līdzsvars",
+        "ru": "Серый баланс",
+        "en": "Grey Balance"
+      },
+      "visualBasis": "Светло-серые и тёмно-серые плоскости объединены тёплой угловой горизонталью.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/35686cc9-53df-48c3-b54d-bce26184963f.jpg",
+          "decodedPixelSha256": "045c744b17e2c4bacc52af91c334b2f6e8147c8d2759cc04e265109b169ae055"
+        },
+        {
+          "source": "/media/9166e81f-ec77-4fde-a1b4-4678b1f5fa23.jpg",
+          "decodedPixelSha256": "bc2dd623ebfbdfe8c0beffa8f00eaa67e43f4297c893129f81502a7e310dcfcb"
+        },
+        {
+          "source": "/media/7b6abfd4-80b3-484b-a2d2-25d24546ac40.jpg",
+          "decodedPixelSha256": "d7bad7754b10e279713618b981b7e31aa2af83e895ebfb582792b65beb9dd4f8"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-b4fd7469-6bcb-4a24-975b-7b92a9d8a190",
+      "internalTitle": "Mango, Privatmaja",
+      "publicTitles": {
+        "lv": "Loga horizonts",
+        "ru": "Горизонт окна",
+        "en": "Window Horizon"
+      },
+      "visualBasis": "Светлая композиция обрамляет широкое окно; тёплая рабочая полоса продолжается вдоль стен.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/f2813469-84b0-4eb2-9f45-4a80b30991e6.webp",
+          "decodedPixelSha256": "34d9c3c5f491dcc2759393443e5b52d8b19c73368cccf66130642cf650ad8140"
+        },
+        {
+          "source": "/media/f7e44c26-e678-4ed4-841c-3a9010c0dfd8.webp",
+          "decodedPixelSha256": "89a647593b8406bb85c92def95edd9a9247c3b93322286e3a125a5219f4326b0"
+        },
+        {
+          "source": "/media/dade7f92-1b7f-4886-acaa-54cae00dc4c7.webp",
+          "decodedPixelSha256": "536d2dc56a96b77bc1f60d98134d5db2808046ff6ca5ea8bbe97057e2463dd63"
+        },
+        {
+          "source": "/media/f2eec121-f332-43d4-97d5-cee38595dfc1.webp",
+          "decodedPixelSha256": "a496d4e84cd8eb53a63f70cbcecb63e70612d9587e76c6dcecf1717959e993e3"
+        },
+        {
+          "source": "/media/5a8151e8-aa6b-4374-ac4c-7903041bbbbd.webp",
+          "decodedPixelSha256": "853dc860d7815e3e9a5491e4d91409c7652dab56077a10f64c45500c134804d4"
+        },
+        {
+          "source": "/media/86336dc6-cb4e-4699-a228-9acf92e752dc.webp",
+          "decodedPixelSha256": "869cec84007acf89025fd66647c294a3113df40b9fe234a6c5976824a5a76d80"
+        },
+        {
+          "source": "/media/6a9aea16-6b37-4660-958c-5e905d62426e.webp",
+          "decodedPixelSha256": "ce1d05944450396b901d40a83dad644c2aeba84c937061d993aa0ffbe077dd78"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-c82b0ad3-9d90-4529-af2f-7c40c5ace4d2",
+      "internalTitle": "Imanta, Kurzemes prospekts",
+      "publicTitles": {
+        "lv": "Medainā niša",
+        "ru": "Медовая ниша",
+        "en": "Honey Niche"
+      },
+      "visualBasis": "Компактная ниша со светло-кремовыми фасадами и насыщенной тёплой коричневой вставкой.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/6b991490-2756-47f6-851e-73df1397f0a4.jpg",
+          "decodedPixelSha256": "c3091127f24daa9e507cd86d2b5fbd8ffeda5c981178047fda76db934e01833b"
+        },
+        {
+          "source": "/media/7965ae62-7307-42b3-87e2-dbd910b4e861.jpg",
+          "decodedPixelSha256": "c0c280c3268468c48409502c16896ba5282d7f1f766d2ff50d8e910319b574be"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-cc7ae181-f24c-4081-959a-daaa6e6eee4c",
+      "internalTitle": "Imanta, Lit projekts",
+      "publicTitles": {
+        "lv": "Zaļais pavediens",
+        "ru": "Зелёная нить",
+        "en": "Green Thread"
+      },
+      "visualBasis": "Белые глянцевые плоскости и заметная зелёная вертикаль в боковой части композиции.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/bd2cd32e-ad2b-4781-8445-062a875a8d63.jpg",
+          "decodedPixelSha256": "8f91ad42d8284cb152a255342c1cf7bafc872f695efa6f7be903514eef83beae"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-d866fd01-170d-4090-ad0e-b05261ab5637",
+      "internalTitle": "Skapis, Ropažu iela",
+      "publicTitles": {
+        "lv": "Noapaļotais akcents",
+        "ru": "Скруглённый акцент",
+        "en": "Rounded Accent"
+      },
+      "visualBasis": "Белые высокие фасады с боковой открытой секцией и скруглёнными полками.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/8bc1fd4c-b96f-4252-a8d3-b88a0f7d5144.webp",
+          "decodedPixelSha256": "aafbf063fc5b8c2ff0016fb1421a2af29a1bea29111ec739d650c3d1de65f05d"
+        },
+        {
+          "source": "/media/ec6e572d-4c4f-4a99-9859-aed09fd5cc97.webp",
+          "decodedPixelSha256": "12bc8e19a7aabd0f44f553d23084a14f4e77090c388f7202a1c62fec94599336"
+        },
+        {
+          "source": "/media/c0f1921b-b42c-4a40-a3f1-21f046fe718a.webp",
+          "decodedPixelSha256": "a10fb198c524049dc918a6d0a47df98ccb0f2cb044fe2871344d0863aefad1a9"
+        },
+        {
+          "source": "/media/4b3fbefe-53e7-408f-89b2-458b4c40edda.webp",
+          "decodedPixelSha256": "b0a6d2cc241e65b4658a8467666028b8326e7f8fd312cb7d2b5023202abfcfb3"
+        },
+        {
+          "source": "/media/ca485e0c-49c8-43f4-9ba9-f0709881843b.webp",
+          "decodedPixelSha256": "11be31885a4f99c5089fc58e40d47c57c10d215afdc140aa0af66f63a3e5eb53"
+        },
+        {
+          "source": "/media/3cc20661-91dc-444f-bbf7-3a83fb5575dd.webp",
+          "decodedPixelSha256": "4c48d6ea46740db7656effedbe8c4f6205eba16c372a1c0708bae991cb569355"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-de7a0c10-1a70-4d08-98bf-a697c7105c38",
+      "internalTitle": "Pljavnieki. 602 serija",
+      "publicTitles": {
+        "lv": "Melnais intervāls",
+        "ru": "Чёрный интервал",
+        "en": "Black Interval"
+      },
+      "visualBasis": "Широкая ровная чёрная полоса между спокойными светло-бежевыми верхними и нижними фасадами.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/b7a13634-3e35-4513-8dca-35dba25112a2.webp",
+          "decodedPixelSha256": "27f33a059d8ed2d34f53e60c510b51138809afa0587a2d370665317862b718b5"
+        },
+        {
+          "source": "/media/f42038bd-8a60-43fd-a296-935cb81de322.webp",
+          "decodedPixelSha256": "2168485afdf7407dfb7a6efadad90f6cdd0110dda94748b05226db5ef41ff3c1"
+        },
+        {
+          "source": "/media/06f2cf29-1014-406c-8bcf-61259f30a144.webp",
+          "decodedPixelSha256": "f01c0a43f2ae711c5652c62239345a89456a5eeadc980a54a5540f32e05c4e42"
+        },
+        {
+          "source": "/media/22d06eee-655a-460e-8306-23ba4f0597c9.webp",
+          "decodedPixelSha256": "f1a1a0726c6377792a8907aa14c2683df6968b7f161bf094a9a6671b9102b0a3"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-e1f9d495-44db-4fbc-8f19-bb2f0ece6570",
+      "internalTitle": "Centrs, virtuve",
+      "publicTitles": {
+        "lv": "Gaišā robeža",
+        "ru": "Светлая грань",
+        "en": "Bright Edge"
+      },
+      "visualBasis": "Тёмные нижние и боковая плоскости подчёркивают светлую подсвеченную рабочую полосу.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/8b2fc843-580c-432f-8883-1a14e0abbf81.jpg",
+          "decodedPixelSha256": "64a1ee59e5ff26d8ce353bca344a6c4a32b0930a81d3c9279b786daa38adc2f7"
+        },
+        {
+          "source": "/media/04948f61-2913-4ab8-93ec-3637e6d4bf09.jpg",
+          "decodedPixelSha256": "17a6b2934eb25feb9d712cdb47db3f22d8b28d96e0bab19f90edfde6aca9d859"
+        },
+        {
+          "source": "/media/66d87656-c3f6-42d3-bec6-079f5d62d924.jpg",
+          "decodedPixelSha256": "fcec1c611f8922123c37a85201f372efb11da2a76c4730d015dad235ade6f542"
+        },
+        {
+          "source": "/media/14b85f0b-8466-4035-b970-44bf3be3b962.jpg",
+          "decodedPixelSha256": "65d3bc9525a985f27451ed8b7d204549e7866668fcfe00de29814168b165c5fa"
+        },
+        {
+          "source": "/media/24cf4ba5-eeb4-43f7-84f4-42c65967de69.jpg",
+          "decodedPixelSha256": "65d3bc9525a985f27451ed8b7d204549e7866668fcfe00de29814168b165c5fa"
+        },
+        {
+          "source": "/media/0882b0f3-851c-44ca-adff-4776f9d339c8.jpg",
+          "decodedPixelSha256": "6789c7f74a7a2cc0e7b73baa474b83d54d3b0eec30f7b773e1cf8e37672bfee7"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-e318ceac-04ae-4fa6-913d-448c355dd286",
+      "internalTitle": "Kengaraks ,",
+      "publicTitles": {
+        "lv": "Vēsā nianse",
+        "ru": "Прохладный нюанс",
+        "en": "Cool Nuance"
+      },
+      "visualBasis": "Светлые верхние фасады, прохладные серо-голубые нижние оттенки и мягкий серый фон.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/576c8db7-eec5-46cf-9a1a-e79e7e0a7c20.webp",
+          "decodedPixelSha256": "bd6633d9676c5986059057211f4dc9b3baa0243db858a3806e8a020b1e8bee65"
+        },
+        {
+          "source": "/media/f2ac5395-97fe-41ba-89f2-e36fa070aaff.webp",
+          "decodedPixelSha256": "6a1d0fb2abeaa6cb38f48e76b565e732369fde3862b7b4ec90ce9e70d7630964"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-e5414fa2-2099-4d6a-a810-5d7248d86608",
+      "internalTitle": "Imanta , 602 serija",
+      "publicTitles": {
+        "lv": "Smalkā proporcija",
+        "ru": "Тонкая пропорция",
+        "en": "Fine Proportion"
+      },
+      "visualBasis": "Сдержанные серые фасады, тонкие чёрные ручки и светлая тёплая рабочая поверхность; показана также высокая встроенная секция.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/b0b3b180-6593-41cd-acce-576a7246d29c.jpg",
+          "decodedPixelSha256": "68e23ec9f91c60535dcfe5fd5944604c06c089f60ffe5cf328f8467ba5d1ccaa"
+        },
+        {
+          "source": "/media/47329779-020a-4ef8-81a4-0c06a5d375cb.jpg",
+          "decodedPixelSha256": "b361bb965c501d7f545ade8a4327ad40f2144b42e36d1bce63b63ed73c62f96e"
+        },
+        {
+          "source": "/media/c32cd3e4-9bb5-4824-90dc-3410ff777bd4.jpg",
+          "decodedPixelSha256": "7ddc434418c090f06703c0807e0315929357d9ad23b4a1b886850fc6f82929f1"
+        },
+        {
+          "source": "/media/f8ebbf62-b882-4677-8b20-5f02693b7c4d.jpg",
+          "decodedPixelSha256": "a523211bd9eb6e306abc64d171d8afd4be26f793a1e3028d54dc6333b67bce47"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-e7204985-19b0-4bfa-8557-47cae6d0a3b9",
+      "internalTitle": "Mežciems, jauns projekts",
+      "publicTitles": {
+        "lv": "Gaisma nišā",
+        "ru": "Свет в нише",
+        "en": "Light in Recess"
+      },
+      "visualBasis": "Светящаяся рабочая ниша обрамлена серыми вертикалями и рядом тёплых верхних фасадов.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/1069679c-f306-4148-8cca-79d235d2b79f.webp",
+          "decodedPixelSha256": "726c7d137f6c4105bc340a3cb70966997ce550660ed0feedeb40764cc5da6c63"
+        },
+        {
+          "source": "/media/d9c2d252-7cef-46a4-a422-686f824053db.webp",
+          "decodedPixelSha256": "d5078f05766e9cfd1dd661053da0cde1f0e2c6dd5309505817e3f34751b46d73"
+        },
+        {
+          "source": "/media/a675c02c-48cf-458d-b2ea-1d45a73688c9.webp",
+          "decodedPixelSha256": "4ab870dec377fc7028485823f17089db9fea16dad827201651e3420887eadbcf"
+        },
+        {
+          "source": "/media/086e288a-1c3b-448c-afe0-76c92d8c8ca5.webp",
+          "decodedPixelSha256": "171e0edb7dae790cfe62ebd6625042822e7d201fcb96b7ff9addb01e8d7bd81e"
+        },
+        {
+          "source": "/media/68cbe605-31f3-46dc-a3a6-d1db1844cdc3.webp",
+          "decodedPixelSha256": "54c2b481ee72453117ecfbde6d87c7da95c31dd24c30881a857c57094cfb5781"
+        },
+        {
+          "source": "/media/30e7dd61-3b0a-46b5-95bd-00a5776fc0e8.webp",
+          "decodedPixelSha256": "88a4f1ca23543703147ad6ad9b2084decde51c7e5b62e24c1a55f45d1d5b85b4"
+        },
+        {
+          "source": "/media/2187c23e-9344-470d-b8cd-b5d6610d74bb.webp",
+          "decodedPixelSha256": "5070d30cd46aa85bfb362c0270fd2033794698e1e9bb4744ac95e3846ec0c595"
+        },
+        {
+          "source": "/media/f61c35bf-5b2c-4e39-9114-858a12b2473a.webp",
+          "decodedPixelSha256": "122a444b0bca191cff51b630b129491806007db90c93ab54bf508780583b4ef2"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-f388fc12-12e9-4d8f-9551-b746f3509b0a",
+      "internalTitle": "Virtuve, Purvciems",
+      "publicTitles": {
+        "lv": "Ēnas siluets",
+        "ru": "Силуэт тени",
+        "en": "Shadow Silhouette"
+      },
+      "visualBasis": "Выразительная чёрная рабочая полоса в компактной угловой композиции со светлым верхом.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/61c2ac8b-3980-410f-81e4-eba58e43faa6.webp",
+          "decodedPixelSha256": "502c2274b0305e0d964ccf07af9e575e91f42179a5f3c5b2e1bf83192f10508c"
+        },
+        {
+          "source": "/media/6ac4f6d4-756a-4050-8841-f12cd9e3b24e.webp",
+          "decodedPixelSha256": "08c6848785fde2960c96445d595f1f4b2d33005e0e7cf5e55de1b977fb1ef102"
+        },
+        {
+          "source": "/media/eda0092c-c6a4-450a-a980-21fa5b2c8f09.webp",
+          "decodedPixelSha256": "b585231b5fd72cf15db3eb63e21bd02a399c47adfd70cf5a652f096d32d322da"
+        },
+        {
+          "source": "/media/fa6fa294-7246-4c8c-9a58-01721efb3af6.webp",
+          "decodedPixelSha256": "ffbed1d0b5e4c72e319ada7c992d5f339ccfc7bc6018bec7504486f50195ac3b"
+        },
+        {
+          "source": "/media/d095b91a-9fab-461f-8075-1554a1c6fd21.webp",
+          "decodedPixelSha256": "437ca890157405f40e709533429f632560624792ea6304f7bc28e54c5edf44a2"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-fe9a8b60-c270-4273-9bc6-c7ee027bf1dc",
+      "internalTitle": "Vecumnieki",
+      "publicTitles": {
+        "lv": "Mierīgā pārvērtība",
+        "ru": "Спокойное преображение",
+        "en": "Quiet Transformation"
+      },
+      "visualBasis": "Новая спокойная серо-светлая композиция показана вместе с прежним интерьером и этапом подготовки.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/edac74b5-f105-476c-af98-1732373d17a6.jpg",
+          "decodedPixelSha256": "a1886de9a3e3f883a10154a052dea0b95398235d3849caf4b97b4de06d337ee5"
+        },
+        {
+          "source": "/media/5772509b-acfe-41fc-8440-9c01ac61fae5.jpg",
+          "decodedPixelSha256": "cf6c485f5b92a17868a61151fe80190ae4f37f57a6b334295a784edd0b04e5e5"
+        },
+        {
+          "source": "/media/fc7b001d-b296-40fb-923c-3479fa95e33d.jpg",
+          "decodedPixelSha256": "c3787580b41707b0a72988b7b820ba326a2d4dc7fd126eedc08c91cb73bd93e6"
+        },
+        {
+          "source": "/media/df25490e-376a-4022-b003-b54505df355a.jpg",
+          "decodedPixelSha256": "2b900f9b2ae2bf5df532fe2e35da9c89617a0b522c719fffa7d74edd1a7ee767"
+        },
+        {
+          "source": "/media/ae335c1e-8774-4c9e-916a-e30629c46f59.jpg",
+          "decodedPixelSha256": "ec1481fc6ea8e7320f80966ce4c60cf52d80a3505234615ed40607d1e9f09f74"
+        },
+        {
+          "source": "/media/106ed758-f524-4bb3-8913-afb5a19c034e.jpg",
+          "decodedPixelSha256": "b7c8b88b9687a39de18e8ef79e1a14f754bdd198a020b14c7ddf69ed68ceebf7"
+        },
+        {
+          "source": "/media/a4f232cc-bb44-4610-b989-81c46edbcb49.jpg",
+          "decodedPixelSha256": "8c52efb5545926146010f61ac08b4dae36d7df26c5875c13171f1d62a986ac5c"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-ff43319a-6371-4a26-85ea-6496273fc28c",
+      "internalTitle": "Lit rojekts",
+      "publicTitles": {
+        "lv": "Precīzais stūris",
+        "ru": "Точный угол",
+        "en": "Precise Corner"
+      },
+      "visualBasis": "Компактный светлый угол, ровные горизонтали и сдержанная тёмная рабочая вставка.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/9de5026c-cc69-4f1f-bafa-037f1f0a479f.webp",
+          "decodedPixelSha256": "4cabe46fa50df8151e5d41d0e7a988b745e6dd41fc2aac26ea6774973ed84178"
+        },
+        {
+          "source": "/media/206f2bd7-1177-47c3-8c11-417346e04ae9.webp",
+          "decodedPixelSha256": "6c830a56c3a4772f9a5855683b46eeed7a05abc10236662307e9ec1314dfde87"
+        },
+        {
+          "source": "/media/499072b2-351d-441b-bce4-92994bd5f40e.webp",
+          "decodedPixelSha256": "3e0072d8d4e3a8422bf3583f7695a8c58bfd22bbf5e9b549ece6c3d9253e82d3"
+        },
+        {
+          "source": "/media/b2831fff-7eee-40cc-956d-1f234ad4d526.webp",
+          "decodedPixelSha256": "401080a8c8da1795512ac5bf67dbe21ec5b2f9a1b59a9444247c1147597ba8ed"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-5805c477-2e03-40db-9709-acfe425a0ddc",
+      "internalTitle": "Skapis , Kleistu iela",
+      "publicTitles": {
+        "lv": "Spīduma ritms",
+        "ru": "Ритм блеска",
+        "en": "Rhythm of Shine"
+      },
+      "visualBasis": "Блестящие белые вертикальные фасады и отдельная зеркальная композиция с низкими ящиками.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/5ca27f13-311c-470e-9701-475c54791db5.jpg",
+          "decodedPixelSha256": "b799b84e1df8881fb5ba4de2fde4413c39d2ec0ec8da54ae3e9725c005dd97d1"
+        },
+        {
+          "source": "/media/d330972c-09bf-414d-95b9-206523e79106.jpg",
+          "decodedPixelSha256": "6179f494196939dc2aa04a90a4f9496c764a097226ad7c1e55f7204e9d861487"
+        },
+        {
+          "source": "/media/f2f8057d-51e5-4a86-864c-2bc4598b9815.jpg",
+          "decodedPixelSha256": "f1f68e4455b6a56b49aae0e45ba7d1d3149a227fb1904159fd3c52870b7415af"
+        },
+        {
+          "source": "/media/d2a94bc7-7761-4d1c-a1fa-9c55e34b0d60.jpg",
+          "decodedPixelSha256": "414db0b8b4c778e28e983f79c434bc47484f42568b05b000f991d95bcf47c6a2"
+        },
+        {
+          "source": "/media/abb325e8-9342-4cec-92b7-9d4fc8493cf0.jpg",
+          "decodedPixelSha256": "ea4fed38238ccea7a3a8d6de12767a06ab62e23234f8ad52d1aa85b8b910b331"
+        },
+        {
+          "source": "/media/c12ef724-e94b-4d48-a341-854248215f71.jpg",
+          "decodedPixelSha256": "bf86225a7b6b72d74cfa8d9ebe761b55245a08c501f9ed57d04f11962dcd56e3"
+        },
+        {
+          "source": "/media/6cba46e4-494b-413d-ac4c-fafe4bf6db61.jpg",
+          "decodedPixelSha256": "537fa771ee149c980877db1ac765ffb2280e5af3129652f5e6a0cedcf6b0ed57"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-fa3148a4-3145-4620-94e3-ddb249e1196d",
+      "internalTitle": "Jurmala, skapis",
+      "publicTitles": {
+        "lv": "Atspulgu plašums",
+        "ru": "Простор отражений",
+        "en": "Reflective Space"
+      },
+      "visualBasis": "Большие зеркальные створки визуально расширяют пространство, рядом видна тёплая открытая вертикальная секция.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/media/0df99f01-e682-4046-8f98-4d5a87964c2d.webp",
+          "decodedPixelSha256": "9d763637118e3896f57f22744e6c74e2fdf1a0e0704d34ca6b42092985c04890"
+        },
+        {
+          "source": "/media/14a653df-6802-4a6b-92a1-438c8c97dcde.webp",
+          "decodedPixelSha256": "c1dfd8bc9512a76481f8543cccf74e50e5654012f4737466c512f2c28ff2f2f9"
+        },
+        {
+          "source": "/media/1dae5947-69df-4429-93ca-8858eee05451.webp",
+          "decodedPixelSha256": "4170bf195e97f3557ba261b84876d635acd47f81861d0982412d74b99ceefd90"
+        },
+        {
+          "source": "/media/3f81aeb8-e6b4-4e3f-b062-02fe968f358a.webp",
+          "decodedPixelSha256": "d34c079aa0f01a08f8d3aaa0cdbdfeb5ac5208333a25468dc094719a639eec38"
+        }
+      ]
+    },
+    {
+      "slug": "bathrooms-vanna",
+      "internalTitle": "Vannas istabas mēbeles",
+      "publicTitles": {
+        "lv": "Pelēkā skice",
+        "ru": "Серый эскиз",
+        "en": "Grey Sketch"
+      },
+      "visualBasis": "Небольшой серый подвесной блок с тёмной окантовкой и белой накладной чашей.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Ванны/vanna/20241205_123658-Edit.jpg",
+          "decodedPixelSha256": "f2a57268db28d46b460446c86b5f52a472482cf2a3cab5a7bdac92f273ed6878"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-467-467-projekts-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Siltais savienojums",
+        "ru": "Тёплое соединение",
+        "en": "Warm Junction"
+      },
+      "visualBasis": "Тёплая угловая горизонталь связывает компактные светлые и серые плоскости.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/467/467-projekts-virtuve/20250329_120907.jpg",
+          "decodedPixelSha256": "9e4e7cb9719f3f0e9c23f37ea999d3b6904c65608b8521281d79e795297e2e00"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/467/467-projekts-virtuve/20250329_121013.jpg",
+          "decodedPixelSha256": "0026307064a8f13d0d98ab16c4751258eb5c6dc1357ab52532debe00af98b8b4"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-602-602-projekts-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Melnā kontūra",
+        "ru": "Чёрный контур",
+        "en": "Black Outline"
+      },
+      "visualBasis": "Чёрная горизонтальная полоса и чёрные ручки на фоне светлых фасадов; тот же интерьер, что в проекте 36.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve/20250424_141333.jpg",
+          "decodedPixelSha256": "84ecf9766432c650c0c7c10cd06cb7122130ea0354771a5d989c59023eaa555a"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve/20250424_141349.jpg",
+          "decodedPixelSha256": "57ca91269ea5fdee736019188aa757e08e3eb073be5fb49d504acec6ee6e8205"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve/20250424_141420.jpg",
+          "decodedPixelSha256": "f3aadef49f4a67e5e52e603382fd61360b6d32daf2886ba5288d613797001dd3"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve/20250116_192625-Edit.jpg",
+          "decodedPixelSha256": "6f1bbe75db815ec79c8535ddc67fb299e31617b79f34dbeabcf627818e611031"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-602-602-projekts-virtuve-2",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Svītru ainava",
+        "ru": "Пейзаж полос",
+        "en": "Striped Landscape"
+      },
+      "visualBasis": "Широкий полосатый коричневый фартук и белые глянцевые плоскости; тот же интерьер, что в проекте 23.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-2/20250131_152009.jpg",
+          "decodedPixelSha256": "2e9bf42c85083bc43eda5cf4df1362ea41233419e7f4518849b1695116993b72"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-2/20250131_152019.jpg",
+          "decodedPixelSha256": "cfcc74ef7bf05571358d03b8a1da5e22b41aa4a85e691fa0ffa51fc021dab567"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-2/20250131_152050.jpg",
+          "decodedPixelSha256": "f62a80ab89bf081474307e33b08e390bf77df3a0fd1d841334724d724a1dbb01"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-2/20250131_152140.jpg",
+          "decodedPixelSha256": "42ae1e1bf0e9c457b2091cdc1d7a649648cceaf637aea857cdb087a776a02f66"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-2/20250131_152204.jpg",
+          "decodedPixelSha256": "1cee9cad6004776b6714ddcd9f4fabf0ec9394163eed065e8d9a02e0f3f0a888"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-2/20250131_152208.jpg",
+          "decodedPixelSha256": "eea6dd64c56c801f29eb7b9a519121ccac1a1edbc37a9b23a8f1f0f31aaa8b37"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens-602-602-projekts-virtuve-3",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Gaismas plūdums",
+        "ru": "Течение света",
+        "en": "Flowing Light"
+      },
+      "visualBasis": "Блестящие белые верхние фасады и мягкий светлый рисунок рабочей зоны; совпадает с частью проекта 16.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-3/20241206_112351.jpg",
+          "decodedPixelSha256": "181061f091e24df1d4a61d5d441a3968d1f1c878021cbda8a4b05904e7027730"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-3/20241206_112407-Edit.jpg",
+          "decodedPixelSha256": "68d120ade4078fc0223fd20a585be7488b4412afc26d426a2a13ceff5b5b712d"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-3/20241206_112420-Edit.jpg",
+          "decodedPixelSha256": "ab4b77e4171aba4dd2ce2a968d5a80b9eb4dda50ea3e258eb667760d95dfee17"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-3/20241206_113141.jpg",
+          "decodedPixelSha256": "f69192d409a71db8d515d05e86e96172d9f8a2212a407015cbacc54370015d8f"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/602/602-projekts-virtuve-3/20241206_113157.jpg",
+          "decodedPixelSha256": "545da5c72ac231fce72722135f9aed043c960b52a380afff524a5d236f60524f"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---lt-projekts-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Sudrabainā faktūra",
+        "ru": "Серебристая фактура",
+        "en": "Silvery Texture"
+      },
+      "visualBasis": "Выраженный серо-светлый вертикальный рисунок фасадов сочетается с ровной белой рабочей полосой.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Лит/LT-projekts-virtuve/20250203_112330.jpg",
+          "decodedPixelSha256": "7a5d70a4672f587c52160a270ef0e5193658108b2b17a9d856167e964d10758d"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Лит/LT-projekts-virtuve/20250203_112341.jpg",
+          "decodedPixelSha256": "05c11eab4a5d7050379aca6a5e418fc2753d22510de5cc9aaa895e2b52a074bd"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---bergi-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Baltā arhitektūra",
+        "ru": "Белая архитектура",
+        "en": "White Architecture"
+      },
+      "visualBasis": "Светлые высокие плоскости почти целиком обрамляют небольшую угловую рабочую зону.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Bergi-virtuve/20241222_002213-Edit.jpg",
+          "decodedPixelSha256": "dddb79251a8ea5cd474a47f5dfc9d8f8393a26b745608d1fc4d4b6896cf9f48a"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---dreilini-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Salas kompozīcija",
+        "ru": "Островная композиция",
+        "en": "Island Composition"
+      },
+      "visualBasis": "Отдельный прямоугольный остров перед серыми высокими плоскостями и чёрной рабочей зоной; совпадает с частью проекта 2.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Dreilini-virtuve/20250120_105037-Edit.jpg",
+          "decodedPixelSha256": "2afd6d1438a4ed0b341e64f428b4843f2a5c119e19f300b92cb63dc95f900aaa"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Dreilini-virtuve/20250131_130828-Edit.jpg",
+          "decodedPixelSha256": "04f50fdb35c968adeec7b17135a0080a9b9b92658c1c6b97dec201d39b6f52a8"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---jauns-proekts-jurmala",
+      "internalTitle": "Vannas istabas mēbeles Jūrmalā",
+      "publicTitles": {
+        "lv": "Olīvzaļais šarms",
+        "ru": "Оливковый шарм",
+        "en": "Olive Charm"
+      },
+      "visualBasis": "Оливково-зелёные рамочные фасады, отдельные прозрачные верхние створки и светлая рабочая полоса.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-proekts-Jurmala/1000074544.jpg",
+          "decodedPixelSha256": "5e4ac49767b03d566e61c6034017696af6b7066f40a917b50caf8ee7f1e57cd4"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-proekts-Jurmala/1000074545.jpg",
+          "decodedPixelSha256": "5c1b31373131578b84916edc86a0862c6e3bbbc6d2208f3cdaecdeee5b89f245"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-proekts-Jurmala/1000074546.jpg",
+          "decodedPixelSha256": "7223cecbf4ab89347576da8360e8152ac8424591b8a345b728f147e1586aea75"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-proekts-Jurmala/1000074550.jpg",
+          "decodedPixelSha256": "10cf2aad749c761117ac5197ad4a3d884ae5b0d15d4719bacde095e2c2286335"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-proekts-Jurmala/1000074552.jpg",
+          "decodedPixelSha256": "9a2ac6eeb6a4c607b36c0a7564ac801c262214b4f91e0473edbec795d84327c8"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---jauns-proekts-kipsala",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Vakara grafika",
+        "ru": "Вечерняя графика",
+        "en": "Evening Graphics"
+      },
+      "visualBasis": "Тёмная графичная угловая вставка подчёркивает светлую оболочку; фотографии пересекаются с проектами 14 и 26.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-proekts-Kipsala/20250327_192602.jpg",
+          "decodedPixelSha256": "82124ac6fe0eb2b477a902304e8618c63e1f5fee7bc05998c58266fc374d773d"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-proekts-Kipsala/20250327_192645.jpg",
+          "decodedPixelSha256": "b0263c01db88f4433bdf88b21c89e890d793f3cf3676cd6fcd97cc622f84d4d1"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-proekts-Kipsala/20250403_142036.jpg",
+          "decodedPixelSha256": "2972bd341fb62988dbcdd9dc58609f21efc4dba7343c13427b2259fa437d676f"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---jauns-projekts-kipsala-2",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Dzintara raksts",
+        "ru": "Янтарный рисунок",
+        "en": "Amber Pattern"
+      },
+      "visualBasis": "Тёмная поверхность с тёплым разветвлённым рисунком на фоне светлых плоскостей; тот же интерьер, что в проекте 21.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-projekts-Kipsala-2/20250306_101644.jpg",
+          "decodedPixelSha256": "45e00c23dba7a4807b13f58f0b3ddeadbe847f75ba615e8661201704691737c4"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-projekts-Kipsala-2/20250306_101709.jpg",
+          "decodedPixelSha256": "48036fa6c5b28e0a52b52d4336bace19ce5933ae16012120e807d491834bfdcd"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-projekts-Kipsala-2/20250306_101720.jpg",
+          "decodedPixelSha256": "2986926cf6a7bdde7415330ad7f342aa916da38856cea299b85b7aedfc0e4064"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Jauns-projekts-Kipsala-2/20250306_101810.jpg",
+          "decodedPixelSha256": "e25b276a44b9ecc03b5312f7e35c60573ad38d76b95b71bd98ca28698cbb4a6e"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---jauns-projekts-kipsala-virtuve-3",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Gaismas dzīslas",
+        "ru": "Прожилки света",
+        "en": "Veins of Light"
+      },
+      "visualBasis": "Светлые золотистые линии на насыщенной тёмной рабочей поверхности; совпадает с проектом 13.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-Kipsala-virtuve-3/20250130_121535.jpg",
+          "decodedPixelSha256": "62de16840553c075bd8765dec002c6beb8dac637d37395daaee529ed454ef642"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-Kipsala-virtuve-3/20250130_121548.jpg",
+          "decodedPixelSha256": "0a7133ae67be6c9597c322d0fe03d4f59fabe89a3758fb7e78c2bf3ef128f7af"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-Kipsala-virtuve-3/20250130_121641.jpg",
+          "decodedPixelSha256": "ea323cc1dd7e614bea2e72f00e17bd3fa9723188a201c56247d9ec76fb678074"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-Kipsala-virtuve-3/20250130_121825.jpg",
+          "decodedPixelSha256": "d6b8fc0703bf5c7b45c16d38ffa156607f01a85ea93d7af9a9a8c3a88f9c7959"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-Kipsala-virtuve-3/20250130_121831.jpg",
+          "decodedPixelSha256": "8e1dc95164727655fcc823949316b4ebc5364ef1c60240831bb5de9ad1922634"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-Kipsala-virtuve-3/20250130_121857.jpg",
+          "decodedPixelSha256": "3939782cf9da95056f15fa8918e20daf67ecb63625a14dfdc5e8ff9366ee193f"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---jauns-projekts-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Kontūru ritms",
+        "ru": "Ритм контуров",
+        "en": "Contour Rhythm"
+      },
+      "visualBasis": "Тонкие чёрные разделения между светлыми плоскостями и тёплая рабочая полоса, повторённая в отдельном столе.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-virtuve/20241206_184158.jpg",
+          "decodedPixelSha256": "01d62d5e5f13c525ebf8b51af0d75ff971c7a343bf9d850b1da26d71c6ef7b7b"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-virtuve/20241206_184206.jpg",
+          "decodedPixelSha256": "5782f9fe26fb68eaa5a25e193a34b3c08f52c62d7a0bc9526965849e6d85a978"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-virtuve/20241206_184225.jpg",
+          "decodedPixelSha256": "6535b70f70fe3d94277636e7dcad22e355adedf309aa66cee67b2224d4d36148"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/jauns-projekts-virtuve/20241206_184441.jpg",
+          "decodedPixelSha256": "c919095f3133429a22acbc846e396f9d0b0b114ebc520408fbddba1e51f02527"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---mango2-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Toņu turpinājums",
+        "ru": "Продолжение оттенков",
+        "en": "Tonal Continuum"
+      },
+      "visualBasis": "Тёплый коричневый рисунок продолжается в светлой угловой композиции; подборка включает интерьеры, видимые в проектах 23/49 и 32.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Mango2-Virtuve/20250131_152455.jpg",
+          "decodedPixelSha256": "de5b280eb969a6c5419a1618203de372cbb2f86d9e53045997f55bf4335b3b71"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Mango2-Virtuve/20250427_155003.jpg",
+          "decodedPixelSha256": "1f008a1e9ff3fed665d518e8743b047bd4edd1f7e0edfd6fdfc260253b555e61"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Mango2-Virtuve/20250427_155013.jpg",
+          "decodedPixelSha256": "ce58f1d495a806975811361fbebd6ec213d7bb60f3312d909b8f261f0b940f68"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Mango2-Virtuve/20250427_155229.jpg",
+          "decodedPixelSha256": "70ef58b4ccac6b7dc8c98e8a46e358c01c32b430c3041a8f52351319007c1c28"
+        },
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/Mango2-Virtuve/20250427_155407.jpg",
+          "decodedPixelSha256": "9feb9e98d7212681b303ae1dbbf8c03d2636d04be9a26b7453e381bf25ac4988"
+        }
+      ]
+    },
+    {
+      "slug": "kitchens---spec-projekts-virtuve",
+      "internalTitle": "Virtuve",
+      "publicTitles": {
+        "lv": "Pelēkā perspektīva",
+        "ru": "Серая перспектива",
+        "en": "Grey Perspective"
+      },
+      "visualBasis": "Светло-серые верхние фасады, ровный белый низ и небольшая тёмная вертикаль техники; совпадает с частью проекта 4.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/кухни/Новые/spec-projekts-virtuve/20250313_151048.jpg",
+          "decodedPixelSha256": "6f2b54f2126d4770ffba1c11fa0a003ea4b1f373a85c518869945bc78346a087"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-1",
+      "internalTitle": "Skapis 1",
+      "publicTitles": {
+        "lv": "Maigais izliekums",
+        "ru": "Мягкий изгиб",
+        "en": "Gentle Curve"
+      },
+      "visualBasis": "Светлые высокие фасады и скруглённые открытые полки сбоку.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-1/20241121_141157.jpg",
+          "decodedPixelSha256": "a7c1ca601987d740bc30ecba2411263b09f74c7ec2639a141b80b61cc8adcfa8"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-1/20241121_141222.jpg",
+          "decodedPixelSha256": "82c35344af0c9066fccf43a1eeb794e3b128c6e04a9a9189cf364c4394ff3135"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-1/20241121_141226.jpg",
+          "decodedPixelSha256": "1261237ca8d565a34ca6994d3315ae81946e5875bdf47af5805cde57d9ceee8f"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-1/20241121_141254.jpg",
+          "decodedPixelSha256": "5426f46a5e8a22038aea1c0d2c7b763cbee3b45b5ca63878cd86357d614452e9"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-1/20241121_141256.jpg",
+          "decodedPixelSha256": "5b2aed9b10e3074e4143b6cc849cfe37a93bcaf3a781f01c45f7cf1344b16072"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-2",
+      "internalTitle": "Skapis 2",
+      "publicTitles": {
+        "lv": "Šaurais ritms",
+        "ru": "Узкий ритм",
+        "en": "Slender Rhythm"
+      },
+      "visualBasis": "Узкая светлая композиция с длинными чёрными ручками и рядами полок.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-2/20241205_123516.jpg",
+          "decodedPixelSha256": "2f93adedfb62774908359316901a938b2afbe898679b5eac3ee904513dbf4d52"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-2/20241205_123537.jpg",
+          "decodedPixelSha256": "71543013be34e69b23efcc9bed39643de29d7ea4d0be359b4d99c91a0f027897"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-2/20241205_123552.jpg",
+          "decodedPixelSha256": "972498dfdd99978476eb42d3dde320294e310408d7b2c3798c2aeff0cda5ff5d"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-2/20241205_123610.jpg",
+          "decodedPixelSha256": "1e57be1b97cae04c8cd9c04dd4e8bb00488f48b4fad190f3cd2c658b0cf0a448"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-3",
+      "internalTitle": "Skapis 3",
+      "publicTitles": {
+        "lv": "Vertikāļu dialogs",
+        "ru": "Диалог вертикалей",
+        "en": "Vertical Dialogue"
+      },
+      "visualBasis": "Длинные тёмные ручки на светлых дверцах, открытая боковая секция.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-3/20250120_105001.jpg",
+          "decodedPixelSha256": "7efc7783c5fe17620b61db213480f9af711338a9d4114101d1271317f1acff81"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-3/20250120_105213-Edit.jpg",
+          "decodedPixelSha256": "e3c1d103cabe450865dbcd2b5ca4dd1bb0d9e977ea52035d261e18505909a4f5"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-4",
+      "internalTitle": "Skapis 4",
+      "publicTitles": {
+        "lv": "Trīs vertikāles",
+        "ru": "Три вертикали",
+        "en": "Three Verticals"
+      },
+      "visualBasis": "Три высокие чёрные ручки на светлых фасадах с верхним рядом панелей.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-4/20241206_173612 — копия.jpg",
+          "decodedPixelSha256": "553765f00387665f087a8c29f905fba526d19af297e56e6ceefa96af152f5a2f"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-4/20241206_173635 — копия.jpg",
+          "decodedPixelSha256": "9af709cf5cacf47e111362a1dcc2af863300e561ac3b7440d93f3afd4f81250a"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-4/20241206_173713 — копия.jpg",
+          "decodedPixelSha256": "06ff592a0b71c7a7bb67608a744f0fd4dfeebb0eaa75141df4493213b5f7d8cf"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-4/20241206_173720 — копия.jpg",
+          "decodedPixelSha256": "8190cb2f89bf27a380a5bbaab378dcd43243cf64a7094addfed8ad00403b3d95"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-4/20241206_173726 — копия.jpg",
+          "decodedPixelSha256": "8c92e10b62a32ba2ca20052905b86031557314382707d9acf4d74f188caec959"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-4/20241206_173730 — копия-Edit.jpg",
+          "decodedPixelSha256": "1de3719c1128a34cd62b4f86e4d14dab8ecb06944b9e7e60b62fe22c44862622"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-5",
+      "internalTitle": "Skapis 5",
+      "publicTitles": {
+        "lv": "Klusās plaknes",
+        "ru": "Тихие плоскости",
+        "en": "Quiet Planes"
+      },
+      "visualBasis": "Светлые ровные плоскости раздвижных дверей и узкой прихожей.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_112556.jpg",
+          "decodedPixelSha256": "4f7471a5e1bafedded341588001fd9d9210126d48dde1ebbc2f7806acec8c1d1"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_112650.jpg",
+          "decodedPixelSha256": "efd83dcd87a4cbc883ab263aaf4dbfcd02959e50a56d3b07a8ef0168ee3110f8"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_112719.jpg",
+          "decodedPixelSha256": "d523f1b3f741ae8ac2d489b76ed23b8d66f98180cc6cce6024a22810388d71c1"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_112739.jpg",
+          "decodedPixelSha256": "646803f20bdb4bba983fa3c701930e199b3801a110e827b697458dbbf75b3a78"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_112745.jpg",
+          "decodedPixelSha256": "ecca68cad4ae805c4b30fc44e49f0f754e117ae047663e9d0e6a98c64a225140"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_113114.jpg",
+          "decodedPixelSha256": "697c94d9a4f20d16c1a085e80b814d87ed3aa1e53c6cda476560bc753f7a402f"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-5/20241206_113125.jpg",
+          "decodedPixelSha256": "8b4f5867d7fb96c1814fa71e9c1f656877788a056cebd927449b1fdc6f325c37"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-6",
+      "internalTitle": "Skapis 6",
+      "publicTitles": {
+        "lv": "Baltais mirdzums",
+        "ru": "Белое сияние",
+        "en": "White Radiance"
+      },
+      "visualBasis": "Глянцевые белые высокие дверцы с отражениями света.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-6/20250307_151235.jpg",
+          "decodedPixelSha256": "86c073f1780d393c06d9fb258d6de45aff14b71b623bd5f2d82ae1d04ebd8b7d"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-6/20250307_151559.jpg",
+          "decodedPixelSha256": "ef9731d9f99d306881bb75fac3e4934a8959b4b22bf6014dfed1bafd6b0b91cc"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-6/20250307_151618.jpg",
+          "decodedPixelSha256": "8748b46f2dbbf1a405141b461a5b4b3331c9d8a0589a88d1c5463c1516219823"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-7",
+      "internalTitle": "Skapis 7",
+      "publicTitles": {
+        "lv": "Spoguļa līnija",
+        "ru": "Линия зеркала",
+        "en": "Mirror Line"
+      },
+      "visualBasis": "Зеркальные и светлые дверцы, вытянутые чёрные ручки.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-7/20250313_150915.jpg",
+          "decodedPixelSha256": "dff703cee7d78c02ef42250ca3181f742d98e01e583ee2bdb23a7564119eefea"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-7/20250313_150940.jpg",
+          "decodedPixelSha256": "f903f64847ed40f0fc07f87aeff69b96dcb26c660ed330863154eb2c6971302e"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-7/20250313_151001.jpg",
+          "decodedPixelSha256": "b67204332495259a13830dbce14e927e1e3bf067ad973926e654505f36a9592e"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-7/20250313_151019.jpg",
+          "decodedPixelSha256": "b8e22357ef53d0cee56abaeb49f8d2a103293f37afb6cb86f6c8c84c82a94c30"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-8",
+      "internalTitle": "Skapis 8",
+      "publicTitles": {
+        "lv": "Gaišais portāls",
+        "ru": "Светлый портал",
+        "en": "Light Portal"
+      },
+      "visualBasis": "Светлые боковые и верхние секции обрамляют центральную нишу.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-8/20250319_162027.jpg",
+          "decodedPixelSha256": "b0638a1206cbf7a1897be0239e9e4b347fc71455d2eb8cbbaae631371120f623"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-8/20250319_162110.jpg",
+          "decodedPixelSha256": "894f988a6af69264deb4f59a4aa0d8349558ad07b143f0d07c2929d3fde83074"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-8/20250319_162115.jpg",
+          "decodedPixelSha256": "6072f5efc5eec19ccf85644aa69c9520cb85d21bcf027d0b5fcffb07d73e2584"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-9",
+      "internalTitle": "Skapis 9",
+      "publicTitles": {
+        "lv": "Atspulgs nišā",
+        "ru": "Отражение в нише",
+        "en": "Reflection in Recess"
+      },
+      "visualBasis": "Зеркальные раздвижные двери и тёплая тёмная открытая боковая ниша.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-9/20250417_191848.jpg",
+          "decodedPixelSha256": "a7aa281783c6207a861af4dbf9a72e295932b205c345ed26bd9a6202d30d68da"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-9/20250417_191858.jpg",
+          "decodedPixelSha256": "7fb8c98660b22a7ad69d0081991a43eb501ed871821dffc21d4740ec0ae16c0e"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-9/20250417_192104.jpg",
+          "decodedPixelSha256": "861e6e2b4589d70f439c3e7d0c1c89295816cbe5ddeb2dc8bfd1291c3d5bd285"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-9/20250417_192127-Edit.jpg",
+          "decodedPixelSha256": "65486315b88bd88824fac774c18e9b79f886a7467cb4b88218964bc07568a1d3"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-10",
+      "internalTitle": "Skapis 10",
+      "publicTitles": {
+        "lv": "Vertikālais akcents",
+        "ru": "Вертикальный акцент",
+        "en": "Vertical Accent"
+      },
+      "visualBasis": "Узкий высокий светлый модуль с верхней секцией.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-10/20250214_110428.jpg",
+          "decodedPixelSha256": "710a7d70e34bc15d1a2ca980ee85f6e0453f9a073e9e4bc789c8850375b56f49"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-10/20250214_110441-Edit.jpg",
+          "decodedPixelSha256": "9ee9b69abe70f2e320fe9598754a4d0d4530b2fc1ce8be0bb1fee7b353d99748"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-11",
+      "internalTitle": "Skapis 11",
+      "publicTitles": {
+        "lv": "Spoguļa pauze",
+        "ru": "Зеркальная пауза",
+        "en": "Mirror Pause"
+      },
+      "visualBasis": "Светлая композиция с зеркальной вставкой и центральной открытой нишей.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-11/20250319_162134.jpg",
+          "decodedPixelSha256": "4030e90aff63746dc36e53dd42202da29d9579e70b71c9d36a645ce6385daa96"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-11/20250416_111152.jpg",
+          "decodedPixelSha256": "2ec1f81e9e313b1eb684862745a42017dd1edb7a65a4f4bb09ff1f8051708daf"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-12",
+      "internalTitle": "Skapis 12",
+      "publicTitles": {
+        "lv": "Smalkās svītras",
+        "ru": "Тонкие полосы",
+        "en": "Fine Stripes"
+      },
+      "visualBasis": "Несколько предметов со светлой тонкой вертикальной фактурой.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-12/20250329_121129.jpg",
+          "decodedPixelSha256": "5943389be8dbc9eb1bb55886ad235d8215479a4db6502bd46f852ac8a4c1dd58"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-12/20250329_121220.jpg",
+          "decodedPixelSha256": "10c7abb0b0dd50ca811997a10256f73aa39bf87c1ba003b6b5cede907b86eafc"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-12/20250329_121326.jpg",
+          "decodedPixelSha256": "b001882dfe9d08e997cec9b42dff0956985c14299fdd270b053071d510591a00"
+        },
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-12/20250329_121741.jpg",
+          "decodedPixelSha256": "0779d410050ed6667255651670349d47fcbf5624096e6343811cd518713f5a89"
+        }
+      ]
+    },
+    {
+      "slug": "wardrobes-skapis-13",
+      "internalTitle": "Skapis 13",
+      "publicTitles": {
+        "lv": "Nakts atspulgs",
+        "ru": "Ночное отражение",
+        "en": "Night Reflection"
+      },
+      "visualBasis": "Широкие тёмные блестящие фасады отражают окно.",
+      "sharedPhotoProjectRows": [],
+      "photos": [
+        {
+          "source": "/images/original-projects/sorted/Шкафы/skapis-13/20250114_120147-Edit.jpg",
+          "decodedPixelSha256": "c5f66b5942379d47aea1089c8971249f8940a9cc4cc661c58dd735a4d6538afd"
+        }
+      ]
+    }
+  ]
+}

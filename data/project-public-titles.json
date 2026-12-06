@@ -1,0 +1,367 @@
+{
+  "kitchens-88375f64-5af2-4fc7-a1c6-0c8f9c694068": {
+    "lv": "Gaismas ietvars",
+    "ru": "Светлый контур",
+    "en": "Light Frame"
+  },
+  "kitchens-b7b6eef4-cbb9-4aac-8cfb-fffc2caea73a": {
+    "lv": "Grafīta ģeometrija",
+    "ru": "Графитовая геометрия",
+    "en": "Graphite Geometry"
+  },
+  "kitchens-0edde2ec-1899-4f34-bf61-fdcda0574d24": {
+    "lv": "Slīpā līnija",
+    "ru": "Наклонная линия",
+    "en": "Sloping Line"
+  },
+  "kitchens-8d606f25-5d87-48af-8005-28efc503a616": {
+    "lv": "Baltais atspulgs",
+    "ru": "Белое отражение",
+    "en": "White Reflection"
+  },
+  "bathrooms-jauns-projekts-vanna": {
+    "lv": "Gaišais pretstats",
+    "ru": "Светлый контраст",
+    "en": "Light Contrast"
+  },
+  "bathrooms-jauns-projekts-jurmala-vanna": {
+    "lv": "Apļa līdzsvars",
+    "ru": "Равновесие круга",
+    "en": "Circular Balance"
+  },
+  "bathrooms-1047bea0-e111-439c-a829-e49457e8cf37": {
+    "lv": "Siltais atspulgs",
+    "ru": "Тёплое отражение",
+    "en": "Warm Reflection"
+  },
+  "kitchens-01393216-78b7-4d0c-95ed-8426af82175a": {
+    "lv": "Klusa vertikāle",
+    "ru": "Тихая вертикаль",
+    "en": "Quiet Vertical"
+  },
+  "kitchens-10be34e7-43cf-488c-9e1b-1e4981e34861": {
+    "lv": "Balts un silts",
+    "ru": "Белое и тёплое",
+    "en": "White and Warmth"
+  },
+  "kitchens-11b526d4-bda2-497c-9401-bf032722063d": {
+    "lv": "Vertikāļu kārtība",
+    "ru": "Порядок вертикалей",
+    "en": "Vertical Order"
+  },
+  "kitchens-1da866f7-d15d-4498-8ff0-46ce021beec7": {
+    "lv": "Tumšā josla",
+    "ru": "Тёмная полоса",
+    "en": "Dark Band"
+  },
+  "kitchens-2cb6607b-03b7-4bee-8d70-6d64c5800f38": {
+    "lv": "Smilšu rāmis",
+    "ru": "Песочная рамка",
+    "en": "Sand Frame"
+  },
+  "kitchens-3b30d94b-3518-42c5-9882-b8f043e3673f": {
+    "lv": "Zeltainā dzīsla",
+    "ru": "Золотистая прожилка",
+    "en": "Golden Vein"
+  },
+  "kitchens-4e3a9db1-c9a8-4050-ace8-5ffae1cd8eb2": {
+    "lv": "Dūmakainais siluets",
+    "ru": "Дымчатый силуэт",
+    "en": "Smoky Silhouette"
+  },
+  "kitchens-5cdc8167-303a-40d3-aaef-d232da213c72": {
+    "lv": "Šaurā elegance",
+    "ru": "Тонкая элегантность",
+    "en": "Slender Elegance"
+  },
+  "kitchens-5e96d052-3af5-46d6-ae65-85ab7b5b8a08": {
+    "lv": "Baltais miers",
+    "ru": "Белый покой",
+    "en": "White Calm"
+  },
+  "kitchens-616b747a-2245-44fe-8db1-0e07aef2ce1a": {
+    "lv": "Krēmīgā harmonija",
+    "ru": "Кремовая гармония",
+    "en": "Cream Harmony"
+  },
+  "kitchens-65656a74-8604-4626-9c29-3e510555aa94": {
+    "lv": "Dzintara rūtiņas",
+    "ru": "Янтарные клетки",
+    "en": "Amber Checks"
+  },
+  "kitchens-706ac069-3e12-4c70-bdd9-2e4eb2e447ae": {
+    "lv": "Maigais duets",
+    "ru": "Мягкий дуэт",
+    "en": "Soft Duet"
+  },
+  "kitchens-7465c445-4bc2-42f1-9bbd-415387c7f5e1": {
+    "lv": "Dubultā ass",
+    "ru": "Двойная ось",
+    "en": "Double Axis"
+  },
+  "kitchens-7660b889-c600-433f-855c-3507ad8de4b1": {
+    "lv": "Tumšā panorāma",
+    "ru": "Тёмная панорама",
+    "en": "Dark Panorama"
+  },
+  "kitchens-77c5c8f8-b865-42ba-b078-14d1b6cbbbde": {
+    "lv": "Tīrais horizonts",
+    "ru": "Чистый горизонт",
+    "en": "Clean Horizon"
+  },
+  "kitchens-7a38cda4-9d62-4537-9b45-5550d250f01e": {
+    "lv": "Siltais leņķis",
+    "ru": "Тёплый угол",
+    "en": "Warm Angle"
+  },
+  "kitchens-7c70582a-b685-4cda-9b11-203ae880aa09": {
+    "lv": "Gaišā kadence",
+    "ru": "Светлая каденция",
+    "en": "Light Cadence"
+  },
+  "kitchens-847803e5-722f-4727-904e-af2ad86eb46f": {
+    "lv": "Trīs akcenti",
+    "ru": "Три акцента",
+    "en": "Three Accents"
+  },
+  "kitchens-930d9091-6cd5-4c2e-ab5a-db4e6343baf9": {
+    "lv": "Nakts lente",
+    "ru": "Ночная лента",
+    "en": "Midnight Ribbon"
+  },
+  "kitchens-9aa470da-6560-40c0-87d7-8c6ca25f96be": {
+    "lv": "Siltā faktūra",
+    "ru": "Тёплая фактура",
+    "en": "Warm Texture"
+  },
+  "kitchens-a64396be-3aad-43d0-be26-b8519219f118": {
+    "lv": "Maigā grafika",
+    "ru": "Мягкая графика",
+    "en": "Soft Graphics"
+  },
+  "kitchens-ad29d5c9-85bb-4e24-a911-9c3aa4551664": {
+    "lv": "Baltais pagrieziens",
+    "ru": "Белый поворот",
+    "en": "White Turn"
+  },
+  "kitchens-b11f10a9-8890-4875-8114-bacda4f0632d": {
+    "lv": "Līniju saspēle",
+    "ru": "Перекличка линий",
+    "en": "Linear Dialogue"
+  },
+  "kitchens-b40dde10-e29d-4a97-8d2b-fb405a417cd2": {
+    "lv": "Pelēkais līdzsvars",
+    "ru": "Серый баланс",
+    "en": "Grey Balance"
+  },
+  "kitchens-b4fd7469-6bcb-4a24-975b-7b92a9d8a190": {
+    "lv": "Loga horizonts",
+    "ru": "Горизонт окна",
+    "en": "Window Horizon"
+  },
+  "kitchens-c82b0ad3-9d90-4529-af2f-7c40c5ace4d2": {
+    "lv": "Medainā niša",
+    "ru": "Медовая ниша",
+    "en": "Honey Niche"
+  },
+  "kitchens-cc7ae181-f24c-4081-959a-daaa6e6eee4c": {
+    "lv": "Zaļais pavediens",
+    "ru": "Зелёная нить",
+    "en": "Green Thread"
+  },
+  "kitchens-d866fd01-170d-4090-ad0e-b05261ab5637": {
+    "lv": "Noapaļotais akcents",
+    "ru": "Скруглённый акцент",
+    "en": "Rounded Accent"
+  },
+  "kitchens-de7a0c10-1a70-4d08-98bf-a697c7105c38": {
+    "lv": "Melnais intervāls",
+    "ru": "Чёрный интервал",
+    "en": "Black Interval"
+  },
+  "kitchens-e1f9d495-44db-4fbc-8f19-bb2f0ece6570": {
+    "lv": "Gaišā robeža",
+    "ru": "Светлая грань",
+    "en": "Bright Edge"
+  },
+  "kitchens-e318ceac-04ae-4fa6-913d-448c355dd286": {
+    "lv": "Vēsā nianse",
+    "ru": "Прохладный нюанс",
+    "en": "Cool Nuance"
+  },
+  "kitchens-e5414fa2-2099-4d6a-a810-5d7248d86608": {
+    "lv": "Smalkā proporcija",
+    "ru": "Тонкая пропорция",
+    "en": "Fine Proportion"
+  },
+  "kitchens-e7204985-19b0-4bfa-8557-47cae6d0a3b9": {
+    "lv": "Gaisma nišā",
+    "ru": "Свет в нише",
+    "en": "Light in Recess"
+  },
+  "kitchens-f388fc12-12e9-4d8f-9551-b746f3509b0a": {
+    "lv": "Ēnas siluets",
+    "ru": "Силуэт тени",
+    "en": "Shadow Silhouette"
+  },
+  "kitchens-fe9a8b60-c270-4273-9bc6-c7ee027bf1dc": {
+    "lv": "Mierīgā pārvērtība",
+    "ru": "Спокойное преображение",
+    "en": "Quiet Transformation"
+  },
+  "kitchens-ff43319a-6371-4a26-85ea-6496273fc28c": {
+    "lv": "Precīzais stūris",
+    "ru": "Точный угол",
+    "en": "Precise Corner"
+  },
+  "wardrobes-5805c477-2e03-40db-9709-acfe425a0ddc": {
+    "lv": "Spīduma ritms",
+    "ru": "Ритм блеска",
+    "en": "Rhythm of Shine"
+  },
+  "wardrobes-fa3148a4-3145-4620-94e3-ddb249e1196d": {
+    "lv": "Atspulgu plašums",
+    "ru": "Простор отражений",
+    "en": "Reflective Space"
+  },
+  "bathrooms-vanna": {
+    "lv": "Pelēkā skice",
+    "ru": "Серый эскиз",
+    "en": "Grey Sketch"
+  },
+  "kitchens-467-467-projekts-virtuve": {
+    "lv": "Siltais savienojums",
+    "ru": "Тёплое соединение",
+    "en": "Warm Junction"
+  },
+  "kitchens-602-602-projekts-virtuve": {
+    "lv": "Melnā kontūra",
+    "ru": "Чёрный контур",
+    "en": "Black Outline"
+  },
+  "kitchens-602-602-projekts-virtuve-2": {
+    "lv": "Svītru ainava",
+    "ru": "Пейзаж полос",
+    "en": "Striped Landscape"
+  },
+  "kitchens-602-602-projekts-virtuve-3": {
+    "lv": "Gaismas plūdums",
+    "ru": "Течение света",
+    "en": "Flowing Light"
+  },
+  "kitchens---lt-projekts-virtuve": {
+    "lv": "Sudrabainā faktūra",
+    "ru": "Серебристая фактура",
+    "en": "Silvery Texture"
+  },
+  "kitchens---bergi-virtuve": {
+    "lv": "Baltā arhitektūra",
+    "ru": "Белая архитектура",
+    "en": "White Architecture"
+  },
+  "kitchens---dreilini-virtuve": {
+    "lv": "Salas kompozīcija",
+    "ru": "Островная композиция",
+    "en": "Island Composition"
+  },
+  "kitchens---jauns-proekts-jurmala": {
+    "lv": "Olīvzaļais šarms",
+    "ru": "Оливковый шарм",
+    "en": "Olive Charm"
+  },
+  "kitchens---jauns-proekts-kipsala": {
+    "lv": "Vakara grafika",
+    "ru": "Вечерняя графика",
+    "en": "Evening Graphics"
+  },
+  "kitchens---jauns-projekts-kipsala-2": {
+    "lv": "Dzintara raksts",
+    "ru": "Янтарный рисунок",
+    "en": "Amber Pattern"
+  },
+  "kitchens---jauns-projekts-kipsala-virtuve-3": {
+    "lv": "Gaismas dzīslas",
+    "ru": "Прожилки света",
+    "en": "Veins of Light"
+  },
+  "kitchens---jauns-projekts-virtuve": {
+    "lv": "Kontūru ritms",
+    "ru": "Ритм контуров",
+    "en": "Contour Rhythm"
+  },
+  "kitchens---mango2-virtuve": {
+    "lv": "Toņu turpinājums",
+    "ru": "Продолжение оттенков",
+    "en": "Tonal Continuum"
+  },
+  "kitchens---spec-projekts-virtuve": {
+    "lv": "Pelēkā perspektīva",
+    "ru": "Серая перспектива",
+    "en": "Grey Perspective"
+  },
+  "wardrobes-skapis-1": {
+    "lv": "Maigais izliekums",
+    "ru": "Мягкий изгиб",
+    "en": "Gentle Curve"
+  },
+  "wardrobes-skapis-2": {
+    "lv": "Šaurais ritms",
+    "ru": "Узкий ритм",
+    "en": "Slender Rhythm"
+  },
+  "wardrobes-skapis-3": {
+    "lv": "Vertikāļu dialogs",
+    "ru": "Диалог вертикалей",
+    "en": "Vertical Dialogue"
+  },
+  "wardrobes-skapis-4": {
+    "lv": "Trīs vertikāles",
+    "ru": "Три вертикали",
+    "en": "Three Verticals"
+  },
+  "wardrobes-skapis-5": {
+    "lv": "Klusās plaknes",
+    "ru": "Тихие плоскости",
+    "en": "Quiet Planes"
+  },
+  "wardrobes-skapis-6": {
+    "lv": "Baltais mirdzums",
+    "ru": "Белое сияние",
+    "en": "White Radiance"
+  },
+  "wardrobes-skapis-7": {
+    "lv": "Spoguļa līnija",
+    "ru": "Линия зеркала",
+    "en": "Mirror Line"
+  },
+  "wardrobes-skapis-8": {
+    "lv": "Gaišais portāls",
+    "ru": "Светлый портал",
+    "en": "Light Portal"
+  },
+  "wardrobes-skapis-9": {
+    "lv": "Atspulgs nišā",
+    "ru": "Отражение в нише",
+    "en": "Reflection in Recess"
+  },
+  "wardrobes-skapis-10": {
+    "lv": "Vertikālais akcents",
+    "ru": "Вертикальный акцент",
+    "en": "Vertical Accent"
+  },
+  "wardrobes-skapis-11": {
+    "lv": "Spoguļa pauze",
+    "ru": "Зеркальная пауза",
+    "en": "Mirror Pause"
+  },
+  "wardrobes-skapis-12": {
+    "lv": "Smalkās svītras",
+    "ru": "Тонкие полосы",
+    "en": "Fine Stripes"
+  },
+  "wardrobes-skapis-13": {
+    "lv": "Nakts atspulgs",
+    "ru": "Ночное отражение",
+    "en": "Night Reflection"
+  }
+}

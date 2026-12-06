@@ -1,4 +1,5 @@
 import generatedProjects from './generated-projects.json'
+import type { PublicTitles } from './project-public-titles'
 import type { ProjectDetails } from './project-details'
 
 export const navigation = [
@@ -25,6 +26,7 @@ export type Project = {
   slug: string
   sourceName: string
   title: string
+  publicTitles?: PublicTitles
   category: string
   categorySlug: 'kitchens' | 'wardrobes' | 'bathrooms'
   categorySlugs?: Project['categorySlug'][]
