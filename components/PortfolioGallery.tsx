@@ -31,7 +31,7 @@ function PortfolioCard({ project, category, lang, view, featured }: { project: P
   return <article id={'project-' + project.slug} className={styles.card}>
     <div className={styles.photo}>
       <Link href={href} className={styles.imageLink} aria-label={localized.title}>
-        <Image src={photos[current] || project.cover} alt={localized.title + ' · ' + (current + 1)} fill sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 33vw" loading="lazy"/>
+        <Image src={photos[current] || project.cover} alt={localized.title + ' · ' + (current + 1)} fill sizes={view === 'compact' ? '(max-width:640px) 50vw, (max-width:1000px) 33vw, 25vw' : '(max-width:640px) 100vw, (max-width:1000px) 50vw, 33vw'} loading="lazy"/>
       </Link>
       {featured && <span className={styles.featured}>{t.featured}</span>}
       <span className={styles.count}><Images size={13} aria-hidden="true"/>{current + 1} / {photos.length}</span>
