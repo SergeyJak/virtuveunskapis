@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto'
 import { projects as originals, categories, type Project } from '../data/site'
 import { AdminError, dataDir, mutateDocument, readDocument } from './admin-store'
 import { isCategory, projectCategories, type Category } from '../data/project-categories'
+import { projectPublicTitles, validPublicTitles, cleanPublicTitles } from '../data/project-public-titles'
 import { validProjectDetails, cleanProjectDetails } from '../data/project-details'
 
 export type ManagedProject = Project & { published: boolean; order: number; managed?: boolean }
@@ -22,7 +23,7 @@ function validPhotoCategories(value: unknown, images: string[], selected: Catego
     Object.entries(value).every(([image, category]) => images.includes(image) && isCategory(category) && selected.includes(category))
 }
 function validateRows(rows: ManagedProject[]): void {
-  if (!Array.isArray(rows) || rows.some(p => !p || !validSlug(p.slug) || typeof p.title !== 'string' || !p.title.trim() || typeof p.description !== 'string' || (p.details !== undefined && !validProjectDetails(p.details)) || typeof p.sourceName !== 'string' || !categories.some(c => c.slug === p.categorySlug) || typeof p.category !== 'string' || (p.categorySlugs !== undefined && !validCategories(p.categorySlugs, p.categorySlug)) || !Array.isArray(p.images) || !p.images.length || !p.images.every(validImage) || p.cover !== p.images[0] || (p.photoCategories !== undefined && !validPhotoCategories(p.photoCategories, p.images, projectCategories(p))) || typeof p.published !== 'boolean' || !Number.isSafeInteger(p.order)) || new Set(rows.map(p => p.slug)).size !== rows.length) {
+  if (!Array.isArray(rows) || rows.some(p => !p || !validSlug(p.slug) || typeof p.title !== 'string' || !p.title.trim() || typeof p.description !== 'string' || (p.publicTitles !== undefined && !validPublicTitles(p.publicTitles)) || (p.details !== undefined && !validProjectDetails(p.details)) || typeof p.sourceName !== 'string' || !categories.some(c => c.slug === p.categorySlug) || typeof p.category !== 'string' || (p.categorySlugs !== undefined && !validCategories(p.categorySlugs, p.categorySlug)) || !Array.isArray(p.images) || !p.images.length || !p.images.every(validImage) || p.cover !== p.images[0] || (p.photoCategories !== undefined && !validPhotoCategories(p.photoCategories, p.images, projectCategories(p))) || typeof p.published !== 'boolean' || !Number.isSafeInteger(p.order)) || new Set(rows.map(p => p.slug)).size !== rows.length) {
     throw new AdminError('Повреждён каталог проектов.', 500)
   }
 }
@@ -31,7 +32,7 @@ export async function listAdminProjects(): Promise<ManagedProject[]> {
   validateRows(saved)
   const merged = new Map(baseline.map(p => [p.slug, p]))
   for (const p of saved) merged.set(p.slug, p)
-  return [...merged.values()].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
+  return [...merged.values()].map(p => ({ ...p, publicTitles: projectPublicTitles(p) })).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
 }
 export async function getProjects(): Promise<Project[]> { return (await listAdminProjects()).filter(p => p.published) }
 export async function saveProject(input: Record<string, unknown>): Promise<ManagedProject> {
@@ -46,6 +47,9 @@ export async function saveProject(input: Record<string, unknown>): Promise<Manag
   const slug = (input.slug as string | undefined) || `${category.slug}-${randomUUID()}`
   const known = (await listAdminProjects()).find(p => p.slug === slug)
   if (input.slug && !known) throw new AdminError('Проект не найден.', 404)
+  const requestedTitles = input.publicTitles === undefined ? known?.publicTitles || {} : input.publicTitles
+  if (!validPublicTitles(requestedTitles)) throw new AdminError('Публичные названия LV/RU/EN: до 160 символов на язык.')
+  const publicTitles = cleanPublicTitles(requestedTitles)
   const requestedDetails = input.details === undefined ? known?.details || {} : input.details
   if (!validProjectDetails(requestedDetails)) throw new AdminError('Характеристики проекта: до 300 символов на поле.')
   const details = cleanProjectDetails(requestedDetails)
@@ -62,6 +66,7 @@ export async function saveProject(input: Record<string, unknown>): Promise<Manag
   if (!validPhotoCategories(requestedPhotos, images, selected)) throw new AdminError('Проверьте категории фотографий: они должны принадлежать этому проекту.')
   for (const image of images) if (image.startsWith('/media/')) await readMedia(image.slice(7))
   const project: ManagedProject = {
+    publicTitles,
     slug, sourceName: known?.sourceName || slug, title: input.title.trim(), description: (input.description as string || '').trim(),
     ...(Object.keys(details).length ? { details } : {}),
     category: category.title, categorySlug: primary,
@@ -100,7 +105,7 @@ export async function publishProjects(input: unknown): Promise<ManagedProject[]>
     const next = new Map(rows.map(p => [p.slug, p]))
     for (const [slug, p] of changes) next.set(slug, p)
     if (next.size > 5000) throw new AdminError('Достигнут лимит проектов.')
-    published = (selected as ManagedProject[]).map(p => changes.get(p.slug) || p)
+    published = (selected as ManagedProject[]).map(p => { const result = changes.get(p.slug) || p; return { ...result, publicTitles: projectPublicTitles(result) } })
     return [...next.values()]
   })
   return published

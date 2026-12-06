@@ -472,3 +472,55 @@ test('related projects use overlapping categories and inquiry resolves only the 
   assert.equal(inquiryProject(list,['mixed']), undefined);
   assert.deepEqual(cleanProjectDetails({ materials: '  ', features: ' detail ' }), { features: 'detail' });
 });
+
+test('public titles localize independently and preserve internal names, URLs and photos', async () => {
+  const { localizeProject } = require('../.test-build/data/project-i18n.js');
+  const { projectPublicTitles } = require('../.test-build/data/project-public-titles.js');
+  const base = (await projects.getProjects()).find(p => p.slug === 'wardrobes-skapis-13');
+  assert.equal(localizeProject(base, 'lv').title, 'Nakts atspulgs');
+  assert.equal(localizeProject(base, 'ru').title, 'Ночное отражение');
+  assert.equal(localizeProject(base, 'en').title, 'Night Reflection');
+  const edited = await projects.saveProject({ ...base, publicTitles: { lv: ' Jauns nosaukums ', ru: 'Новое название', en: 'New Name' } });
+  assert.deepEqual([edited.title,edited.sourceName,edited.slug,edited.images,edited.cover], [base.title,base.sourceName,base.slug,base.images,base.cover]);
+  assert.equal(localizeProject(edited,'lv').title,'Jauns nosaukums');
+  const oldClient = await projects.saveProject({ ...edited, publicTitles: undefined });
+  assert.deepEqual(oldClient.publicTitles, edited.publicTitles);
+  assert.equal(localizeProject((await projects.getProjects()).find(p => p.slug === base.slug),'en').title,'New Name');
+  const partial = await projects.saveProject({ ...edited, publicTitles: { en: 'Only English', ru: ' ' } });
+  assert.equal(localizeProject(partial,'en').title,'Only English');
+  assert.equal(localizeProject(partial,'ru').title,base.title);
+  const cleared = await projects.saveProject({ ...partial, publicTitles: {} });
+  assert.deepEqual(projectPublicTitles(cleared),{});
+  assert.equal(localizeProject(cleared,'en').title,base.title);
+  for (const invalid of [null, [], 'title', { de:'No' }, { lv:42 }, { en:'x'.repeat(161) }]) {
+    await assert.rejects(() => projects.saveProject({ ...edited, publicTitles: invalid }));
+  }
+  // Uploaded records get defaults without needing a copy of their production data.
+  const uploaded = { ...base, slug:'kitchens-88375f64-5af2-4fc7-a1c6-0c8f9c694068', publicTitles:undefined, title:'Internal upload', managed:true };
+  assert.equal(localizeProject(uploaded,'en').title,'Light Frame');
+  assert.equal(uploaded.title,'Internal upload');
+});
+
+test('review seed covers every audited live project without importing production records', async () => {
+  const audit = require('../docs/project-title-photo-audit.json');
+  const seeds = require('../data/project-public-titles.json');
+  const { localizeProject } = require('../.test-build/data/project-i18n.js');
+  const base = (await projects.getProjects())[0];
+  assert.equal(audit.projects.length,73);
+  assert.equal(audit.projects.reduce((n,p) => n+p.photos.length,0),320);
+  assert.deepEqual(Object.keys(seeds).sort(),audit.projects.map(p => p.slug).sort());
+  for (const lang of ['lv','ru','en']) {
+    assert.equal(new Set(Object.values(seeds).map(t => t[lang])).size,73);
+    for (const p of audit.projects) assert.equal(localizeProject({ ...base,slug:p.slug,title:p.internalTitle,publicTitles:undefined },lang).title,p.publicTitles[lang]);
+  }
+  assert.equal((await projects.getProjects()).length,30);
+  // Exercise the runtime merge of an existing uploaded record, not only direct localization.
+  const uploaded = { ...base, slug:audit.projects[0].slug,title:audit.projects[0].internalTitle,managed:true,publicTitles:undefined };
+  await fs.writeFile(path.join(dir,'projects.json'),JSON.stringify([uploaded]));
+  const merged = (await projects.listAdminProjects()).find(p => p.slug===uploaded.slug);
+  assert.deepEqual(merged.publicTitles,seeds[uploaded.slug]);
+  await projects.saveProject({...merged, publicTitles:undefined});
+  const stored = JSON.parse(await fs.readFile(path.join(dir,'projects.json'),'utf8'))[0];
+  assert.deepEqual(stored.publicTitles,seeds[uploaded.slug]);
+  assert.equal(stored.title,uploaded.title);
+});

@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "module": "commonjs", "moduleResolution": "node", "noEmit": false, "outDir": ".test-build", "incremental": false, "isolatedModules": false },
-  "include": ["lib/admin-*.ts", "data/site.ts", "data/portfolio-navigation.ts", "data/portfolio-carousel.ts", "data/photo-zoom.ts", "data/project-share.ts"],
+  "include": ["lib/admin-*.ts", "data/site.ts", "data/project-i18n.ts", "data/portfolio-navigation.ts", "data/portfolio-carousel.ts", "data/photo-zoom.ts", "data/project-share.ts"],
   "exclude": ["node_modules", ".next"]
 }

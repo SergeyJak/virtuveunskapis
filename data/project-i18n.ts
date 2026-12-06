@@ -1,3 +1,4 @@
+import { projectPublicTitles } from './project-public-titles'
 import type { Locale } from './i18n'
 import type { Project } from './site'
 import { projectCategories, type Category } from './project-categories'
@@ -72,6 +73,11 @@ function wardrobeTitle(project: Project, lang: Locale) {
 }
 
 export function localizeProject(project: Project, lang: Locale): ProjectCopy {
+  const copy = legacyProjectCopy(project, lang)
+  return { ...copy, title: projectPublicTitles(project)[lang]?.trim() || copy.title }
+}
+
+function legacyProjectCopy(project: Project, lang: Locale): ProjectCopy {
   if (project.managed) return { title: project.title, category: localizedCategories(project, lang), description: project.description }
   const source = project.sourceName.toLowerCase()
   const title = project.title.toLowerCase()
