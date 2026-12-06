@@ -1,4 +1,5 @@
 import generatedProjects from './generated-projects.json'
+import type { ProjectDetails } from './project-details'
 
 export const navigation = [
   { label: 'Projekti', href: '/portfolio' },
@@ -30,6 +31,7 @@ export type Project = {
   photoCategories?: Record<string, Project['categorySlug']>
   cover: string
   description: string
+  details?: ProjectDetails
   images: string[]
   managed?: boolean
 }
