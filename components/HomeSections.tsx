@@ -4,6 +4,7 @@ import { ArrowRight, CalendarCheck, Layers3, MessageCircle, Monitor, Ruler, Sett
 import { copy, withLocale, type Locale } from '@/data/i18n'
 import { localizeProject } from '@/data/project-i18n'
 import type { Project } from '@/data/site'
+import { hasCategory, categoryPhotos } from '@/data/project-categories'
 import type { HomePhoto, HomePhotoSlot } from '@/lib/admin-home-photos'
 import styles from './HomeSections.module.css'
 
@@ -39,8 +40,8 @@ export function HomeSections({ projects, featured, homePhotos, lang }: { project
   const h = copy[lang].home
   const categories = kinds.flatMap((kind, index) => {
     const selected = homePhotos[kind]
-    const project = projects.find(p => p.slug === selected?.slug && p.categorySlug === kind) || projects.find(p => p.categorySlug === kind)
-    return project ? [{ kind, image: selected?.image || project.cover, name: t.categoryNames[index] }] : []
+    const project = projects.find(p => p.slug === selected?.slug && hasCategory(p, kind)) || projects.find(p => hasCategory(p, kind) && categoryPhotos(p, kind).length > 0)
+    return project ? [{ kind, image: selected?.image || categoryPhotos(project, kind)[0] || project.cover, name: t.categoryNames[index] }] : []
   })
   const detail = projects.find(p => p.slug === homePhotos.about?.slug) || projects.find(p => p.images.length > 1) || projects[0]
   const detailImage = homePhotos.about?.image || detail?.images[1] || detail?.cover
