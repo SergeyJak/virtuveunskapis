@@ -60,17 +60,17 @@ export function ContactForm({ lang = 'lv', project }: { lang?: Locale; project?:
       <label>{t.name}<input required name="name" autoComplete="name" /></label>
       <label>{t.phone}<input required name="phone" type="tel" autoComplete="tel" inputMode="tel" /></label>
       <label>{t.type}<select name="type" defaultValue={defaultType}>{t.options.map(option => <option key={option}>{option}</option>)}</select></label>
-      <label>{t.message}<textarea name="message" rows={5} /></label>
+      <label>{t.message}<textarea name="message" rows={4} /></label>
       <input className="form-honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="button button-primary" type="submit" disabled={sending} aria-busy={sending}>{sending ? t.sending : t.send}</button>
     </form>
     <style jsx>{`
-      .project-reference { display:grid; gap:5px; padding:12px 14px; background:#f2ebe0; border-left:3px solid #b68d54; overflow-wrap:anywhere; }
+      .project-reference { display:grid; gap:5px; padding:12px 14px; background:#f2ebe0; border:1px solid #e6d9c7; border-left:3px solid #b68d54; border-radius:10px; overflow-wrap:anywhere; }
       .project-reference span { font-size:12px; color:#665d52; }
       .project-reference a { font-size:15px; font-weight:600; color:#30271e; text-decoration:underline; }
       .form-honeypot { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-      .form-error { margin:0; padding:12px 14px; border:1px solid rgba(138,54,38,.22); background:rgba(138,54,38,.07); color:#7b3528; font-size:14px; line-height:1.5; }
+      .form-error { margin:0; padding:12px 14px; border:1px solid rgba(138,54,38,.22); background:rgba(138,54,38,.07); border-radius:8px; color:#7b3528; font-size:14px; line-height:1.5; }
       button:disabled { cursor:wait; opacity:.68; }
     `}</style>
   </>
