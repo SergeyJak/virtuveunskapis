@@ -379,3 +379,16 @@ test('mixed category validation rejects invalid category and image assignments w
   await projects.saveProject({...p,categorySlugs:['kitchens'],photoCategories:{}});
   assert.equal((await home.getHomePhotos(await projects.getProjects())).wardrobes,undefined);
 });
+
+test('portfolio navigation keeps category, language, layout and return anchor for mixed projects', () => {
+  const nav = require('../.test-build/data/portfolio-navigation.js');
+  const project = { slug: 'mixed-1', categorySlug: 'kitchens', categorySlugs: ['kitchens','wardrobes'] };
+  assert.equal(nav.portfolioHref('wardrobes','compact','ru'), '/portfolio?category=wardrobes&view=compact&lang=ru');
+  assert.equal(nav.portfolioHref('','compact','lv'), '/portfolio?view=compact');
+  assert.equal(nav.portfolioHref('invalid','invalid','lv'), '/portfolio');
+  assert.equal(nav.projectReturnHref(project,'wardrobes','compact','en'), '/portfolio?category=wardrobes&view=compact&lang=en#project-mixed-1');
+  assert.equal(nav.projectReturnHref(project,'all','large','lv'), '/portfolio#project-mixed-1');
+  assert.equal(nav.projectReturnHref(project,'bathrooms','large','lv'), '/portfolio?category=kitchens#project-mixed-1');
+  assert.equal(nav.languageHref('/portfolio','category=wardrobes&view=compact&lang=ru','lv','#project-mixed-1'), '/portfolio?category=wardrobes&view=compact#project-mixed-1');
+  assert.equal(nav.languageHref('/projects/mixed-1','from=wardrobes&view=compact','en'), '/projects/mixed-1?from=wardrobes&view=compact&lang=en');
+});
