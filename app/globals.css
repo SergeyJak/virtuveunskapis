@@ -110,7 +110,7 @@ img { object-fit: cover; }
 .footer h3 { font-size: 15px; margin: 0 0 8px; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 22px; margin-top: 42px; font-size: 12px; color: rgba(255,255,255,.45); }
 
-.dark-header { height: 92px; background: var(--dark); position: relative; }
+.dark-header { background: var(--dark); position: relative; }
 .page, .contact-page { padding: 80px 0 110px; min-height: 70vh; }
 .project-page { min-height: 70vh; background: #f5f0e8; }
 .page-intro { max-width: 700px; margin-bottom: 40px; }
@@ -203,7 +203,6 @@ img { object-fit: cover; }
   .header-inner { min-height: 58px; }
   .mobile-nav-overlay { inset: 58px 0 0; }
   .brand img { width: 147px; }
-  .dark-header { height: 76px; }
   .hero { min-height: 760px; align-items: end; padding-bottom: 54px; }
   .hero-image { object-position: calc(50% - 2cm) center; }
   .hero-shade { background: linear-gradient(0deg, rgba(8,8,7,.94) 0%, rgba(8,8,7,.42) 62%, rgba(8,8,7,.14)); }
@@ -255,3 +254,7 @@ img { object-fit: cover; }
   .project-cta { padding: 34px 26px; }
   .contact-form { padding: 24px; }
 }
+
+/* Portfolio: do not stack the generic page and intro top padding. */
+.portfolio-page{padding-top:36px}.portfolio-intro{padding:0 0 8px;margin-bottom:24px}.portfolio-intro .small-label{color:#8a602d;font-size:13px;font-weight:700;display:flex;align-items:center;gap:14px;margin:0 0 16px}.portfolio-intro .small-label::after{content:'';height:2px;width:28px;background:#b48b51}.portfolio-intro h1{font-size:clamp(38px,5.5vw,70px)}
+@media(max-width:640px){.portfolio-page{padding-top:25px}.portfolio-intro{padding-top:0;margin-bottom:20px}.portfolio-intro h1{font-size:36px;margin-bottom:12px}.portfolio-intro p:not(.small-label){font-size:15px;line-height:1.55;margin-bottom:0}}
