@@ -136,7 +136,7 @@
   .cta { padding-inline: 13px; }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1200px) {
   .inner { min-height: 88px; grid-template-columns: minmax(0, 1fr) auto; }
   .desktopNav, .languages, .cta { display: none; }
   .actions { gap: 0; }
@@ -168,7 +168,7 @@
   pointer-events: none;
   z-index: -1;
 }
-.heroHeader .brand, .heroHeader .menuButton {
+.header .brand, .header .menuButton {
   background: linear-gradient(145deg,rgba(81,69,55,.46),rgba(34,28,22,.55));
   border: 1px solid rgba(238,222,199,.44);
   border-radius: 12px;
@@ -176,7 +176,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-.heroHeader .brand {
+.header .brand {
   justify-self: start;
   height: auto;
   min-width: 0;
@@ -185,30 +185,34 @@
   overflow: visible;
 }
 .heroLogo { width: 188px; }
-.heroHeader .heroLogo img { width: 100%; max-width: none; }
-.heroHeader .menuButton {
+.header .heroLogo img { width: 100%; max-width: none; }
+.header .menuButton {
   width: 46px;
   height: 46px;
 }
-.heroHeader .menuButton svg { width: 25px; height: 25px; stroke-width: 2.2; }
-.heroHeader .brand:focus-visible, .heroHeader .menuButton:focus-visible {
+.header .menuButton svg { width: 25px; height: 25px; stroke-width: 2.2; }
+.header .brand:focus-visible, .header .menuButton:focus-visible {
   outline: 2px solid #efc78d;
   outline-offset: 4px;
 }
-.heroHeader .navLink { color: #fff; }
-.heroHeader .language { color: rgba(255,255,255,.82); }
-@media (min-width: 981px) and (max-width: 1120px) {
-  .heroHeader .inner { gap: 14px; }
-  .heroHeader .heroLogo { width: 156px; }
+.header .navLink { color: #fff; }
+.header .language { color: rgba(255,255,255,.82); }
+@media (min-width: 1201px) and (max-width: 1280px) {
+  .header .inner { gap: 14px; }
+  .header .heroLogo { width: 156px; }
 }
 @media (max-width: 980px) {
-  .heroHeader .brand { margin-block: 14px; }
-  .heroHeader .heroLogo { width: 190px; max-width: 58vw; }
+  .header .brand { margin-block: 14px; }
+  .header .heroLogo { width: 190px; max-width: 58vw; }
 }
 @media (max-width: 640px) {
-  .heroHeader .inner { gap: 12px; }
-  .heroHeader .inner { width: min(calc(100% - 40px), 1180px); }
-  .heroHeader .brand { padding: 6px 12px; border-radius: 11px; }
-  .heroHeader .heroLogo { width: 158px; max-width: 49vw; }
-  .heroHeader .menuButton { border-radius: 11px; }
+  .header .inner { gap: 12px; }
+  .header .inner { width: min(calc(100% - 40px), 1180px); }
+  .header .brand { padding: 6px 12px; border-radius: 11px; }
+  .header .heroLogo { width: 158px; max-width: 49vw; }
+  .header .menuButton { border-radius: 11px; }
 }
+
+/* Interior pages use the same brand without overlaying their content. */
+.pageHeader{position:relative;background:var(--dark);}
+@media (min-width:1201px) and (max-width:1280px){.header .desktopNav{gap:12px}.header .navLink{font-size:12px}.header .actions{gap:9px}.header .inner{gap:14px}}
