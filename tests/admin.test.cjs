@@ -442,3 +442,33 @@ test('fullscreen swipe follows the finger and snaps only to available neighborin
   assert.equal(swipeDirection(120, 0, 400, 0, 3), 0);
   assert.equal(swipeDirection(-120, 0, 400, 0, 1), 0);
 });
+
+test('optional project details are trimmed, preserved by older clients and explicitly clearable', async () => {
+  const cover = (await projects.getProjects())[0].cover;
+  const p = await projects.saveProject({ title: 'Details test', categorySlug: 'kitchens', images: [cover], published: true, details: { materials: ' Oak ', price: ' ', duration: '6 weeks' } });
+  assert.deepEqual(p.details, { materials: 'Oak', duration: '6 weeks' });
+  const oldClient = await projects.saveProject({ ...p, details: undefined });
+  assert.deepEqual(oldClient.details, p.details);
+  const before = await fs.readFile(path.join(dir, 'projects.json'), 'utf8');
+  for (const invalid of [null, [], { unknown: 'x' }, { price: 100 }, { materials: 'x'.repeat(301) }]) {
+    await assert.rejects(() => projects.saveProject({ ...p, details: invalid }));
+    assert.equal(await fs.readFile(path.join(dir, 'projects.json'), 'utf8'), before);
+  }
+  const cleared = await projects.saveProject({ ...p, details: {} });
+  assert.equal(cleared.details, undefined);
+});
+test('related projects use overlapping categories and inquiry resolves only the published snapshot', () => {
+  const { relatedProjects, inquiryProject, cleanProjectDetails } = require('../.test-build/data/project-details.js');
+  const current = { slug: 'current', categorySlug: 'kitchens', categorySlugs: ['kitchens', 'wardrobes'] };
+  const wardrobe = { slug: 'wardrobe', categorySlug: 'wardrobes' };
+  const mixed = { slug: 'mixed', categorySlug: 'kitchens', categorySlugs: ['kitchens', 'wardrobes'] };
+  const kitchen = { slug: 'kitchen', categorySlug: 'kitchens' };
+  const bath = { slug: 'bath', categorySlug: 'bathrooms' };
+  const list = [current, wardrobe, bath, mixed, kitchen, { ...kitchen, slug: 'another' }];
+  assert.deepEqual(relatedProjects(current, list).map(p => p.slug), ['mixed','kitchen','another']);
+  assert.deepEqual(relatedProjects(bath, list), []);
+  assert.equal(inquiryProject(list,'mixed'), mixed);
+  assert.equal(inquiryProject(list,'unpublished'), undefined);
+  assert.equal(inquiryProject(list,['mixed']), undefined);
+  assert.deepEqual(cleanProjectDetails({ materials: '  ', features: ' detail ' }), { features: 'detail' });
+});

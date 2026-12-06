@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto'
 import { projects as originals, categories, type Project } from '../data/site'
 import { AdminError, dataDir, mutateDocument, readDocument } from './admin-store'
 import { isCategory, projectCategories, type Category } from '../data/project-categories'
+import { validProjectDetails, cleanProjectDetails } from '../data/project-details'
 
 export type ManagedProject = Project & { published: boolean; order: number; managed?: boolean }
 const baseline: ManagedProject[] = originals.map((p, index) => ({ ...p, published: true, order: index }))
@@ -21,7 +22,7 @@ function validPhotoCategories(value: unknown, images: string[], selected: Catego
     Object.entries(value).every(([image, category]) => images.includes(image) && isCategory(category) && selected.includes(category))
 }
 function validateRows(rows: ManagedProject[]): void {
-  if (!Array.isArray(rows) || rows.some(p => !p || !validSlug(p.slug) || typeof p.title !== 'string' || !p.title.trim() || typeof p.description !== 'string' || typeof p.sourceName !== 'string' || !categories.some(c => c.slug === p.categorySlug) || typeof p.category !== 'string' || (p.categorySlugs !== undefined && !validCategories(p.categorySlugs, p.categorySlug)) || !Array.isArray(p.images) || !p.images.length || !p.images.every(validImage) || p.cover !== p.images[0] || (p.photoCategories !== undefined && !validPhotoCategories(p.photoCategories, p.images, projectCategories(p))) || typeof p.published !== 'boolean' || !Number.isSafeInteger(p.order)) || new Set(rows.map(p => p.slug)).size !== rows.length) {
+  if (!Array.isArray(rows) || rows.some(p => !p || !validSlug(p.slug) || typeof p.title !== 'string' || !p.title.trim() || typeof p.description !== 'string' || (p.details !== undefined && !validProjectDetails(p.details)) || typeof p.sourceName !== 'string' || !categories.some(c => c.slug === p.categorySlug) || typeof p.category !== 'string' || (p.categorySlugs !== undefined && !validCategories(p.categorySlugs, p.categorySlug)) || !Array.isArray(p.images) || !p.images.length || !p.images.every(validImage) || p.cover !== p.images[0] || (p.photoCategories !== undefined && !validPhotoCategories(p.photoCategories, p.images, projectCategories(p))) || typeof p.published !== 'boolean' || !Number.isSafeInteger(p.order)) || new Set(rows.map(p => p.slug)).size !== rows.length) {
     throw new AdminError('Повреждён каталог проектов.', 500)
   }
 }
@@ -45,6 +46,9 @@ export async function saveProject(input: Record<string, unknown>): Promise<Manag
   const slug = (input.slug as string | undefined) || `${category.slug}-${randomUUID()}`
   const known = (await listAdminProjects()).find(p => p.slug === slug)
   if (input.slug && !known) throw new AdminError('Проект не найден.', 404)
+  const requestedDetails = input.details === undefined ? known?.details || {} : input.details
+  if (!validProjectDetails(requestedDetails)) throw new AdminError('Характеристики проекта: до 300 символов на поле.')
+  const details = cleanProjectDetails(requestedDetails)
   const primary = category.slug as Category
   const images = input.images as string[]
   const requestedCategories = input.categorySlugs === undefined
@@ -59,6 +63,7 @@ export async function saveProject(input: Record<string, unknown>): Promise<Manag
   for (const image of images) if (image.startsWith('/media/')) await readMedia(image.slice(7))
   const project: ManagedProject = {
     slug, sourceName: known?.sourceName || slug, title: input.title.trim(), description: (input.description as string || '').trim(),
+    ...(Object.keys(details).length ? { details } : {}),
     category: category.title, categorySlug: primary,
     ...(selected.length > 1 ? { categorySlugs: selected } : {}),
     ...(Object.keys(requestedPhotos).length ? { photoCategories: { ...requestedPhotos } } : {}),

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEve
 import { ArrowLeft, ArrowRight, Check, ExternalLink, ImagePlus, LayoutGrid, LogOut, Plus, RefreshCw, Search, ShieldCheck, Users, X } from 'lucide-react'
 import type { ManagedProject } from '@/lib/admin-projects'
 import { projectCategories, hasCategory, type Category } from '@/data/project-categories'
+import { detailKeys, type ProjectDetails, type DetailKey } from '@/data/project-details'
 import type { AnalyticsEvent, VisitorRow } from '@/lib/admin-analytics'
 import styles from './admin.module.css'
 import { HeroSettings } from './HeroSettings'
@@ -12,9 +13,10 @@ import { ORIGINAL_PHOTO_MAX_MB, ORIGINAL_PHOTO_MAX_PIXELS, validateOriginalPhoto
 
 type VisitorData = { items: VisitorRow[]; total: number; page: number; limit: number; summary: { uniqueVisitors: number; sessions: number; pageViews: number; returningVisitors: number; contactClicks: number }; trend: { date: string; views: number }[]; retentionDays: number }
 type PublicationFilter = 'all' | 'published' | 'drafts'
-type Draft = { slug?: string; title: string; description: string; categorySlug: Category; categorySlugs: Category[]; photoCategories: Record<string, Category>; images: string[]; published: boolean; order: number }
+type Draft = { slug?: string; title: string; description: string; details: ProjectDetails; categorySlug: Category; categorySlugs: Category[]; photoCategories: Record<string, Category>; images: string[]; published: boolean; order: number }
 const categoryLabels: Record<string,string> = { kitchens: 'Кухни', wardrobes: 'Шкафы', bathrooms: 'Ванные комнаты' }
-const emptyDraft = (): Draft => ({ title: '', description: '', categorySlug: 'kitchens', categorySlugs: ['kitchens'], photoCategories: {}, images: [], published: false, order: -1 })
+const detailLabels: Record<DetailKey, string> = { materials: 'Материалы и фурнитура', dimensions: 'Размеры', features: 'Особенности проекта', duration: 'Срок изготовления', price: 'Стоимость' }
+const emptyDraft = (): Draft => ({ title: '', description: '', details: {}, categorySlug: 'kitchens', categorySlugs: ['kitchens'], photoCategories: {}, images: [], published: false, order: -1 })
 const formatDate = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
 const eventLabels: Record<string,string> = { page_view: 'Просмотр страницы', project_view: 'Просмотр проекта', category_select: 'Выбор категории', contact_click: 'Переход к контактам' }
 
@@ -152,7 +154,7 @@ export function AdminPanel() {
     const card = project ? document.getElementById('project-' + project.slug) : null
     returnPosition.current = { slug: project?.slug, top: card?.getBoundingClientRect().top ?? 0, scrollY: window.scrollY }
     setError(''); setDirty(false)
-    setDraft(project ? { ...project, categorySlugs: projectCategories(project), photoCategories: { ...project.photoCategories }, images: [...project.images] } : emptyDraft())
+    setDraft(project ? { ...project, details: { ...project.details }, categorySlugs: projectCategories(project), photoCategories: { ...project.photoCategories }, images: [...project.images] } : emptyDraft())
   }
   function update(change: Partial<Draft>) { setDraft(value => value ? { ...value, ...change } : value); setDirty(true) }
   function toggleProjectCategory(category: Category) {
@@ -278,6 +280,7 @@ export function AdminPanel() {
             <label>Название проекта<input required maxLength={160} value={draft.title} onChange={e => update({ title: e.target.value })} placeholder="Например, кухня в Риге"/></label>
             <div className={styles.twoColumns}><div className={styles.categoryEditor}><strong>Категории проекта</strong><small>Можно выбрать несколько. Основная используется для неразмеченных фотографий.</small><div className={styles.categoryChecks}>{(Object.keys(categoryLabels) as Category[]).map(slug => <label key={slug} className={styles.check}><input type="checkbox" checked={draft.categorySlugs.includes(slug)} disabled={draft.categorySlugs.length === 1 && draft.categorySlugs.includes(slug)} onChange={() => toggleProjectCategory(slug)}/>{categoryLabels[slug]}</label>)}</div>{draft.categorySlugs.length > 1 && <label>Основная категория<select value={draft.categorySlug} onChange={e => { const primary = e.target.value as Category; update({ categorySlug: primary, categorySlugs: [primary, ...draft.categorySlugs.filter(c => c !== primary)] }) }}>{draft.categorySlugs.map(slug => <option key={slug} value={slug}>{categoryLabels[slug]}</option>)}</select></label>}</div><label>Порядок в портфолио<input type="number" required min={-100000} max={100000} value={draft.order} onChange={e => update({ order: Number(e.target.value) })}/><small>Меньшее число — выше в списке.</small></label></div>
             <label>Описание<textarea rows={3} maxLength={4000} value={draft.description} onChange={e => update({ description: e.target.value })} placeholder="Материалы, особенности и детали проекта"/></label>
+            <details className={styles.projectDetailsEditor}><summary>Характеристики проекта (необязательно)</summary><p className={styles.muted}>Заполняйте только известные данные. Пустые поля не показываются на сайте. Значения отображаются в исходном языке.</p><div className={styles.twoColumns}>{detailKeys.map(key => <label key={key}>{detailLabels[key]}<input maxLength={300} value={draft.details[key] || ''} onChange={event => update({ details: { ...draft.details, [key]: event.target.value } })}/></label>)}</div></details>
             <div className={styles.photoHeading}><div><h3>Фотографии <span>{draft.images.length}/40</span></h3><p className={styles.muted}>Первая фотография — обложка. JPEG, PNG или WebP, до {ORIGINAL_PHOTO_MAX_MB} МБ и 60 Мп на фото. Фото автоматически оптимизируются.</p></div><label className={styles.uploadButton}><ImagePlus size={18}/>Загрузить фото<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void upload(e.target.files); e.target.value = '' }}/></label></div>
             {!draft.images.length && <div className={styles.uploadEmpty}><ImagePlus size={36}/><h3>Добавьте фотографии проекта</h3><p>До 40 фотографий в проекте.</p></div>}
             <div className={styles.photoGrid}>{draft.images.map((image,index) => <div className={styles.photoTile} key={image}><div className={styles.photo}><img src={image} alt={`Фото ${index + 1}`} loading="lazy"/>{index === 0 && <span className={styles.coverBadge}>Обложка</span>}<div className={styles.photoActions}><button type="button" disabled={index === 0} onClick={() => movePhoto(index,-1)} aria-label={`Переместить фото ${index+1} назад`}><ArrowLeft size={16}/></button><button type="button" disabled={index === draft.images.length-1} onClick={() => movePhoto(index,1)} aria-label={`Переместить фото ${index+1} вперёд`}><ArrowRight size={16}/></button><button type="button" onClick={() => removePhoto(image)} aria-label={`Удалить фото ${index+1} из проекта`}><X size={16}/></button></div></div>{draft.categorySlugs.length > 1 && <label className={styles.photoCategory}>Категория фото {index + 1}<select value={draft.photoCategories[image] || ""} onChange={e => setPhotoCategory(image, e.target.value)}><option value="">Основная: {categoryLabels[draft.categorySlug]}</option>{draft.categorySlugs.map(c => <option key={c} value={c}>{categoryLabels[c]}</option>)}</select></label>}</div>)}</div>
