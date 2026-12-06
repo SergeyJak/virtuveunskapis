@@ -14,9 +14,9 @@ import { portfolioCategory, portfolioView, portfolioHref } from '@/data/portfoli
 import { slideIndex, dragSlide } from '@/data/portfolio-carousel'
 
 const labels = {
-  lv: { filters: 'Projektu kategorijas', view: 'Skats', large: 'Lieli attēli', compact: 'Režģis', swipe: 'Pavelciet foto', drag: 'Velciet foto', gallery: 'Foto galerija', keys: 'Izmantojiet kreiso un labo bulttaustiņu', featured: 'Izcelts', empty: 'Šajā kategorijā vēl nav projektu.', photos: 'foto', overview: 'Visa projekta foto' },
-  ru: { filters: 'Категории проектов', view: 'Вид каталога', large: 'Крупные фото', compact: 'Сетка', swipe: 'Листайте фото', drag: 'Перетаскивайте фото', gallery: 'Галерея фотографий', keys: 'Используйте клавиши влево и вправо', featured: 'Избранное', empty: 'В этой категории пока нет проектов.', photos: 'фото', overview: 'Фото всего проекта' },
-  en: { filters: 'Project categories', view: 'Gallery layout', large: 'Large photos', compact: 'Grid', swipe: 'Swipe photos', drag: 'Drag photos', gallery: 'Photo gallery', keys: 'Use the left and right arrow keys', featured: 'Featured', empty: 'No projects in this category yet.', photos: 'photos', overview: 'Full project photos' },
+  lv: { filters: 'Projektu kategorijas', view: 'Skats', large: 'Lieli attēli', compact: 'Režģis', gallery: 'Foto galerija', keys: 'Izmantojiet kreiso un labo bulttaustiņu', featured: 'Izcelts', empty: 'Šajā kategorijā vēl nav projektu.', photos: 'foto', overview: 'Visa projekta foto' },
+  ru: { filters: 'Категории проектов', view: 'Вид каталога', large: 'Крупные фото', compact: 'Сетка', gallery: 'Галерея фотографий', keys: 'Используйте клавиши влево и вправо', featured: 'Избранное', empty: 'В этой категории пока нет проектов.', photos: 'фото', overview: 'Фото всего проекта' },
+  en: { filters: 'Project categories', view: 'Gallery layout', large: 'Large photos', compact: 'Grid', gallery: 'Photo gallery', keys: 'Use the left and right arrow keys', featured: 'Featured', empty: 'No projects in this category yet.', photos: 'photos', overview: 'Full project photos' },
 }
 type View = 'large' | 'compact'
 
@@ -109,7 +109,7 @@ function PortfolioCard({ project, category, lang, view, featured }: { project: P
       {featured && <span className={styles.featured}>{t.featured}</span>}
       <span className={styles.count} aria-live="polite"><Images size={13} aria-hidden="true"/>{current + 1} / {photos.length}</span>
       {photos.length > 1 && <div className={styles.carouselGuide} aria-hidden="true">
-        {!interacted && <span className={styles.swipeHint}><MoveHorizontal size={15}/><span className={styles.touchHint}>{t.swipe}</span><span className={styles.mouseHint}>{t.drag}</span></span>}
+        {!interacted && <span className={styles.swipeHint}><MoveHorizontal size={20}/></span>}
         <span className={styles.progress}><span style={{ width: (100 / photos.length) + '%', transform: 'translateX(' + current * 100 + '%)' }}/></span>
       </div>}
     </div>
