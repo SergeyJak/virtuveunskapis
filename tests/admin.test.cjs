@@ -417,3 +417,12 @@ test('fullscreen photo zoom preserves focal point, clamps scale and prevents ove
   assert.deepEqual(zoomAt(zoomed, 1/3, { x: 40, y: 30 }, { x: 40, y: 30 }, bounds), initialTransform);
   assert.equal(clampTransform({ scale: 10, x: 0, y: 0 }, bounds).scale, 5);
 });
+
+test('shared project links preserve language without portfolio filters or preview state', () => {
+  const { projectShareUrl } = require('../.test-build/data/project-share.js');
+  const origin = 'https://virtuves.heysmart.lv';
+  assert.equal(projectShareUrl(origin, 'kitchen-1', 'lv'), origin + '/projects/kitchen-1');
+  assert.equal(projectShareUrl(origin, 'kitchen-1', 'ru'), origin + '/projects/kitchen-1?lang=ru');
+  assert.equal(projectShareUrl(origin, 'kitchen-1', 'en'), origin + '/projects/kitchen-1?lang=en');
+  assert.equal(projectShareUrl(origin, 'a?view=compact#x', 'lv'), origin + '/projects/a%3Fview%3Dcompact%23x');
+});
