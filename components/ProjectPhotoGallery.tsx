@@ -1,21 +1,22 @@
 'use client'
 
 import Image from 'next/image'
-import { Maximize2, Minus, Plus, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Maximize2, MoveHorizontal, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { Locale } from '@/data/i18n'
 import { clampTransform, zoomAt, distance, midpoint, initialTransform, type Point, type PhotoTransform } from '@/data/photo-zoom'
 import styles from '@/app/projects/[slug]/project-photo.module.css'
 
 const labels = {
-  lv: { gallery: 'Projektu fotogrāfijas', open: 'Atvērt foto', close: 'Aizvērt', zoomIn: 'Palielināt', zoomOut: 'Samazināt', previous: 'Iepriekšējais foto', next: 'Nākamais foto' },
-  ru: { gallery: 'Фотографии проекта', open: 'Открыть фото', close: 'Закрыть', zoomIn: 'Увеличить', zoomOut: 'Уменьшить', previous: 'Предыдущее фото', next: 'Следующее фото' },
-  en: { gallery: 'Project photos', open: 'Open photo', close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', previous: 'Previous photo', next: 'Next photo' },
+  lv: { gallery: 'Projektu fotogrāfijas', open: 'Atvērt foto', close: 'Aizvērt' },
+  ru: { gallery: 'Фотографии проекта', open: 'Открыть фото', close: 'Закрыть' },
+  en: { gallery: 'Project photos', open: 'Open photo', close: 'Close' },
 }
 
 function PhotoViewer({ images, start, title, lang, close }: { images: string[]; start: number; title: string; lang: Locale; close: () => void }) {
   const t = labels[lang]
   const [index, setIndex] = useState(start)
+  const [swiped, setSwiped] = useState(false)
   const [transform, setTransform] = useState(initialTransform)
   const current = useRef<PhotoTransform>(initialTransform)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -41,6 +42,7 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     pointers.current.clear(); gesture.current = null; swipe.current = null
     apply(initialTransform)
     setIndex(next)
+    setSwiped(true)
   }
   useEffect(() => {
     const element = dialog.current
@@ -113,27 +115,23 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1)
   }
 
-  return <dialog ref={dialog} className={styles.viewer} aria-label={t.gallery} onCancel={event => { event.preventDefault(); close() }} onKeyDown={event => {
+  const gestureLabel = lang === 'ru' ? 'Свайп или клавиши влево и вправо. Масштаб двумя пальцами, колесом мыши или клавишами плюс и минус.' : lang === 'en' ? 'Swipe or use left and right arrow keys. Zoom with two fingers, the mouse wheel or plus and minus keys.' : 'Velciet pa kreisi vai pa labi vai izmantojiet bulttaustiņus. Tuviniet ar diviem pirkstiem, peles ritenīti vai plusa un mīnusa taustiņiem.'
+
+  return <dialog ref={dialog} className={styles.viewer} aria-label={t.gallery} aria-describedby="photo-viewer-gestures" onCancel={event => { event.preventDefault(); close() }} onKeyDown={event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowLeft' ? -1 : 1) }
     if (event.key === '+' || event.key === '=') { event.preventDefault(); changeZoom(1.5) }
     if (event.key === '-') { event.preventDefault(); changeZoom(1 / 1.5) }
   }}>
+    <span id="photo-viewer-gestures" className={styles.viewerSrOnly}>{gestureLabel}</span>
     <div className={styles.viewerToolbar}>
       <span className={styles.viewerCount} aria-live="polite">{index + 1} / {images.length}</span>
-      <div className={styles.viewerActions}>
-        <button type="button" aria-label={t.zoomOut} disabled={transform.scale <= 1} onClick={() => changeZoom(1 / 1.5)}><Minus size={22}/></button>
-        <button type="button" aria-label={t.zoomIn} disabled={transform.scale >= 5} onClick={() => changeZoom(1.5)}><Plus size={22}/></button>
-        <button type="button" aria-label={t.close} autoFocus onClick={close}><X size={25}/></button>
-      </div>
+      <button type="button" className={styles.viewerClose} aria-label={t.close} autoFocus onClick={close}><X size={25}/></button>
     </div>
     <div ref={stage} className={styles.viewerStage} onPointerDown={down} onPointerMove={pointerMove} onPointerUp={event => up(event)} onPointerCancel={event => up(event, true)} onLostPointerCapture={event => up(event, true)}>
       {/* Use the stored photo directly so details are not limited to thumbnail resolution. */}
       <img key={images[index]} ref={image} src={images[index]} alt={title + ' · ' + (index + 1)} draggable={false} onLoad={() => apply(current.current)} style={{ transform: 'translate(' + transform.x + 'px,' + transform.y + 'px) scale(' + transform.scale + ')' }}/>
     </div>
-    {images.length > 1 && <div className={styles.viewerNav}>
-      <button type="button" aria-label={t.previous} disabled={index === 0} onClick={() => move(-1)}><ChevronLeft size={25}/></button>
-      <button type="button" aria-label={t.next} disabled={index === images.length - 1} onClick={() => move(1)}><ChevronRight size={25}/></button>
-    </div>}
+    {images.length > 1 && !swiped && transform.scale === 1 && <span className={styles.viewerSwipeHint} aria-hidden="true"><MoveHorizontal size={22}/></span>}
   </dialog>
 }
 
