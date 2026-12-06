@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { ProjectShare } from './ProjectShare'
 import Link from 'next/link'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -112,10 +113,10 @@ function PortfolioCard({ project, category, lang, view }: { project: Project; ca
         <span className={styles.progress}><span style={{ width: (100 / photos.length) + '%', transform: 'translateX(' + current * 100 + '%)' }}/></span>
       </div>}
     </div>
-    <Link href={href} className={styles.meta}>
+    <div className={styles.cardFooter}><Link href={href} className={styles.meta}>
       <div><p className={styles.category}>{localizedCategories(project,lang)}</p><h2>{localized.title}</h2><p className={styles.total}>{project.images.length} {t.photos}{category && !matching.length ? ' · ' + t.overview : ''}</p></div>
       <ArrowRight size={19} aria-hidden="true"/>
-    </Link>
+    </Link><ProjectShare slug={project.slug} title={localized.title} lang={lang}/></div>
   </article>
 }
 
