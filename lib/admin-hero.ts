@@ -1,4 +1,5 @@
 import type { Project } from '../data/site'
+import { hasCategory, photoCategory } from '../data/project-categories'
 import { listAdminProjects } from './admin-projects'
 import { AdminError, mutateDocument, readDocument } from './admin-store'
 
@@ -22,7 +23,7 @@ export async function readHeroPhotos(): Promise<HeroPhoto[]> {
   return value
 }
 export function resolveHeroPhotos(photos: HeroPhoto[], published: Project[]): HeroPhoto[] {
-  return photos.filter(photo => published.some(p => p.slug === photo.slug && p.categorySlug === 'kitchens' && p.images.includes(photo.image)))
+  return photos.filter(photo => published.some(p => p.slug === photo.slug && hasCategory(p, 'kitchens') && p.images.includes(photo.image) && photoCategory(p, photo.image) === 'kitchens'))
 }
 export async function saveHeroPhotos(value: unknown): Promise<HeroPhoto[]> {
   if (!validPhotos(value)) throw new AdminError('Выберите до трёх разных фотографий.')
