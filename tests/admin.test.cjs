@@ -406,3 +406,14 @@ test('portfolio carousel snaps to valid slides and distinguishes drags from clic
   assert.equal(dragSlide(0, 200, 320, 3), 0);
   assert.equal(dragSlide(0, -200, 320, 1), 0);
 });
+
+test('fullscreen photo zoom preserves focal point, clamps scale and prevents overscroll', () => {
+  const { clampTransform, zoomAt, initialTransform } = require('../.test-build/data/photo-zoom.js');
+  const bounds = { width: 400, height: 600, imageWidth: 800, imageHeight: 600 };
+  assert.deepEqual(clampTransform({ scale: .5, x: 100, y: 100 }, bounds), initialTransform);
+  const zoomed = zoomAt(initialTransform, 3, { x: 40, y: 30 }, { x: 40, y: 30 }, bounds);
+  assert.deepEqual(zoomed, { scale: 3, x: -80, y: -60 });
+  assert.deepEqual(clampTransform({ scale: 3, x: 999, y: -999 }, bounds), { scale: 3, x: 400, y: -150 });
+  assert.deepEqual(zoomAt(zoomed, 1/3, { x: 40, y: 30 }, { x: 40, y: 30 }, bounds), initialTransform);
+  assert.equal(clampTransform({ scale: 10, x: 0, y: 0 }, bounds).scale, 5);
+});

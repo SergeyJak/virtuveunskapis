@@ -14,13 +14,13 @@ import { portfolioCategory, portfolioView, portfolioHref } from '@/data/portfoli
 import { slideIndex, dragSlide } from '@/data/portfolio-carousel'
 
 const labels = {
-  lv: { filters: 'Projektu kategorijas', view: 'Skats', large: 'Lieli attēli', compact: 'Režģis', gallery: 'Foto galerija', keys: 'Izmantojiet kreiso un labo bulttaustiņu', featured: 'Izcelts', empty: 'Šajā kategorijā vēl nav projektu.', photos: 'foto', overview: 'Visa projekta foto' },
-  ru: { filters: 'Категории проектов', view: 'Вид каталога', large: 'Крупные фото', compact: 'Сетка', gallery: 'Галерея фотографий', keys: 'Используйте клавиши влево и вправо', featured: 'Избранное', empty: 'В этой категории пока нет проектов.', photos: 'фото', overview: 'Фото всего проекта' },
-  en: { filters: 'Project categories', view: 'Gallery layout', large: 'Large photos', compact: 'Grid', gallery: 'Photo gallery', keys: 'Use the left and right arrow keys', featured: 'Featured', empty: 'No projects in this category yet.', photos: 'photos', overview: 'Full project photos' },
+  lv: { filters: 'Projektu kategorijas', view: 'Skats', large: 'Lieli attēli', compact: 'Režģis', gallery: 'Foto galerija', keys: 'Izmantojiet kreiso un labo bulttaustiņu', empty: 'Šajā kategorijā vēl nav projektu.', photos: 'foto', overview: 'Visa projekta foto' },
+  ru: { filters: 'Категории проектов', view: 'Вид каталога', large: 'Крупные фото', compact: 'Сетка', gallery: 'Галерея фотографий', keys: 'Используйте клавиши влево и вправо', empty: 'В этой категории пока нет проектов.', photos: 'фото', overview: 'Фото всего проекта' },
+  en: { filters: 'Project categories', view: 'Gallery layout', large: 'Large photos', compact: 'Grid', gallery: 'Photo gallery', keys: 'Use the left and right arrow keys', empty: 'No projects in this category yet.', photos: 'photos', overview: 'Full project photos' },
 }
 type View = 'large' | 'compact'
 
-function PortfolioCard({ project, category, lang, view, featured }: { project: Project; category: string; lang: Locale; view: View; featured: boolean }) {
+function PortfolioCard({ project, category, lang, view }: { project: Project; category: string; lang: Locale; view: View }) {
   const t = labels[lang]
   const localized = localizeProject(project, lang)
   const matching = categoryPhotos(project, category)
@@ -106,7 +106,6 @@ function PortfolioCard({ project, category, lang, view, featured }: { project: P
           {Math.abs(current - i) <= 1 && <Image src={photo} alt={localized.title + ' · ' + (i + 1)} fill sizes={sizes} loading="lazy" draggable={false}/>}
         </Link>)}
       </div>
-      {featured && <span className={styles.featured}>{t.featured}</span>}
       <span className={styles.count} aria-live="polite"><Images size={13} aria-hidden="true"/>{current + 1} / {photos.length}</span>
       {photos.length > 1 && <div className={styles.carouselGuide} aria-hidden="true">
         {!interacted && <span className={styles.swipeHint}><MoveHorizontal size={20}/></span>}
@@ -120,7 +119,7 @@ function PortfolioCard({ project, category, lang, view, featured }: { project: P
   </article>
 }
 
-export function PortfolioGallery({ projects, featured, lang, initialCategory = '', initialView = '' }: { projects: Project[]; featured: string[]; lang: Locale; initialCategory?: string; initialView?: string }) {
+export function PortfolioGallery({ projects, lang, initialCategory = '', initialView = '' }: { projects: Project[]; lang: Locale; initialCategory?: string; initialView?: string }) {
   const search = useSearchParams()
   const category = portfolioCategory(search ? search.get('category') : initialCategory)
   const view = portfolioView(search ? search.get('view') : initialView)
@@ -152,7 +151,7 @@ export function PortfolioGallery({ projects, featured, lang, initialCategory = '
         <button type="button" aria-label={t.compact} title={t.compact} aria-pressed={view === 'compact'} onClick={() => selectView('compact')}><LayoutGrid size={20}/></button>
       </div>
     </div>
-    <div className={`${styles.grid} ${view === 'compact' ? styles.compact : ''}`}>{visible.map(project => <PortfolioCard key={project.slug + ':' + category} project={project} category={category} lang={lang} view={view} featured={featured.includes(project.slug)}/>)}</div>
+    <div className={`${styles.grid} ${view === 'compact' ? styles.compact : ''}`}>{visible.map(project => <PortfolioCard key={project.slug + ':' + category} project={project} category={category} lang={lang} view={view}/>)}</div>
     {!visible.length && <p className={styles.empty} role="status">{t.empty}</p>}
   </>
 }
