@@ -16,3 +16,15 @@ export function zoomAt(start: PhotoTransform, ratio: number, anchor: Point, targ
   const factor = scale / start.scale
   return clampTransform({ scale, x: target.x - (anchor.x - start.x) * factor, y: target.y - (anchor.y - start.y) * factor }, bounds)
 }
+
+export function swipeOffset(dx: number, width: number, index: number, length: number): number {
+  if (width <= 0 || length <= 1) return 0
+  const bounded = Math.max(-width, Math.min(width, dx))
+  return (bounded > 0 && index === 0) || (bounded < 0 && index === length - 1) ? bounded * .22 : bounded
+}
+export function swipeDirection(dx: number, dy: number, width: number, index: number, length: number): -1 | 0 | 1 {
+  if (width <= 0 || length <= 1 || Math.abs(dx) < Math.min(95, Math.max(45, width * .18)) || Math.abs(dx) <= Math.abs(dy) * 1.4) return 0
+  if (dx < 0 && index < length - 1) return 1
+  if (dx > 0 && index > 0) return -1
+  return 0
+}

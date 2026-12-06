@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { Maximize2, MoveHorizontal, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { Locale } from '@/data/i18n'
-import { clampTransform, zoomAt, distance, midpoint, initialTransform, type Point, type PhotoTransform } from '@/data/photo-zoom'
+import { clampTransform, zoomAt, distance, midpoint, initialTransform, swipeOffset, swipeDirection, type Point, type PhotoTransform } from '@/data/photo-zoom'
 import styles from '@/app/projects/[slug]/project-photo.module.css'
 
 const labels = {
@@ -17,6 +17,10 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
   const t = labels[lang]
   const [index, setIndex] = useState(start)
   const [swiped, setSwiped] = useState(false)
+  const [offset, setOffset] = useState(0)
+  const [settling, setSettling] = useState(false)
+  const settlingRef = useRef(false)
+  const animationTimer = useRef<number | undefined>(undefined)
   const [transform, setTransform] = useState(initialTransform)
   const current = useRef<PhotoTransform>(initialTransform)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -24,7 +28,7 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
   const image = useRef<HTMLImageElement>(null)
   const pointers = useRef(new Map<number, Point>())
   const gesture = useRef<{ transform: PhotoTransform; point: Point; distance: number } | null>(null)
-  const swipe = useRef<{ point: Point; eligible: boolean } | null>(null)
+  const swipe = useRef<{ point: Point; eligible: boolean; axis: 'x' | 'y' | null } | null>(null)
 
   function bounds() {
     return { width: stage.current?.clientWidth || 0, height: stage.current?.clientHeight || 0, imageWidth: image.current?.naturalWidth || 0, imageHeight: image.current?.naturalHeight || 0 }
@@ -34,15 +38,36 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     setTransform(current.current)
   }
   function changeZoom(ratio: number, anchor: Point = { x: 0, y: 0 }) {
+    if (settlingRef.current || pointers.current.size) return
     apply(zoomAt(current.current, ratio, anchor, anchor, bounds()))
   }
+  function settle(delta: number) {
+    if (settlingRef.current) return
+    const next = Math.max(0, Math.min(images.length - 1, index + delta))
+    const width = stage.current?.clientWidth || 0
+    const finish = () => {
+      if (next !== index) {
+        apply(initialTransform)
+        setIndex(next)
+        setSwiped(true)
+      }
+      setOffset(0)
+      setSettling(false)
+      settlingRef.current = false
+    }
+    if (!width || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish()
+      return
+    }
+    settlingRef.current = true
+    setSettling(true)
+    setOffset((index - next) * width)
+    animationTimer.current = window.setTimeout(finish, 300)
+  }
   function move(delta: number) {
-    const next = index + delta
-    if (next < 0 || next >= images.length) return
-    pointers.current.clear(); gesture.current = null; swipe.current = null
+    if (settlingRef.current || pointers.current.size || index + delta < 0 || index + delta >= images.length) return
     apply(initialTransform)
-    setIndex(next)
-    setSwiped(true)
+    settle(delta)
   }
   useEffect(() => {
     const element = dialog.current
@@ -54,6 +79,7 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     function resize() { apply(current.current) }
     window.addEventListener('resize', resize)
     return () => {
+      window.clearTimeout(animationTimer.current)
       window.removeEventListener('resize', resize)
       document.body.style.overflow = overflow
       if (element.open) element.close()
@@ -82,12 +108,12 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     gesture.current = a ? { transform: current.current, point: b ? midpoint(a, b) : a, distance: b ? Math.max(1, distance(a, b)) : 0 } : null
   }
   function down(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (settlingRef.current || (event.pointerType === 'mouse' && event.button !== 0)) return
     const p = point(event)
     pointers.current.set(event.pointerId, p)
     event.currentTarget.setPointerCapture(event.pointerId)
-    if (pointers.current.size === 1) swipe.current = { point: p, eligible: current.current.scale === 1 }
-    else if (swipe.current) swipe.current.eligible = false
+    if (pointers.current.size === 1) swipe.current = { point: p, eligible: current.current.scale === 1, axis: null }
+    else if (swipe.current) { swipe.current.eligible = false; setOffset(0) }
     rebase()
   }
   function pointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -100,6 +126,11 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
       apply(zoomAt(g.transform, distance(a, b) / g.distance, g.point, midpoint(a, b), bounds()))
     } else if (g.transform.scale > 1) {
       apply({ ...g.transform, x: g.transform.x + a.x - g.point.x, y: g.transform.y + a.y - g.point.y })
+    } else if (swipe.current?.eligible) {
+      const s = swipe.current
+      const dx = a.x - s.point.x, dy = a.y - s.point.y
+      if (!s.axis && Math.hypot(dx, dy) >= 8) s.axis = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'x' : 'y'
+      if (s.axis === 'x') setOffset(swipeOffset(dx, event.currentTarget.clientWidth, index, images.length))
     }
   }
   function up(event: PointerEvent<HTMLDivElement>, cancelled = false) {
@@ -110,9 +141,11 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
     if (pointers.current.size) { rebase(); return }
     const s = swipe.current
     swipe.current = null; gesture.current = null
-    if (cancelled || !s?.eligible || current.current.scale !== 1) return
-    const dx = p.x - s.point.x, dy = p.y - s.point.y
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1)
+    if (!s?.eligible || current.current.scale !== 1) { setOffset(0); return }
+    if (s.axis === 'x') {
+      const delta = cancelled ? 0 : swipeDirection(p.x - s.point.x, p.y - s.point.y, event.currentTarget.clientWidth, index, images.length)
+      settle(delta)
+    } else setOffset(0)
   }
 
   const gestureLabel = lang === 'ru' ? 'Свайп или клавиши влево и вправо. Масштаб двумя пальцами, колесом мыши или клавишами плюс и минус.' : lang === 'en' ? 'Swipe or use left and right arrow keys. Zoom with two fingers, the mouse wheel or plus and minus keys.' : 'Velciet pa kreisi vai pa labi vai izmantojiet bulttaustiņus. Tuviniet ar diviem pirkstiem, peles ritenīti vai plusa un mīnusa taustiņiem.'
@@ -128,8 +161,12 @@ function PhotoViewer({ images, start, title, lang, close }: { images: string[]; 
       <button type="button" className={styles.viewerClose} aria-label={t.close} autoFocus onClick={close}><X size={25}/></button>
     </div>
     <div ref={stage} className={styles.viewerStage} onPointerDown={down} onPointerMove={pointerMove} onPointerUp={event => up(event)} onPointerCancel={event => up(event, true)} onLostPointerCapture={event => up(event, true)}>
-      {/* Use the stored photo directly so details are not limited to thumbnail resolution. */}
-      <img key={images[index]} ref={image} src={images[index]} alt={title + ' · ' + (index + 1)} draggable={false} onLoad={() => apply(current.current)} style={{ transform: 'translate(' + transform.x + 'px,' + transform.y + 'px) scale(' + transform.scale + ')' }}/>
+      <div className={styles.viewerTrack} data-settling={settling} style={{ transform: 'translate3d(' + offset + 'px,0,0)' }}>
+        {images.map((src, i) => Math.abs(i - index) <= 1 ? <div key={i} className={styles.viewerSlide} style={{ left: (i - index) * 100 + '%' }} aria-hidden={i !== index}>
+          {/* Keep the neighboring photos loaded, and use stored resolution for zoom. */}
+          <img ref={i === index ? image : undefined} src={src} alt={i === index ? title + ' · ' + (i + 1) : ''} draggable={false} decoding="async" onLoad={i === index ? () => apply(current.current) : undefined} style={i === index ? { transform: 'translate(' + transform.x + 'px,' + transform.y + 'px) scale(' + transform.scale + ')' } : undefined}/>
+        </div> : null)}
+      </div>
     </div>
     {images.length > 1 && !swiped && transform.scale === 1 && <span className={styles.viewerSwipeHint} aria-hidden="true"><MoveHorizontal size={22}/></span>}
   </dialog>
