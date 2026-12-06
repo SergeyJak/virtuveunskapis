@@ -4,6 +4,7 @@ import sharp from 'sharp'
 import { randomUUID } from 'node:crypto'
 import { projects as originals, categories, type Project } from '../data/site'
 import { AdminError, dataDir, mutateDocument, readDocument } from './admin-store'
+import { isCategory, projectCategories, type Category } from '../data/project-categories'
 
 export type ManagedProject = Project & { published: boolean; order: number; managed?: boolean }
 const baseline: ManagedProject[] = originals.map((p, index) => ({ ...p, published: true, order: index }))
@@ -11,8 +12,16 @@ function validSlug(value: unknown): value is string { return typeof value === 's
 function validImage(value: unknown): value is string {
   return typeof value === 'string' && (originals.some(p => p.images.includes(value)) || /^\/media\/[a-f0-9-]{36}\.(jpg|png|webp)$/.test(value))
 }
+function validCategories(value: unknown, primary: Category): value is Category[] {
+  return Array.isArray(value) && value.length >= 1 && value.length <= 3 && value.every(isCategory) &&
+    value.includes(primary) && new Set(value).size === value.length
+}
+function validPhotoCategories(value: unknown, images: string[], selected: Category[]): value is Record<string, Category> {
+  return !!value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.entries(value).every(([image, category]) => images.includes(image) && isCategory(category) && selected.includes(category))
+}
 function validateRows(rows: ManagedProject[]): void {
-  if (!Array.isArray(rows) || rows.some(p => !p || !validSlug(p.slug) || typeof p.title !== 'string' || !p.title.trim() || typeof p.description !== 'string' || typeof p.sourceName !== 'string' || !categories.some(c => c.slug === p.categorySlug) || typeof p.category !== 'string' || !Array.isArray(p.images) || !p.images.length || !p.images.every(validImage) || p.cover !== p.images[0] || typeof p.published !== 'boolean' || !Number.isSafeInteger(p.order)) || new Set(rows.map(p => p.slug)).size !== rows.length) {
+  if (!Array.isArray(rows) || rows.some(p => !p || !validSlug(p.slug) || typeof p.title !== 'string' || !p.title.trim() || typeof p.description !== 'string' || typeof p.sourceName !== 'string' || !categories.some(c => c.slug === p.categorySlug) || typeof p.category !== 'string' || (p.categorySlugs !== undefined && !validCategories(p.categorySlugs, p.categorySlug)) || !Array.isArray(p.images) || !p.images.length || !p.images.every(validImage) || p.cover !== p.images[0] || (p.photoCategories !== undefined && !validPhotoCategories(p.photoCategories, p.images, projectCategories(p))) || typeof p.published !== 'boolean' || !Number.isSafeInteger(p.order)) || new Set(rows.map(p => p.slug)).size !== rows.length) {
     throw new AdminError('Повреждён каталог проектов.', 500)
   }
 }
@@ -36,11 +45,24 @@ export async function saveProject(input: Record<string, unknown>): Promise<Manag
   const slug = (input.slug as string | undefined) || `${category.slug}-${randomUUID()}`
   const known = (await listAdminProjects()).find(p => p.slug === slug)
   if (input.slug && !known) throw new AdminError('Проект не найден.', 404)
-  for (const image of input.images as string[]) if (image.startsWith('/media/')) await readMedia(image.slice(7))
+  const primary = category.slug as Category
+  const images = input.images as string[]
+  const requestedCategories = input.categorySlugs === undefined
+    ? (known?.categorySlug === primary ? projectCategories(known) : [primary])
+    : input.categorySlugs
+  if (!validCategories(requestedCategories, primary)) throw new AdminError('Выберите от одной до трёх категорий, включая основную.')
+  const selected = [primary, ...requestedCategories.filter(c => c !== primary)]
+  const requestedPhotos = input.photoCategories === undefined
+    ? Object.fromEntries(Object.entries(known?.photoCategories || {}).filter(([image, c]) => images.includes(image) && selected.includes(c)))
+    : input.photoCategories
+  if (!validPhotoCategories(requestedPhotos, images, selected)) throw new AdminError('Проверьте категории фотографий: они должны принадлежать этому проекту.')
+  for (const image of images) if (image.startsWith('/media/')) await readMedia(image.slice(7))
   const project: ManagedProject = {
     slug, sourceName: known?.sourceName || slug, title: input.title.trim(), description: (input.description as string || '').trim(),
-    category: category.title, categorySlug: category.slug as Project['categorySlug'],
-    images: input.images as string[], cover: input.images[0] as string,
+    category: category.title, categorySlug: primary,
+    ...(selected.length > 1 ? { categorySlugs: selected } : {}),
+    ...(Object.keys(requestedPhotos).length ? { photoCategories: { ...requestedPhotos } } : {}),
+    images, cover: images[0],
     published: input.published === true, order: typeof input.order === 'number' ? input.order : -1,
     managed: true,
   }
