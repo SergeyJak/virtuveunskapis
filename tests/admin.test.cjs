@@ -426,3 +426,19 @@ test('shared project links preserve language without portfolio filters or previe
   assert.equal(projectShareUrl(origin, 'kitchen-1', 'en'), origin + '/projects/kitchen-1?lang=en');
   assert.equal(projectShareUrl(origin, 'a?view=compact#x', 'lv'), origin + '/projects/a%3Fview%3Dcompact%23x');
 });
+
+test('fullscreen swipe follows the finger and snaps only to available neighboring photos', () => {
+  const { swipeOffset, swipeDirection } = require('../.test-build/data/photo-zoom.js');
+  assert.equal(swipeOffset(-110, 400, 1, 3), -110);
+  assert.equal(swipeOffset(500, 400, 1, 3), 400);
+  assert.equal(swipeOffset(100, 400, 0, 3), 22);
+  assert.equal(swipeOffset(-100, 400, 2, 3), -22);
+  assert.equal(swipeOffset(100, 400, 0, 1), 0);
+  assert.equal(swipeDirection(-120, 10, 400, 1, 3), 1);
+  assert.equal(swipeDirection(120, 10, 400, 1, 3), -1);
+  assert.equal(swipeDirection(-30, 0, 400, 1, 3), 0);
+  assert.equal(swipeDirection(-120, 140, 400, 1, 3), 0);
+  assert.equal(swipeDirection(-120, 0, 400, 2, 3), 0);
+  assert.equal(swipeDirection(120, 0, 400, 0, 3), 0);
+  assert.equal(swipeDirection(-120, 0, 400, 0, 1), 0);
+});
