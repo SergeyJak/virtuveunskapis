@@ -1,7 +1,9 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
-import type { Locale } from '@/data/i18n'
+import { withLocale, type Locale } from '@/data/i18n'
+import type { Category } from '@/data/project-categories'
+import { projectShareUrl } from '@/data/project-share'
 
 const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/andrej.petjko@gmail.com'
 
@@ -11,11 +13,13 @@ const formCopy: Record<Locale, { name:string; phone:string; type:string; options
   en: { name:'Name', phone:'Phone', type:'What would you like us to make?', options:['Kitchen','Wardrobe','Walk-in closet','Bathroom furniture','Other'], message:'Short description', send:'Send request', sending:'Sending…', successTitle:'Thank you!', successText:'Your request has been sent. We will contact you shortly.', error:'We could not send your request. Please try again or contact us by phone.' },
 }
 
-export function ContactForm({ lang = 'lv' }: { lang?: Locale }) {
+export function ContactForm({ lang = 'lv', project }: { lang?: Locale; project?: { slug: string; title: string; category: Category } }) {
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const t = formCopy[lang]
+  const contextLabel = lang === 'ru' ? 'Понравившийся проект' : lang === 'en' ? 'Project reference' : 'Izvēlētais projekts'
+  const defaultType = project ? t.options[project.category === 'kitchens' ? 0 : project.category === 'wardrobes' ? 1 : 3] : t.options[0]
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -29,6 +33,7 @@ export function ContactForm({ lang = 'lv' }: { lang?: Locale }) {
       phone: String(data.get('phone') || '').trim(),
       type: String(data.get('type') || '').trim(),
       message: String(data.get('message') || '').trim(),
+      ...(project ? { project: project.title, project_url: projectShareUrl(window.location.origin, project.slug, lang) } : {}),
       _subject: 'Jauns pieteikums no virtuveunskapis.lv',
       _template: 'table',
       _honey: String(data.get('_honey') || ''),
@@ -51,15 +56,19 @@ export function ContactForm({ lang = 'lv' }: { lang?: Locale }) {
 
   return <>
     <form className="contact-form" onSubmit={submit}>
+      {project && <div className="project-reference"><span>{contextLabel}</span><a href={withLocale("/projects/" + encodeURIComponent(project.slug), lang)}>{project.title}</a></div>}
       <label>{t.name}<input required name="name" autoComplete="name" /></label>
       <label>{t.phone}<input required name="phone" type="tel" autoComplete="tel" inputMode="tel" /></label>
-      <label>{t.type}<select name="type">{t.options.map(option => <option key={option}>{option}</option>)}</select></label>
+      <label>{t.type}<select name="type" defaultValue={defaultType}>{t.options.map(option => <option key={option}>{option}</option>)}</select></label>
       <label>{t.message}<textarea name="message" rows={5} /></label>
       <input className="form-honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="button button-primary" type="submit" disabled={sending} aria-busy={sending}>{sending ? t.sending : t.send}</button>
     </form>
     <style jsx>{`
+      .project-reference { display:grid; gap:5px; padding:12px 14px; background:#f2ebe0; border-left:3px solid #b68d54; overflow-wrap:anywhere; }
+      .project-reference span { font-size:12px; color:#665d52; }
+      .project-reference a { font-size:15px; font-weight:600; color:#30271e; text-decoration:underline; }
       .form-honeypot { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
       .form-error { margin:0; padding:12px 14px; border:1px solid rgba(138,54,38,.22); background:rgba(138,54,38,.07); color:#7b3528; font-size:14px; line-height:1.5; }
       button:disabled { cursor:wait; opacity:.68; }
